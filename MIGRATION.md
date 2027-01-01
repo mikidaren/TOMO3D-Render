@@ -34,6 +34,7 @@ node tools/stage-render.mjs ../TOMO3D ../host-next ../candidate
 
 ```sh
 node tools/render-baseline.mjs verify
+node tools/check-tr01.mjs
 cargo test --locked --manifest-path upstream/tomo3d/crates/tomo-render-gpu/Cargo.toml --target-dir target/original
 cargo build --locked --release --target wasm32-unknown-unknown --manifest-path upstream/tomo3d/crates/tomo-render-gpu/Cargo.toml --target-dir target/original
 wasm-bindgen --target web --out-dir target/web --out-name tomo_render target/original/wasm32-unknown-unknown/release/tomo_render_gpu.wasm

@@ -5,6 +5,7 @@ on:
       - 'upstream/**'
       - 'contracts/wasm-api.json'
       - 'tools/*render*.mjs'
+      - 'tools/*tr01*'
       - '.github/workflows/render-baseline.yml'
       - '.gitattributes'
 permissions:
@@ -24,6 +25,7 @@ jobs:
         with:
           node-version: 22
       - run: node tools/render-baseline.mjs verify
+      - run: node tools/check-tr01.mjs
       - run: cargo test --locked --manifest-path "$MANIFEST"
       - run: rustup target add wasm32-unknown-unknown
       - run: cargo build --locked --release --target wasm32-unknown-unknown --manifest-path "$MANIFEST"
