@@ -43,9 +43,9 @@ fn fresnel(cos: f32) -> f32 {
 }
 fn refract(d: Vec3, n: Vec3, entering: bool) -> Option<Vec3> {
     let eta = if entering { 1. / 1.5 } else { 1.5 };
-    let c = -n.dot(d);
-    let discriminant = 1. - eta * eta * (1. - c * c);
-    (discriminant >= 0.).then(|| eta * d + (eta * c - discriminant.sqrt()) * n)
+    // glam returns zero under total internal reflection. Keep Still's Option contract.
+    let ray = d.refract(n, eta);
+    (ray != Vec3::ZERO).then_some(ray)
 }
 fn sunlight(sun: Vec3) -> Vec3 {
     let day = ((sun.z - 0.06) / 0.61).clamp(0., 1.);
@@ -345,7 +345,7 @@ impl Still {
             }
             // Shading normals shape reflection, never the side of the next ray.
             if f.alpha >= 0.999 && d.dot(hit.normal) < 0. {
-                d -= 2. * d.dot(hit.normal) * hit.normal;
+                d = d.reflect(hit.normal);
             }
             p = pos + hit.normal * self.scene.epsilon * hit.normal.dot(d).signum();
         }
@@ -617,6 +617,22 @@ fn grading_is_snapshot_local_and_reversible() {
     still.grade(&original);
     assert_eq!(still.sun_color, direct);
     assert_eq!(encode(Vec3::new(0.4, 0.2, 0.1), &still.atmosphere, 0.), neutral);
+}
+
+#[test]
+fn glass_exit_obeys_snell_on_both_sides_of_critical_angle() {
+    for i in 0..=4096 {
+        let sin = i as f32 / 4096.;
+        let incident = Vec3::new(sin, 0., -(1. - sin * sin).sqrt());
+        let exit = refract(incident, Vec3::Z, false);
+        if 1.5 * sin > 1. {
+            assert!(exit.is_none());
+        } else {
+            let ray = exit.unwrap();
+            assert!((ray.x - 1.5 * sin).abs() < 1e-6);
+            assert!(ray.z < 0. && ray.is_normalized());
+        }
+    }
 }
 
 #[test]
