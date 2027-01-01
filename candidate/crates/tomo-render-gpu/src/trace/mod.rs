@@ -524,6 +524,14 @@ impl Still {
         }
     }
 
+    /// Opt-in binned BVH. Same inputs as placed, no changes to geometry or materials.
+    #[wasm_bindgen(js_name = placed_binned)]
+    pub fn placed_binned(vertices: &[f32], sky: Vec<u8>, stride: usize, params: &[f32], placements: &[f32]) -> Self {
+        let mut frame = Self::placed(&[], sky, stride, params, &[]);
+        frame.scene = Scene::placed_with_bins(vertices, placements, true);
+        frame
+    }
+
     /// RGB absorption in inverse metres for closed, non-nested panes.
     /// Pass an empty slice to restore legacy surface tint. Invalid inputs
     /// leave the current setting intact.
