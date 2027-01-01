@@ -393,13 +393,18 @@ impl Still {
         }
         self.albedo(first)
     }
-    fn pixel(&self, x: usize, y: usize, spp: usize) -> Pixel {
+    fn pixel(&self, x: usize, y: usize, spp: usize, cancelled: &impl Fn() -> bool) -> Option<Pixel> {
         // Keep the camera sequence independent of material-dependent bounce counts.
         let seed = (y * self.width + x) as u32;
         let mut rng = Sampler(seed);
         let mut sum = Vec3::ZERO;
         let mut coverage = 0.;
         for i in 0..spp {
+            // The strip already checked before sample zero. Bound the remaining
+            // work on high-spp native jobs without publishing partial pixels.
+            if i != 0 && i % 16 == 0 && cancelled() {
+                return None;
+            }
             let sx = (i as f32 + rng.next()) / spp as f32;
             let sy = ((i as f32 * 0.618034) + rng.next() / spp as f32).fract();
             let clip = Vec3::new(
@@ -427,7 +432,7 @@ impl Still {
         let d = (self.inverse.project_point3(clip + 0.5 * Vec3::Z) - origin).normalize();
         let alpha = coverage / spp as f32;
         let radiance = if coverage > 0. { sum * (self.exposure / coverage) } else { Vec3::ZERO };
-        if let Some(hit) = self.cast(origin, d) {
+        Some(if let Some(hit) = self.cast(origin, d) {
             let p = origin + hit.distance * d + self.scene.epsilon * hit.normal;
             let sun = if hit.face.alpha < 0.999 || hit.normal.dot(self.sun) <= 0. {
                 0.
@@ -453,7 +458,7 @@ impl Still {
                 depth: 0.,
                 sun: 0.,
             }
-        }
+        })
     }
 }
 fn transmission(f: &bvh::Triangle) -> Vec3 {
@@ -577,7 +582,7 @@ impl Still {
         for y in first..last {
             for x in x0..x1 {
                 if cancelled() { return None; }
-                pixels.push(self.pixel(x, y, spp));
+                pixels.push(self.pixel(x, y, spp, &cancelled)?);
             }
         }
         let mut out = Vec::with_capacity(rows * width * 4);
@@ -667,6 +672,25 @@ fn glass_bends_and_has_total_internal_reflection() {
     assert!(refract(through, Vec3::Z, false).unwrap().distance(d) < 1e-5);
     assert!(refract(d, Vec3::Z, false).is_none());
 }
+#[test]
+fn cancel_during_single_pixel_drops_the_whole_strip() {
+    use std::cell::Cell;
+    let mut params = Mat4::IDENTITY.to_cols_array().to_vec();
+    params.extend([0., 0., 1., 1., 1., 1., 1., 0., 10., 0., 0., 1.]);
+    let image = Still::new(&[], vec![32, 80, 64, 255], 1, &params);
+    for denoise in [false, true] {
+        let reference = image.strip(0, 1, 256, denoise);
+        let polls = Cell::new(0);
+        let result = image.strip_until(0, 1, 256, denoise, || {
+            polls.set(polls.get() + 1);
+            polls.get() == 3
+        });
+        assert!(result.is_none(), "cancel arrived while sampling a single pixel");
+        assert_eq!(polls.get(), 3);
+        assert_eq!(image.strip(0, 1, 256, denoise), reference);
+    }
+}
+
 #[test]
 fn strips_are_repeatable_and_do_not_seam() {
     let mut params = Mat4::IDENTITY.to_cols_array().to_vec();
