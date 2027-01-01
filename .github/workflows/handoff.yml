@@ -21,3 +21,6 @@ jobs:
           node-version: 22
       - run: node tools/check-handoff.mjs
       - run: node --test tools/check-handoff.test.mjs
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked --offline -- -D warnings
+      - run: cargo test --workspace --locked --offline
