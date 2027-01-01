@@ -538,6 +538,19 @@ impl Still {
         true
     }
 
+    /// Linear RGB internal transmission at a known path length, excluding
+    /// surface reflection. The reference distance is always in metres.
+    /// See docs/closed-glass.md for the Yocto/Scene method and attribution.
+    pub fn set_glass_transmittance(&mut self, rgb: &[f32], reference_metres: f32) -> bool {
+        if rgb.len() != 3 || !reference_metres.is_finite() || reference_metres <= 0.
+            || !rgb.iter().all(|&v| v > 0. && v <= 1.)
+        {
+            return false;
+        }
+        let sigma = Vec3::from_slice(rgb).map(|v| -v.ln() / reference_metres);
+        self.set_glass_absorption(&sigma.to_array())
+    }
+
     /// Switch cameras without rebuilding the acceleration structure or texture layers.
     pub fn set_frame(&mut self, params: &[f32], sky: Vec<u8>, stride: usize) {
         let sky = if sky.is_empty() {
@@ -957,6 +970,33 @@ mod closed_glass {
             assert!((t.y / t.x - (-0.6f32).exp()).abs() < 2e-5);
             let color = image.trace(Vec3::ZERO, Vec3::Z, &mut Sampler(3));
             assert!((color.z / color.x - (-1.2f32).exp()).abs() < 2e-5);
+            assert!(image.set_glass_absorption(&[]));
+            assert_eq!(image.sun_visibility(Vec3::ZERO, Vec3::Z), legacy);
+        }
+    }
+
+    #[test]
+    fn glass_reference_transmission_tracks_path_length_and_reuse() {
+        for (mm, units) in [(3., 0.001), (6., 0.001), (12., 0.001), (6., 1.)] {
+            let (mut image, params) = pane(mm * 0.001 / units, units);
+            let legacy = image.sun_visibility(Vec3::ZERO, Vec3::Z);
+            assert!(image.set_glass_transmittance(&[1., 0.81, 0.49], 0.006));
+            image.set_frame(&params, vec![], 1);
+            let green = 0.81f32.powf(mm / 6.);
+            let blue = 0.49f32.powf(mm / 6.);
+            let t = image.sun_visibility(Vec3::ZERO, Vec3::Z);
+            assert!(t.abs_diff_eq(Vec3::new(1., green, blue) * 0.9216, 1e-5));
+            let c = image.trace(Vec3::ZERO, Vec3::Z, &mut Sampler(3));
+            assert!((c.y / c.x - green).abs() < 1e-5);
+            assert!((c.z / c.x - blue).abs() < 1e-5);
+            for invalid in [0., -1., f32::NAN, f32::INFINITY] {
+                assert!(!image.set_glass_transmittance(&[1., 1., 1.], invalid));
+                assert!(!image.set_glass_transmittance(&[1., invalid, 1.], 0.006));
+            }
+            assert!(!image.set_glass_transmittance(&[1., 1.1, 1.], 0.006));
+            assert!(!image.set_glass_transmittance(&[1., 1.], 0.006));
+            assert!(!image.set_glass_transmittance(&[0.01; 3], f32::from_bits(1)));
+            assert_eq!(image.sun_visibility(Vec3::ZERO, Vec3::Z), t);
             assert!(image.set_glass_absorption(&[]));
             assert_eq!(image.sun_visibility(Vec3::ZERO, Vec3::Z), legacy);
         }
