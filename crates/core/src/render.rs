@@ -75,6 +75,55 @@ impl Rng {
     }
 }
 impl Scene {
+    // Direct, unscattered beam only. Parallel interfaces restore the air
+    // direction but shift the ray laterally. No caustics or reflected paths.
+    fn sunlight(&self, mut origin: V, direction: V) -> Result<V, Error> {
+        let mut transmission = V::ONE;
+        // trace excludes self hits within EPS. Start at the actual interface
+        // to keep the optical length independent of numerical bias.
+        for _ in 0..=self.faces.len() / 2 {
+            let Some(front) = self.trace(origin, direction) else {
+                return Ok(transmission);
+            };
+            let Material::Glass { ior, absorption } = self.faces[front.index].material else {
+                return Ok(V::ZERO);
+            };
+            let n = front.normal;
+            let ci = -n.dot(direction);
+            if ci <= 0. {
+                return Err(Error::Medium);
+            }
+            let (reflect, ct) = dielectric(ci.min(1.), 1., ior)?;
+            let Some(ct) = ct else { return Ok(V::ZERO) };
+            let inside = (direction * (1. / ior) + n * (ci / ior - ct))
+                .unit()
+                .ok_or(Error::Ray)?;
+            let entry = origin + direction * front.distance;
+            let back = self.trace(entry, inside).ok_or(Error::Medium)?;
+            let Material::Glass {
+                ior: exit_ior,
+                absorption: exit_absorption,
+            } = self.faces[back.index].material
+            else {
+                return Ok(V::ZERO);
+            };
+            if back.id != front.id
+                || ior != exit_ior
+                || absorption != exit_absorption
+                || back.normal.dot(inside) <= 0.
+            {
+                return Err(Error::Medium);
+            }
+            if n.dot(back.normal) > -1. + 1e-12 {
+                return Ok(V::ZERO);
+            }
+            transmission = transmission
+                * absorption.map(|x| (-x * back.distance).exp())
+                * (1. - reflect).powi(2);
+            origin = entry + inside * back.distance;
+        }
+        Err(Error::Medium)
+    }
     fn radiance(
         &self,
         mut o: V,
@@ -104,11 +153,9 @@ impl Scene {
             match self.faces[hit.index].material {
                 Material::Diffuse(a) => {
                     let cosine = n.dot(l.toward_sun);
-                    if cosine > 0.
-                        && l.sun != V::ZERO
-                        && self.trace(p + n * 1e-6, l.toward_sun).is_none()
-                    {
-                        result = result + weight * a * l.sun * (cosine / PI)
+                    if cosine > 0. && l.sun != V::ZERO && inside.is_none() {
+                        let beam = self.sunlight(p + n * 1e-6, l.toward_sun)?;
+                        result = result + weight * a * l.sun * beam * (cosine / PI)
                     }
                     weight = weight * a;
                     d = rng.cosine(n);
