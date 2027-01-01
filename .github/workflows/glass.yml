@@ -1,0 +1,24 @@
+name: Glass candidate
+on:
+  pull_request:
+    paths: ['candidate/**', 'upstream/**', '.github/workflows/glass.yml']
+  push:
+    branches: [main]
+    paths: ['candidate/**', 'upstream/**', '.github/workflows/glass.yml']
+permissions:
+  contents: read
+jobs:
+  tracer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tools/render-baseline.mjs verify
+      - run: |
+          cp -R upstream/tomo3d/crates/tomo-render-gpu "$RUNNER_TEMP/glass"
+          cp -R candidate/crates/tomo-render-gpu/. "$RUNNER_TEMP/glass/"
+          cargo test --locked --manifest-path "$RUNNER_TEMP/glass/Cargo.toml"
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --locked --release --target wasm32-unknown-unknown --manifest-path "$RUNNER_TEMP/glass/Cargo.toml"
