@@ -41,8 +41,17 @@ impl Sampler {
 fn fresnel(cos: f32) -> f32 {
     0.04 + 0.96 * (1. - cos).powi(5)
 }
+const GLASS_IOR: f32 = 1.5;
+
+// Mean power reflectance for unpolarized light at a smooth air/glass interface.
+// Both cosines refer to the same ray pair regardless of travel direction.
+fn glass_reflectance(air: f32, glass: f32) -> f32 {
+    let s = (air - GLASS_IOR * glass) / (air + GLASS_IOR * glass);
+    let p = (GLASS_IOR * air - glass) / (GLASS_IOR * air + glass);
+    0.5 * (s * s + p * p)
+}
 fn refract(d: Vec3, n: Vec3, entering: bool) -> Option<Vec3> {
-    let eta = if entering { 1. / 1.5 } else { 1.5 };
+    let eta = if entering { 1. / GLASS_IOR } else { GLASS_IOR };
     // glam returns zero under total internal reflection. Keep Still's Option contract.
     let ray = d.refract(n, eta);
     (ray != Vec3::ZERO).then_some(ray)
@@ -150,9 +159,9 @@ impl Still {
                 // Measure from the actual interface, excluding the origin bias.
                 let point = p + hit.distance * d;
                 let cosine = hit.normal.dot(d).abs().min(1.);
-                weight *= 1. - fresnel(cosine);
+                let internal_cos = (1. - (1. - cosine * cosine) / (GLASS_IOR * GLASS_IOR)).sqrt();
+                weight *= 1. - glass_reflectance(cosine, internal_cos);
                 if hit.entering {
-                    let internal_cos = (1. - (1. - cosine * cosine) / 2.25).sqrt();
                     entered = Some((point, cosine / internal_cos));
                 } else if let Some((start, ratio)) = entered.take() {
                     weight *= (-sigma * (point.distance(start) * ratio * self.metres.abs())).exp();
@@ -281,9 +290,14 @@ impl Still {
             if f.alpha < 0.999 {
                 if let Some(transmitted) =
                     refract(d, n, hit.entering).filter(|ray| {
-                        // Evaluate Schlick on the air side of either interface.
-                        let air_cos = if hit.entering { cos } else { -ray.dot(n) };
-                        rng.next() >= fresnel(air_cos.clamp(0., 1.))
+                        let other = (-ray.dot(n)).clamp(0., 1.);
+                        let (air, glass) = if hit.entering { (cos, other) } else { (other, cos) };
+                        let reflected = if self.glass_sigma.is_some() {
+                            glass_reflectance(air, glass)
+                        } else {
+                            fresnel(air)
+                        };
+                        rng.next() >= reflected
                     })
                 {
                     backdrop *= (1. - f.alpha).sqrt();
@@ -949,6 +963,24 @@ mod closed_glass {
     }
 
     #[test]
+    fn oblique_clear_pane_matches_unpolarized_interface_power() {
+        let (mut image, _) = pane(0.1, 1.);
+        let d = Vec3::new(0.75f32.sqrt(), 0., 0.5);
+        let legacy = image.sun_visibility(Vec3::ZERO, d);
+        assert!(image.set_glass_absorption(&[0.; 3]));
+        let t = image.sun_visibility(Vec3::ZERO, d);
+        // 60 degrees, n=1 -> 1.5: Rs=0.17657149 and Rp=0.00180194.
+        // Direct transmission across two interfaces, excluding internal bounces.
+        assert!(t.abs_diff_eq(Vec3::splat(0.82958084), 1e-6), "{t:?}");
+        image.set_transparent(true);
+        // Seed 37 samples 0.083, between Schlick (0.07) and Fresnel (0.08919).
+        assert_eq!(image.sample(Vec3::ZERO, d, &mut Sampler(37)).1, 1.);
+        assert!(image.set_glass_absorption(&[]));
+        assert!(image.sample(Vec3::ZERO, d, &mut Sampler(37)).1 < 1.);
+        assert_eq!(image.sun_visibility(Vec3::ZERO, d), legacy);
+    }
+
+    #[test]
     fn optical_depth_tracks_scale_and_angle() {
         for (depth, units) in [(0.5, 1.), (1., 0.5), (1., 1.)] {
             let (mut image, _) = pane(depth, units);
@@ -956,7 +988,9 @@ mod closed_glass {
             for d in [Vec3::Z, Vec3::new(0.6, 0., 0.8)] {
                 let t = image.sun_visibility(Vec3::ZERO, d);
                 let length = depth * units / (1. - (1. - d.z * d.z) / 2.25).sqrt();
-                assert!((t.x - (1. - fresnel(d.z)).powi(2)).abs() < 1e-5);
+                // Independent two-interface reference at cos(theta)=1 and 0.8.
+                let direct = if d.z == 1. { 0.9216 } else { 0.9141373 };
+                assert!((t.x - direct).abs() < 1e-5);
                 assert!((t.y / t.x - (-length).exp()).abs() < 1e-5);
                 assert!((t.z / t.x - (-2. * length).exp()).abs() < 1e-5);
             }
