@@ -3,7 +3,7 @@ import { posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 
-export const required = ['README.md', 'AGENTS.md', 'ARCHITECTURE.md', 'ROADMAP.md',
+export const required = ['MIGRATION.md', 'upstream/tomo3d/LICENSE-COMMERCIAL.md', 'upstream/tomo3d/THIRD_PARTY_NOTICES.md','README.md', 'AGENTS.md', 'ARCHITECTURE.md', 'ROADMAP.md',
   'docs/STATUS.md', 'docs/DOT-PLAYBOOK.md', 'docs/REQUIREMENTS.md', 'docs/ACCEPTANCE.md']
 export function readDocs() {
   return new Map(required.map(p => [p, readFileSync(new URL('../' + p, import.meta.url), 'utf8')]))

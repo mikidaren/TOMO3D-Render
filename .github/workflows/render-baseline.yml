@@ -1,0 +1,30 @@
+name: Rendering baseline
+on:
+  pull_request:
+    paths:
+      - 'upstream/**'
+      - 'contracts/wasm-api.json'
+      - 'tools/*render*.mjs'
+      - '.github/workflows/render-baseline.yml'
+      - '.gitattributes'
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target/original
+      MANIFEST: upstream/tomo3d/crates/tomo-render-gpu/Cargo.toml
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/render-baseline.mjs verify
+      - run: cargo test --locked --manifest-path "$MANIFEST"
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --locked --release --target wasm32-unknown-unknown --manifest-path "$MANIFEST"
+      - run: node tools/render-baseline.mjs verify
