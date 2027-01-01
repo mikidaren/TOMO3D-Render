@@ -75,6 +75,7 @@ struct Pixel {
     sun: f32,
 }
 const HALO: usize = 5;
+const MAX_EVENTS: usize = 12;
 #[wasm_bindgen]
 pub struct Still {
     region: [usize; 4],
@@ -133,14 +134,15 @@ impl Still {
         let mut weight = Vec3::ONE;
         let mut entered = None;
         let mut bias = self.scene.epsilon;
-        for _ in 0..12 {
+        // The final query tests escape only. Never transmit a 13th interface.
+        for event in 0..=MAX_EVENTS {
             let Some(hit) = self.cast_from(p, d, bias) else {
                 return weight;
             };
             if hit.distance >= distance {
                 return weight;
             }
-            if hit.face.alpha >= 0.999 {
+            if event == MAX_EVENTS || hit.face.alpha >= 0.999 {
                 return Vec3::ZERO;
             }
             if let Some(sigma) = self.glass_sigma {
@@ -237,7 +239,7 @@ impl Still {
         let mut glass_start: Option<Vec3> = None;
         let mut diffuse_bounces = 0;
         let mut bias = self.scene.epsilon;
-        for depth in 0..12 {
+        for depth in 0..=MAX_EVENTS {
             let Some(hit) = self.cast_from(p, d, bias) else {
                 let sky = if depth == 0 && !self.visible {
                     Vec3::new(0.68, 0.74, 0.82)
@@ -251,6 +253,10 @@ impl Still {
                 light += throughput * sky;
                 break;
             };
+            // A miss after the last event still contributes environment light.
+            if depth == MAX_EVENTS {
+                break;
+            }
             let f = hit.face;
             if let (Some(sigma), Some(start)) = (self.glass_sigma, glass_start) {
                 let point = p + hit.distance * d;
@@ -372,10 +378,11 @@ impl Still {
     fn pane_guide(&self, mut p: Vec3, mut d: Vec3, first: &bvh::Hit<'_>) -> Vec3 {
         let mut hit = first;
         let mut next;
-        for _ in 0..12 {
+        for event in 0..=MAX_EVENTS {
             if hit.face.alpha >= 0.999 {
                 return self.albedo(hit);
             }
+            if event == MAX_EVENTS { break; }
             let Some(ray) = refract(d, hit.normal, hit.entering) else { break };
             let bias = self.interface_bias();
             p += hit.distance * d - hit.normal * bias;
@@ -855,6 +862,42 @@ mod closed_glass {
             }
         }
         (Still::new(&v, vec![80, 80, 80, 255], 1, &params), params)
+    }
+
+    #[test]
+    fn last_glass_interface_still_sees_sky_and_finite_lights() {
+        let (_, params) = pane(1., 1.);
+        let mut v = vec![];
+        for i in 0..=12 {
+            let normal = if i % 2 == 0 { -1. } else { 1. };
+            for (x, y) in [(-8., -8.), (8., -8.), (0., 8.)] {
+                v.extend([x, y, (i + 1) as f32, 0., 0., normal,
+                          1., if i == 12 { 0. } else { 1. }, 0.,
+                          if i == 12 { 1. } else { 0.3 }, 0., 0.4]);
+            }
+        }
+        let mut image = Still::new(&v, vec![80, 80, 80, 255], 1, &params);
+        assert!(image.set_glass_absorption(&[0., 0.1, 0.]));
+        let t = image.visibility(Vec3::ZERO, Vec3::Z, 12.5);
+        assert!((t.x - 0.96f32.powi(12)).abs() < 1e-5, "{t:?}");
+        assert!((t.y / t.x - (-0.6f32).exp()).abs() < 1e-5);
+        assert_eq!(image.sun_visibility(Vec3::ZERO, Vec3::Z), Vec3::ZERO);
+        let mut clear = Still::new(&v[..12 * 36], vec![80, 80, 80, 255], 1, &params);
+        assert!(clear.set_glass_absorption(&[0., 0.1, 0.]));
+        assert_eq!(clear.sun_visibility(Vec3::ZERO, Vec3::Z), t);
+        let first = image.cast(Vec3::ZERO, Vec3::Z).unwrap();
+        assert_eq!(image.pane_guide(Vec3::ZERO, Vec3::Z, &first), Vec3::X);
+        for vertex in v[12 * 36..].chunks_exact_mut(12) {
+            vertex[9] = 0.3;
+        }
+        let mut beyond = Still::new(&v, vec![80, 80, 80, 255], 1, &params);
+        assert!(beyond.set_glass_absorption(&[0., 0.1, 0.]));
+        assert_eq!(beyond.sun_visibility(Vec3::ZERO, Vec3::Z), Vec3::ZERO);
+        assert_eq!(beyond.trace(Vec3::ZERO, Vec3::Z, &mut Sampler(6)), Vec3::ZERO);
+        let mut check = Sampler(6);
+        assert!((0..12).all(|_| check.next() >= 0.04));
+        let c = clear.trace(Vec3::ZERO, Vec3::Z, &mut Sampler(6));
+        assert!(c.x > 0. && (c.y / c.x - (-0.6f32).exp()).abs() < 1e-5);
     }
 
     #[test]
