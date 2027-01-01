@@ -1,5 +1,7 @@
 use crate::{Error, Material, Scene, V, dielectric};
 use std::f64::consts::{PI, TAU};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::thread;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Camera {
@@ -191,7 +193,27 @@ impl Scene {
         }
         Ok(result)
     }
-    pub fn render(&self, c: Camera, mut l: Light, s: Settings) -> Result<Frame, Error> {
+    pub fn render(&self, c: Camera, l: Light, s: Settings) -> Result<Frame, Error> {
+        self.render_with(c, l, s, 1, &AtomicBool::new(false))
+    }
+    /// Use at most workers CPU threads, limited by available parallelism.
+    /// Supply a fresh cancellation flag per call. Set it to true to discard
+    /// the frame. All workers finish before the call returns.
+    pub fn render_with(
+        &self,
+        c: Camera,
+        mut l: Light,
+        s: Settings,
+        workers: usize,
+        cancel: &AtomicBool,
+    ) -> Result<Frame, Error> {
+        if workers == 0 {
+            return Err(Error::Settings);
+        }
+        if cancel.load(Ordering::Relaxed) {
+            return Err(Error::Cancelled);
+        }
+
         let Settings {
             width,
             height,
@@ -221,22 +243,79 @@ impl Scene {
         linear
             .try_reserve_exact(count as usize)
             .map_err(|_| Error::Allocation)?;
-        for i in 0..count {
-            let x = (i % u64::from(width)) as f64;
-            let y = (i / u64::from(width)) as f64;
-            let mut rng = Rng(seed ^ i.wrapping_mul(0xd1342543de82ef95));
-            let mut pixel = V::ZERO;
-            for _ in 0..samples {
-                let u = (2. * (x + rng.sample()) - width as f64) * scale / height as f64;
-                let v = (height as f64 - 2. * (y + rng.sample())) * scale / height as f64;
-                let ray = (f + right * u + up * v).unit().ok_or(Error::Ray)?;
-                pixel = pixel
-                    + self.radiance(c.eye, ray, l, max_bounces, &mut rng)? * (1. / samples as f64);
+        linear.resize(count as usize, V::ZERO);
+        let stop = AtomicBool::new(false);
+        let draw = |offset: usize, pixels: &mut [V]| -> Result<(), Error> {
+            for (local, destination) in pixels.iter_mut().enumerate() {
+                let i = (offset + local) as u64;
+                let x = (i % u64::from(width)) as f64;
+                let y = (i / u64::from(width)) as f64;
+                let mut rng = Rng(seed ^ i.wrapping_mul(0xd1342543de82ef95));
+                let mut pixel = V::ZERO;
+                for sample in 0..samples {
+                    if sample % 16 == 0 {
+                        if stop.load(Ordering::Relaxed) {
+                            return Ok(());
+                        }
+                        if cancel.load(Ordering::Relaxed) {
+                            return Err(Error::Cancelled);
+                        }
+                    }
+                    let u = (2. * (x + rng.sample()) - width as f64) * scale / height as f64;
+                    let v = (height as f64 - 2. * (y + rng.sample())) * scale / height as f64;
+                    let ray = (f + right * u + up * v).unit().ok_or(Error::Ray)?;
+                    pixel = pixel
+                        + self.radiance(c.eye, ray, l, max_bounces, &mut rng)?
+                            * (1. / samples as f64);
+                }
+                if !pixel.all(f64::is_finite) {
+                    return Err(Error::NonFinite);
+                }
+                *destination = pixel;
             }
-            if !pixel.all(f64::is_finite) {
-                return Err(Error::NonFinite);
-            }
-            linear.push(pixel)
+            Ok(())
+        };
+        let threads = if workers == 1 {
+            1
+        } else {
+            workers
+                .min(thread::available_parallelism().map_or(1, usize::from))
+                .min(linear.len())
+        };
+        if threads == 1 {
+            draw(0, &mut linear)?
+        } else {
+            let stride = linear.len().div_ceil(threads);
+            thread::scope(|scope| {
+                let mut jobs = Vec::new();
+                let mut result = Ok(());
+                for (index, chunk) in linear.chunks_mut(stride).enumerate() {
+                    let draw = &draw;
+                    let stop = &stop;
+                    let job = thread::Builder::new().spawn_scoped(scope, move || {
+                        let outcome = draw(index * stride, chunk);
+                        if outcome.is_err() {
+                            stop.store(true, Ordering::Relaxed)
+                        }
+                        outcome
+                    });
+                    match job {
+                        Ok(handle) => jobs.push(handle),
+                        Err(_) => {
+                            stop.store(true, Ordering::Relaxed);
+                            result = Err(Error::Worker);
+                            break;
+                        }
+                    }
+                }
+                for job in jobs {
+                    result = result.and(job.join().unwrap_or(Err(Error::Worker)));
+                }
+                result
+            })?;
+        }
+        if cancel.load(Ordering::Relaxed) {
+            return Err(Error::Cancelled);
         }
         Ok(Frame {
             width,

@@ -34,6 +34,8 @@ pub enum Error {
     Medium,
     NonFinite,
     Allocation,
+    Cancelled,
+    Worker,
 }
 pub struct Scene {
     faces: Vec<Triangle>,
