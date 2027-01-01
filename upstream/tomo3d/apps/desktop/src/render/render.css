@@ -1,0 +1,166 @@
+.render-only > :not(.split-panes),
+.render-only .pane--viewport {
+  display: none !important;
+}
+.tr-host {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font: var(--ui-fs-body)/1.5 var(--sans);
+}
+.tr-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  flex-wrap: wrap;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+.tr-tools strong {
+  color: var(--text-0);
+  letter-spacing: 0.4px;
+  padding: 0 6px;
+}
+.tr-host button,
+.tr-host select,
+.tr-emission input,
+.tr-number input[type="number"] {
+  font: inherit;
+  border: 1px solid var(--line-strong);
+  color: inherit;
+  background: var(--bg-3);
+  border-radius: 4px;
+  padding: 3px 7px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.tr-host button:hover { background: var(--bg-4); color: var(--text-0); }
+.tr-host button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-0);
+}
+.tr-host button:disabled { color: var(--text-3); cursor: default; }
+.tr-host :focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+.tr-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.tr-edge-overlay { pointer-events: none; }
+.tr-view > canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.tr-view aside,
+.tr-view > output {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--bg-2);
+  box-shadow: var(--shadow-pop);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 12px;
+  width: min(254px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+}
+.tr-view aside > b {
+  color: var(--text-0);
+  display: block;
+  padding: 2px 28px 10px 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.tr-view aside .tr-close { position: absolute; inset: 6px 6px auto auto; }
+.tr-view label { display: block; margin: 12px 0; }
+.tr-view input { accent-color: var(--accent); }
+.tr-view input[type="range"] { display: block; width: 100%; margin: 0; }
+.tr-view aside button { margin: 2px; }
+.tr-saved { display: flex; justify-content: space-between; margin-top: 6px; }
+.tr-number {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 70px auto;
+  align-items: center;
+  gap: 4px;
+  margin: 10px 0;
+}
+.tr-number > span { color: var(--text-2); }
+.tr-number input[type="number"] {
+  color: var(--text-0);
+  background: var(--bg-0);
+  font-family: var(--mono);
+  text-align: right;
+  cursor: text;
+  padding-inline: 4px;
+  min-width: 0;
+}
+.tr-number input:invalid { border-color: var(--red); }
+.tr-number input[type="range"] { grid-column: 1 / -1; }
+
+.tr-view canvas[data-placing="true"] { cursor: crosshair; }
+.tr-tile-guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  fill: var(--bg-1);
+  filter: drop-shadow(0 1px 1px #000);
+}
+.tr-tile-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg-2);
+  color: var(--text-0);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.tr-tile-hint button { pointer-events: auto; white-space: nowrap; }
+
+.tr-view .tr-emission {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px;
+  align-items: center;
+  gap: 8px;
+}
+.tr-emission input { box-sizing: border-box; min-width: 0; width: 100%; }
+
+.tr-fixtures {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.tr-fixture-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tr-seasons { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3px; }
+.tr-seasons button { min-width: 0; padding-inline: 2px; }
+.tr-view input[type="date"] { background: var(--bg-1); color: var(--text-1); border: 1px solid var(--line); }
+.tr-motion { margin: 6px 0; padding: 0; min-width: 0; border: 0; }
+.tr-motion input { width: 6em; color: inherit; background: var(--bg-1); border: 1px solid var(--line); }
+.tr-design input { width: 55%; color: inherit; border: 1px solid var(--line); background: var(--bg-1); }
+.tr-design button[aria-pressed=true] { border-color: var(--accent); }
+.tr-split-option { inset: 0; pointer-events: none; }
+.tr-view input.tr-split-handle { position: absolute; bottom: 12px; width: 60%; left: 20%; }
