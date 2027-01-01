@@ -1,0 +1,5112 @@
+{
+  "origin": "https://github.com/mikidaren/TOMO3D",
+  "revision": "d3e05ed3216004794af47b2a43d04596b2a7e210",
+  "files": [
+    {
+      "path": ".github/workflows/ci-windows.yml",
+      "oid": "53e0f55e2b1e17f6863f47b6bfcf25aeb5d22cf5",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "oid": "acbc8f7daf460f9016faad7eb5da5e82c6df97db",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "Cargo.lock",
+      "oid": "b5adfc2c5df42c87c1a730cc6f4b3f5fd35c1051",
+      "mode": "100644",
+      "category": "reference"
+    },
+    {
+      "path": "Cargo.toml",
+      "oid": "b4071ed645198d47492b77eb51dd178af7d219f9",
+      "mode": "100644",
+      "category": "reference"
+    },
+    {
+      "path": "LICENSE",
+      "oid": "595cfd4a312e0030802c1cd5e745026c8ad04fad",
+      "mode": "100644",
+      "category": "reference"
+    },
+    {
+      "path": "LICENSE-COMMERCIAL.md",
+      "oid": "49f29b3651630235d30e8fc765d56728eabf895a",
+      "mode": "100644",
+      "category": "reference"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "oid": "d3faff3116fadf027068bfa28685182b0b1bd303",
+      "mode": "100644",
+      "category": "reference"
+    },
+    {
+      "path": "apps/desktop/index.html",
+      "oid": "56275208ecc41420fddec4141fa9a790b862a326",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/package-lock.json",
+      "oid": "f2c4cb803fcc7a7cd8c45ec92da253fd2eef1d8c",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "oid": "75afdb048c80badb34b817f45e7f358567edd5c2",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/proofs/native-display-demand-gpu.html",
+      "oid": "4fda3544dd29b52963f517feac4c3e4bf6e0b3e7",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/native-display-demand-gpu.ts",
+      "oid": "7cb7de1705eb0beedc8765e774bccc28e5ffbebc",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/native-occlusion-gpu.html",
+      "oid": "98165ab5573ac5d470c558bf818d4da3a6470bc9",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/native-occlusion-gpu.py",
+      "oid": "e6cdd53283515a7a602399b65a5390b0f5bbb31d",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/native-occlusion-gpu.ts",
+      "oid": "75ba5290b95ee9800c11e9465ab0d53735734a69",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/render-adaptive-shadow.html",
+      "oid": "734c954bfda38518ecea5a633b13743d51b8e1f5",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/render-adaptive-shadow.ts",
+      "oid": "6da5448a3dc3479418280f30f03cf3ff427aad9a",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/render-opaque-ibl-prepare.py",
+      "oid": "6d33009264e387372db02064645fab22502e7f56",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/render-opaque-ibl.html",
+      "oid": "2ea1ce36c800ca95b7aeb9cd58395b1e541878b8",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/render-opaque-ibl.ts",
+      "oid": "922db57f8b46087819ed8900135100fdf773e626",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/viewport-scene.py",
+      "oid": "65545d977892b546e8bbb169e0123c305e5bfa40",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/wave-v2-render-diff.py",
+      "oid": "13c1c8e787b2dbffb9f7cd804663818ea1f0dd56",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/proofs/wave-w3-rhino-camera.py",
+      "oid": "9f6fdfe714d36cdff7651d1fb5c4e196b0378e90",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/public/finishes/CREDITS.txt",
+      "oid": "b14023eb4326d57f4a93c5387980925e861f14f1",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/asphalt_02.webp",
+      "oid": "09ec973c5e82cad65f6d895aa47b609f665814b1",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/beige_wall_001.webp",
+      "oid": "d916d9cefcbac4634a86c3c55739bde3a57ed4e2",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/concrete_floor_worn_001.webp",
+      "oid": "0f52f152cdf24a9011e18e493d9895808d449ae4",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/asphalt_02.webp",
+      "oid": "d9cb00b7feac2291a3505a69701b1d4798f29ef7",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/beige_wall_001.webp",
+      "oid": "ed813fec947e08d4bb69428f1205c68ec0451e49",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/concrete_floor_worn_001.webp",
+      "oid": "43409ebe540184ab865a8a7213b415025cd6c6b3",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/fabric_pattern_07.webp",
+      "oid": "fcb6b6f2c0d9f03c130ea9bd2792a9acbcd49fd5",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/granite_tile.webp",
+      "oid": "0ce87467f5b8f77299f19b4f6c7faf7d7ff4a35c",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/laminate_floor_02.webp",
+      "oid": "fd8269a7027d48769676df45edd2a0e30588e450",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/marble_01.webp",
+      "oid": "f67c59a9fb371d7ef358eca2e87ceb11b697c7bd",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/metal_plate.webp",
+      "oid": "7149ceb0dad0882a5303fb9514e0018f04a60240",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/oak_veneer_01.webp",
+      "oid": "c4670e2f61db587fcd23c5ecddd522505c45afc7",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/plywood.webp",
+      "oid": "6208a5550c24e9f1592ddef3fb77cf84f4dfed2c",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/red_brick.webp",
+      "oid": "2a184d0a3edc038df964e0d4060f932ef6abbd57",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/detail/white_plaster_02.webp",
+      "oid": "bee36a87050c93519c6c626fdf27594bbcfa2005",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/fabric_pattern_07.webp",
+      "oid": "d1bdbdb21701a49eddb7e617a2500cb9f5b2887d",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/granite_tile.webp",
+      "oid": "21436d823d94d507f1e709e248d5beb69701a208",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/laminate_floor_02.webp",
+      "oid": "6307e514f7200ac83f8f80cb2f0082d0b7926c1d",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/marble_01.webp",
+      "oid": "a9ead29e79025f417162f50734db6744d1d14514",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/metal_plate.webp",
+      "oid": "d2342e0eadf87f756a76b7d99259e569a88b9336",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/oak_veneer_01.webp",
+      "oid": "87473d25e54ca174e9ac302e4b1bf276d48e10d2",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/plywood.webp",
+      "oid": "c6cd19d59e758391fa47d4b32fdad84bdb6a024f",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/red_brick.webp",
+      "oid": "ca1699d4c393ea64eba6e9d90a3341502c82e871",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/finishes/white_plaster_02.webp",
+      "oid": "8157a9ade720c98e1b655784e3a06bbe692e14a1",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/hdri/CREDITS.txt",
+      "oid": "6059093943b753c19e2fa6a62fe40ae4436b257c",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/hdri/kloofendal_overcast_puresky.hdr",
+      "oid": "3642b11054b01928b4b383d63b24f5fcbf9e5f0b",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/hdri/kloppenheim_03_puresky.hdr",
+      "oid": "e8fc4d8c234adb04a1ed4795104027f4ec0efe1b",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/hdri/kloppenheim_06.hdr",
+      "oid": "985297841cdae2d0a97591d1e4389ffb4a814f4c",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/hdri/qwantani_dusk_1_puresky.hdr",
+      "oid": "4e20b204f9b6921abb1597115aa74ea671610da8",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/hdri/studio_small_08.hdr",
+      "oid": "fd9f69afe08224343587bc42e731ece06b3fdee2",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/hdri/venice_sunset.hdr",
+      "oid": "0e33781bada1860b9ef6263c8cc13e440695a9cf",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/LICENSE.txt",
+      "oid": "646a2ffb1da74f3cf4eb2d1479b543631f4a8042",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/fern.glb",
+      "oid": "d9200c9599158d905054b363fd82a5a91536c8a0",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/frame.glb",
+      "oid": "8b7085de0517621284dd8c8711a84e1af90c3c47",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/halo.glb",
+      "oid": "7180b917d09d0908e950613139d44896d1dcbfbf",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/hedge.glb",
+      "oid": "89d5fcae2bb0863e701664b3b4dbd61e1be63a37",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/linden.glb",
+      "oid": "19f2cf2943d793232492189f7f15499b72b95177",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/loft.glb",
+      "oid": "93b24d407fd98346ddaaf942fb1ad4a1971c0ee8",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/polyhaven-tree-small-02.glb",
+      "oid": "f27be2893ad0cffea7853c059d25b7974a9d508d",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/polyhaven-tree-small-02.json",
+      "oid": "dc0eefcdc4f4387f064c60264525e35c8cc73790",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/reed.glb",
+      "oid": "3f01d4ad1ae8b76680e217d90e83fe0282652a18",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/tour.glb",
+      "oid": "750478c365fa429f25ddd74edc71512b58aa12a7",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/public/tomo-assets/walker.glb",
+      "oid": "cee9ccec0c1b33c28da82cc8f496941eec38d2d7",
+      "mode": "100644",
+      "category": "assets"
+    },
+    {
+      "path": "apps/desktop/scripts/build-render.mjs",
+      "oid": "143d0558d1af44f8c4fbd77fa6e6240127a3ee8e",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/scripts/wasmFingerprint.mjs",
+      "oid": "1c57cc4610c71acc210cd2ca940eb911753ddbc0",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src-tauri/Cargo.toml",
+      "oid": "ed2d0d14b41b18121a610bf33f8668fbee5c596c",
+      "mode": "100644",
+      "category": "native"
+    },
+    {
+      "path": "apps/desktop/src-tauri/build.rs",
+      "oid": "d860e1e6a7cac333c3cc0bc9cb67faf286b07d69",
+      "mode": "100644",
+      "category": "native"
+    },
+    {
+      "path": "apps/desktop/src-tauri/capabilities/default.json",
+      "oid": "c72cf553bf050a46c8a590bde1be1e5e84e5d446",
+      "mode": "100644",
+      "category": "native"
+    },
+    {
+      "path": "apps/desktop/src-tauri/src/lib.rs",
+      "oid": "6e372df7fd39b60f230411055af219ae53156841",
+      "mode": "100644",
+      "category": "native"
+    },
+    {
+      "path": "apps/desktop/src-tauri/src/main.rs",
+      "oid": "8bf840f5cf390fc63c25ed939fb3151a8213f755",
+      "mode": "100644",
+      "category": "native"
+    },
+    {
+      "path": "apps/desktop/src-tauri/src/render_trace.rs",
+      "oid": "4bfd09a822ea4d046445e919a60c886692db6abe",
+      "mode": "100644",
+      "category": "native"
+    },
+    {
+      "path": "apps/desktop/src-tauri/tauri.conf.json",
+      "oid": "35a9e61adda1d97011569ec927783173d357aaa1",
+      "mode": "100644",
+      "category": "native"
+    },
+    {
+      "path": "apps/desktop/src/App.tsx",
+      "oid": "2bd279accfc8f5adb7cc156347df182cdf23de3f",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/__tests__/architectureBudget.test.ts",
+      "oid": "e909e7e3ee7074ccbf140fc7beeb30d22e9cbbc0",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/__tests__/grasshopperListAndSunStudy.test.ts",
+      "oid": "fc516c4947e3b42b64c394d4ef69ac77d93e209f",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/__tests__/round8Regressions.test.ts",
+      "oid": "ea8fc97e3143ea6db82746abda5a24cada21920c",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/__tests__/smartTrackViewport.test.ts",
+      "oid": "517cf1f92b0ccef3b9e861c8d7e57aa6248f73bc",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/__tests__/studioAndParity181.test.ts",
+      "oid": "ac33e0235da1ee9238f61f2e643ffe21efe25007",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/__tests__/viewportInitializationFailure.test.ts",
+      "oid": "3b395f198939065af59fc8a4d64fd8940647dd97",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/__tests__/viewportOrbitPerf.test.ts",
+      "oid": "64f2f6b60c71accfaa5491db0fca02defa98fd84",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/ExactWorkbenchReadersV2.tsx",
+      "oid": "333944392c33eb02c4adea9a1c6899ad73d8ea27",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/WorkspaceMenu.tsx",
+      "oid": "ce0dd0e1353dcd9c09aac1dc9c719d97323ab9bf",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/appHelpers.ts",
+      "oid": "40cff989e1b9d1eb07d8ad559c4a3d44b1f4bb29",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/appPureHelpers.ts",
+      "oid": "d85d38e61eff53a246f4d3a61a2ba7d1cf111a33",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/commands/dispatch/routeWorkspaceCommand.ts",
+      "oid": "ed6ee77d7dbbf89693004ab3becc86e98980ab8f",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/commands/dispatch/runRawExtensionCommand.ts",
+      "oid": "0d125f4fe2c4f25844d150a811ba5fca4134c7c9",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/commands/dispatch/viewToolCommands.ts",
+      "oid": "e2c95edb043dc1e0dea691aeb1723f598576ba5c",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/commands/waveLAndR8Commands.ts",
+      "oid": "3223f5207b75dbacd0a5e66cf753f4c8967ba9df",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/exactContourViewportHitV2.test.ts",
+      "oid": "1e4f96eb13c317199e9eae679078e00bbff430d7",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/exactContourViewportHitV2.ts",
+      "oid": "278c841c484005caf71e677cb82d884c8f5566ae",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/kernelViewportV2.test.ts",
+      "oid": "d641883afbfa3af1a621b474f0f192855afd2687",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/kernelViewportV2.ts",
+      "oid": "8af31d39bcf0da2c072836fee40bdc03f485323f",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/localProjectAutosave.ts",
+      "oid": "9e909b36b0590c0b2ff74acbd09476a98316248b",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/materialCatalog.ts",
+      "oid": "457063e3e8f8b81f8d813cbb6f88e6034997c5c9",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/nativeCurveLayerMaterials.test.ts",
+      "oid": "6851f33fbe21f50399999644b113065f8286e72a",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/nativeMaterials.css",
+      "oid": "4add805efd9cf9304f45fab622e78aa3745ebcbe",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/nativeMaterials.tsx",
+      "oid": "eb21deff163de128dbe6d05e0374f48815ee7922",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/nativeTomoAiInspectionV2.ts",
+      "oid": "8a27dc6a3a02e317ddbe812253dd29002aee4031",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/nativeTomoAiViewportPreviewV2.test.ts",
+      "oid": "447621e467058d5a6fe3fb207557851ff88dfa0c",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/nativeTomoAiViewportPreviewV2.ts",
+      "oid": "4c42e86dc3c81c3c10a727fa3eba2858dca77f6a",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/projectIngress.ts",
+      "oid": "7afd42501238a4eacb2ed65c633343b6102a2ca8",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/rhinoCameraKeyBindings.ts",
+      "oid": "b52caf20d34a2db0476f73df35e9758d41cf5aa7",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/selectedRender.test.ts",
+      "oid": "6ce9e0e04169652f575e66a9a3a5bd12b4b5d8cf",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/selectedRender.ts",
+      "oid": "ef294fb6c8f47b18aa800188b30f69c812f55252",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/sketchUpMaterial.ts",
+      "oid": "445b31917e691d95a2008f4609eef65532d55ad7",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/sketchUpObjectBrush.test.ts",
+      "oid": "92ffefc0ade1f1252abf5c95d970fc5ec0471399",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/useProfileTools.test.ts",
+      "oid": "2e7bedd966a2f3519bc922b06134b4a21e0dd09a",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/useProfileTools.ts",
+      "oid": "2e03217da7983e4340e314ee698b1fd2ddfd9558",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/useSketchUpMaterialView.test.ts",
+      "oid": "6d1d05b6d4afc30623161b9cf92545b33e1c511d",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/useSketchUpMaterialView.ts",
+      "oid": "b2d977e460d26de608d45ba44dd823ed9673a85d",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/bim/display.ts",
+      "oid": "78539f051aad627cf560f5a9cc7827ec0fb87db1",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/bim/sections.ts",
+      "oid": "1552572590d838f69a8097fbefb65b21aef3032c",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/bim/useBim.ts",
+      "oid": "de7f52c617c63fd31060c584be4ad62d43aaf349",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/NamedViewsPopover.tsx",
+      "oid": "38a54f1388783d479fdff33c64f30076ae811e55",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/SunStudyPanel.tsx",
+      "oid": "c5ab4cc8cd100e7c39ffb81e2a4f3ebbf65f2972",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/Viewport3D.tsx",
+      "oid": "43bd9ef6e116f525eb04733507f728106f4e06f5",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportCadReferenceCue.tsx",
+      "oid": "628f430382648b6ebb20100836750acaa5ee6072",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportChrome.tsx",
+      "oid": "27d11ec6da16d5f7428ac19a71a1118496176a1c",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportChromeOrganization.test.ts",
+      "oid": "818f1fa0281ff9ba538700aeef11f29b373d6af8",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportClippingHud.tsx",
+      "oid": "bd7163ed153ef72ee77376641f70fbf54af36b57",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportContextMenu.test.tsx",
+      "oid": "63d08020f1b8409b8b337e7ce23a6f121c895a26",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportContextMenu.tsx",
+      "oid": "18f2976bcd652379b61fa0cc27809e8bad2e34de",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportDropOverlay.tsx",
+      "oid": "3d5dc55031c028723ff87b87788ddde106a2db84",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportGroupEditCue.tsx",
+      "oid": "bb81b84d4e6dfa75dcb41d09ecfe38b9770447c3",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportGumballFeedback.tsx",
+      "oid": "2364faebcea9bdf523c644a86259d9be243cbe2b",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportGumballNumericHud.tsx",
+      "oid": "a9c769ace0b40aac3e90e0a61eae6f44132e3ff1",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportHeatmapLegend.tsx",
+      "oid": "c359bac01f8b792c1422974249e8c53f50a90120",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportPaneTabs.tsx",
+      "oid": "d2f36c4bc44327ee4cb3e1d9ef266a39533e2015",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportPointHud.test.tsx",
+      "oid": "4149714ae34206181168937c91616693d615ac7e",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportPointHud.tsx",
+      "oid": "6f5b2fdbe50335fa9922c81a3097cb6025ec8e5a",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportProfileSwitch.tsx",
+      "oid": "379471b06e848d6d4a478d2c281e02b1bc549f8a",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportTools.tsx",
+      "oid": "185abd1f2f9f115d577843096025e8b43e662183",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/ViewportWholeObjectPaintCue.tsx",
+      "oid": "2ba2c75bcff51d33e741a3e824a4c91744c2794f",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchUpTray/SketchUpMaterials.css",
+      "oid": "8d34e18ecf56abc57090f01051aec6c7ad43b518",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchUpTray/SketchUpMaterials.test.tsx",
+      "oid": "c3031e359fc7b351e077c96362bedff2287c58d6",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchUpTray/SketchUpMaterials.tsx",
+      "oid": "78a885af98278033c4f188961400d404e2ba319f",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchUpTray/SketchUpShadows.css",
+      "oid": "8de99529181e8b2efa5cee5ba8a100dafe0eb4d1",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchUpTray/SketchUpShadows.test.tsx",
+      "oid": "1849594587ab2dce7c43832d3b7e76983835ffa3",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchUpTray/SketchUpShadows.tsx",
+      "oid": "895b37205723c5eb9b4547fa5370897e12066c09",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchUpTray/SketchUpWorkbenchTray.tsx",
+      "oid": "8af15e745a088f74b8b471fdf0bfa71adb559825",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchupEnvironment/LandscapeThumbnail.tsx",
+      "oid": "37a15e7d72fb49206718722c090fda9f1a85e1ea",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchupEnvironment/SketchupEnvironmentPanel.tsx",
+      "oid": "eb963d0cf9c7f2b0b9e154dcf42c59ced1fcec6b",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchupEnvironment/environment.css",
+      "oid": "f976c05eb83687a9f18feaf207f316fbe28fcefb",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchupEnvironment/environment.test.tsx",
+      "oid": "d8deee0b620baf1602b8cb05852fb724dd273748",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/sketchupEnvironment/settings.ts",
+      "oid": "713265e76a551fb26c6c5c39173d1c5f85931c0e",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/stopViewportToolKeys.ts",
+      "oid": "1a310a0a47ef73041d4cd5a59e85d39b3097659f",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/useViewportFileDrop.ts",
+      "oid": "7713337748c0e95ecbb5fdd8c876bac5281e7693",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/components/viewportHudComposition.test.ts",
+      "oid": "37639c6f42115f16c1a8773cc56ad53d12aca8c5",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/core/projectIO.ts",
+      "oid": "4fa510945a9e5a71260c8fdf206911b14b7c5df8",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/i18n/index.ts",
+      "oid": "07a1ad823c92d6d797fe9363dd49f07b6263ea26",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/main.tsx",
+      "oid": "a2d98ba91afd4f31f55ba78e662939521cf6e4b6",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/materials/FinishDetail.tsx",
+      "oid": "ae5d99bc6291100377fb80d69f16f4b66b2128ac",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/MaterialLibrary.tsx",
+      "oid": "cb0c680d67ea0c6d047564cd5a51e6fbbe07d8f4",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/PbrImport.tsx",
+      "oid": "33ce7055d580ed76e029067cce698e5534525a99",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/TextureGauge.tsx",
+      "oid": "b083def345e9093868964a93f2edb1cdd0374a12",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/TextureShelf.tsx",
+      "oid": "bca64fb5357b043e320b6313093f660d727edd20",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/bevel.ts",
+      "oid": "b61b28c1893b122de26effb92b9057d5d9deb0d9",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/calibration.css",
+      "oid": "67426f318c3c62efc8c0c64d0b736c55ba5a6ba7",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/calibration.test.ts",
+      "oid": "17e722fe36b3b4942509dc26d32e01eeb9277535",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/calibration.ts",
+      "oid": "a9493b1b6000e250261a1c3519bc464e001e1a32",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/detailLayers.test.ts",
+      "oid": "a72adf8a969880d2ebf8b103736cd506dc8fdcf7",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/detailLayers.ts",
+      "oid": "d8df952953346478b7728aef03af84d7e49482b1",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/detailSettings.ts",
+      "oid": "0905c4bdd48a460349adad2c457d87d6f6d7b99a",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/emission.test.ts",
+      "oid": "132e0a64cdd0301ad97dfbffd9ee186be9194a10",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/emission.ts",
+      "oid": "9b656c0d305638227838c95dafee0d2ef8ca0765",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/finishRecords.test.ts",
+      "oid": "69a44098fc4652039e37792217771f06da9f7e53",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/finishRecords.ts",
+      "oid": "a905b43083826c6f9ce5dd8c1376f44671d065e8",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/library.css",
+      "oid": "427ae3de8450462499228d41ec0d7980bae1b63e",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/library.test.ts",
+      "oid": "1ce16cd64adb6b86c78b1eba20153e76f6c7a2cd",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/library.ts",
+      "oid": "b2bcdf2b007ed1086c6115354274942a3e0a5172",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/liveDetail.test.ts",
+      "oid": "33b2ec9245a24382d9f7dbbf854a53556ba0e29d",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/liveDetail.ts",
+      "oid": "99679d43e7b5ec64af93b02992cff5d02ed6d6d1",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/localTexture.test.ts",
+      "oid": "6d850f8d65e0ea2db7b1e994d33942ba99050a4a",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/localTexture.ts",
+      "oid": "6ddd097b59d847e49f105fc52ec7b44eeaf843b1",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/mapping.ts",
+      "oid": "791ea2e9984686a53dc7b21250bbd4e9cbccde8d",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/pbr.test.ts",
+      "oid": "fae60b548eafc2b24b82940f05290bddd076f23b",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/pbr.ts",
+      "oid": "10258f0616c95c5df4906371cba5931ab71ca842",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/placement.test.ts",
+      "oid": "aecb86bf624940d7408fe162f9e9999a30a9f0e8",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/placement.ts",
+      "oid": "179e83dc6ee22d761cca842e2bc029344eb06028",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/projectResponse.test.ts",
+      "oid": "d01202c4fde14bd34e389fa479b5fcf98dd8d665",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/surfaceDetail.test.ts",
+      "oid": "795d713109c649332628ed9a78ff52d21b34d61e",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/surfaceDetail.ts",
+      "oid": "6986e403d5426e15c95a6a947b072e5d95bfaa88",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/textureLibrary.test.ts",
+      "oid": "79abd464103c20239844fd886cfdecc2f884b238",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/textureLibrary.ts",
+      "oid": "a5ac869e69f71284e5147f66dd2f4c0a1de51759",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/materials/textures.ts",
+      "oid": "2692ca47d8e73b5c3ec2ed2dbf1b0909654f23a7",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/nativeRhino.d.ts",
+      "oid": "1db18c2912911173a5d3e0fd12ee85b48442d850",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/plugins/radiantComfort.ts",
+      "oid": "f7be786352c963c84df79e7dbf6289a8b734c2fe",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/plugins/scene.ts",
+      "oid": "73b8e50b992b309d75355cb2b848a7de0b53c73f",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/plugins/science.ts",
+      "oid": "ae50b7a6a57304110aa41a57ff81e3acf3065788",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/plugins/scienceAssets.test.ts",
+      "oid": "a3d9db47bd912f9a551ee9cbeba81abf49692c41",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/plugins/scienceAssets.ts",
+      "oid": "a718fd06f9433d942f994c637027a3e0f6f9b02b",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/plugins/solarHours.ts",
+      "oid": "baae4fcd880876f0fcc8ba5051ed87bb48cbd6d8",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/product-env.d.ts",
+      "oid": "962cece7500a73366f4ee9a57f6bdc22320e2622",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/render/AtmospherePanel.tsx",
+      "oid": "7d1a710077b1717a0e46aa436d29bfcb8ac67a57",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/Batch.tsx",
+      "oid": "3851f85fdab34d622380a0d50622d04ddbf247b4",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/Comparison.tsx",
+      "oid": "cc4d70d5f4f8abdb45cba81c995f495497eceb1e",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/DesignOptions.tsx",
+      "oid": "81e60fed93dd9e5e473e753aac39b451563e1bc9",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/LightEditor.tsx",
+      "oid": "b44f00a4043fd3a565052a94824304dd04545d8c",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/MatrixOptions.tsx",
+      "oid": "bda7126e70c5d621bb913ef79f5dcdc461044e4b",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/MotionPanel.tsx",
+      "oid": "6eba4e1bbdbaa09cd1cc32acce690ceea19720eb",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/Output.tsx",
+      "oid": "974e514ada3f4befc2bdb1128f87f30caef91369",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/Presentation.tsx",
+      "oid": "2380ca1edd65dbcedd57fe5cab248e0f64218ced",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/Region.tsx",
+      "oid": "76297ef28e94b8cc99d9c8b1d8bbd7c64452ce17",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/RenderNumber.tsx",
+      "oid": "246d08e7f22dc5b6bc81efefe3796ef50e951515",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/RenderPane.tsx",
+      "oid": "5501bd68574f3fdd96c007f03587eb4d7689f9b4",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/RenderSky.tsx",
+      "oid": "f6ada090dc6bb77c36d62e0e8659e066871efc8c",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/SolarPanel.tsx",
+      "oid": "411b126950a519ad3015397dade0b0bca0f0b669",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/SurfaceRuler.tsx",
+      "oid": "317fad68e9030bcc02e184545f3b23a2d821bdcb",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/WeatherPanel.tsx",
+      "oid": "88a7533ece647b9d9745bf0e7ba44971b6def804",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/atmosphere.css",
+      "oid": "1dda928ed99a00df09ab9373313e6aa81ac1829c",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/atmosphere.test.ts",
+      "oid": "288753965efbb67c5412e6bcfedd40041aa5c718",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/atmosphere.ts",
+      "oid": "e4ed84149dde9ebf137ae88847eb448b879508c0",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/comparison.css",
+      "oid": "851b3b1d1232b0d981b237bfcbeb07ca1c2d94df",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/controlPack.test.ts",
+      "oid": "a726e9daa68806063ab3053b6bebae146189c602",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/controlPack.ts",
+      "oid": "f68a38b0e6856e4f4c85903f744a1b0f02095f61",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/edgeOverlay.ts",
+      "oid": "3769ca30d2afa8d64af884a7aaa50095906ee482",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/fixtures.test.ts",
+      "oid": "d4a4ac4068e6cdbd0cc8a68a0181904660725cdc",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/fixtures.ts",
+      "oid": "bb60045d4bd17446d73e3fc62b9c25f11829a197",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/frame.test.ts",
+      "oid": "9095b19a364b5ef6013d02b5fb2327dc19f9ae4b",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/frame.ts",
+      "oid": "b5729a56e4738d632f6a31fb892fb3585635bebe",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/guidePng.test.ts",
+      "oid": "579c67f1be2d6f734bec63861a08415ed259888f",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/guidePng.ts",
+      "oid": "6a4b0c3a126a79529ea2f5e6d2a8645f9b636dac",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/guides.worker.ts",
+      "oid": "5b726fadbd0d416b41a7b7be20d76a08a3d16d97",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/history.test.ts",
+      "oid": "8bfedb2df0da4887b785f3bd0c87b420ca39a8ab",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/history.ts",
+      "oid": "b6428e2305b48efb5561b4c4d4fcfddb10fe859c",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/instances.test.ts",
+      "oid": "832d6771a7be82f707f1d691b77587ba59857b35",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/instances.ts",
+      "oid": "d2a9210cf72ae8957cb21a49eb6603eb27c3df6c",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/linework.ts",
+      "oid": "ee2a44b729bae1ea460f1582aa5eb907684ed394",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/matrix.test.ts",
+      "oid": "11c413d0247b28bdb9a41ef93dbfebf484d3d5c7",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/matrix.ts",
+      "oid": "c8caad867df562eb58db524c24a004b26f452c5a",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/motion.test.ts",
+      "oid": "cad34157fb994c8507820a4c76824b683de21ac6",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/motion.ts",
+      "oid": "ec04e6f553c122646fc0be5d2ff33c65e7624221",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/movie.ts",
+      "oid": "888bd76bfb0012116ae04abfb5f77bdb1266dd98",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/nativeTrace.test.ts",
+      "oid": "3db7bd09ab9036525610e210d27b6ea307d0701f",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/nativeTrace.ts",
+      "oid": "3baf3059fa28472db2841b3eac53f27000cd93cf",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/output.css",
+      "oid": "04b2ff13435ce9adcf4fd66dc9453fedd4a2e118",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/photometry.test.ts",
+      "oid": "b1950c5f34641ab24c3eea0d83e4b44cc7689ed1",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/photometry.ts",
+      "oid": "00b6d640674eb33249730edeca158f57e7538773",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/preparePane.ts",
+      "oid": "5cd133a65f82669126ca7fa94a67e186ab116298",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/region.test.ts",
+      "oid": "1a9d64e8440b8f12538535fe3cb3104d3b33a8fb",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/render.css",
+      "oid": "6f5c4768a9d201aeaf9abecb280318bc3a621ebc",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/render.test.ts",
+      "oid": "26b25a343646bf037cb07512bc2d86f9dc67b5c9",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/renderCoreAudit.test.ts",
+      "oid": "74a367e11ebea4872feffb8820ea57c3dd97155a",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/renderMathAudit.test.ts",
+      "oid": "bbdee329cbe7ff03bcb0ed1fd619534fc85b025e",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/renderPanels2Audit.test.tsx",
+      "oid": "84a443bb68e9f731acb931b6689794924d3a2cd6",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/renderSceneStudioAudit.test.ts",
+      "oid": "4a809bf55f2b8ec56aff2bb7153c18e08665ca84",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/scene.ts",
+      "oid": "8811e14eb1168de0624778867fcb345511e2e795",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/sequence.test.ts",
+      "oid": "e42efc0beff9e95b0a1e35bcc84b75391bc5bb13",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/sequence.ts",
+      "oid": "52170bd9a2bf290eaefa5257267d1f7587cd8a3c",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/shadow.test.ts",
+      "oid": "2d412658fb1bf420de54e8971950fbe64cabce30",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/shadow.ts",
+      "oid": "f085d4e613fa8329f1114197b2e79ac5d2a699bb",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/sheet.ts",
+      "oid": "8dadecde3d89495bc7b93264bb955562c97b3274",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/solar.test.ts",
+      "oid": "11d8713ec817988b5fca681a87b2ea2ae9e28f95",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/solar.ts",
+      "oid": "837e07cafec09a466b57a1515aa21ba13d28b74b",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/startup.test.ts",
+      "oid": "24ae64f6f4955ddfaf0be6b87b10ea129ac756ab",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/studio.ts",
+      "oid": "f3288b53b46492855cff3a981658f5a6c0360e10",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/trace.ts",
+      "oid": "adca1002caf6d8b7d5799d185483cb14ca4ca148",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/trace.worker.ts",
+      "oid": "9de93a42d9ab0f2cd5e999a669bda30f70a701e9",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/weather.css",
+      "oid": "a5c05ca51b5ce43c0c4501752658a75178ecdc0f",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/weather.test.ts",
+      "oid": "cc8d7a270ad0bca05f8448b71f2ec6d31179a965",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/weather.ts",
+      "oid": "85281fc208ec66fc6f03ac5688c9d5145ffd731e",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/weather.worker.ts",
+      "oid": "1c0eebb0e49dd21ee71c5fca109ddc463cbed513",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/weatherPanelState.ts",
+      "oid": "9c7e1cfef49d330837887e75f772872d5b07a49c",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/render/weatherTexture.ts",
+      "oid": "8e22a720e4dd2b6b6b7bd23fd8ae5370a7cf8ceb",
+      "mode": "100644",
+      "category": "studio"
+    },
+    {
+      "path": "apps/desktop/src/rhino/commandTooltipCatalogPartB.ts",
+      "oid": "cf7e725d76e709d31cf848d9ad0a2beb5492ceb5",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/rhino/commands.ts",
+      "oid": "5ac9b64a0c6fe5c70b384a15f10f33fbb05b612f",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/rhino/sunStudy.interaction.test.ts",
+      "oid": "80b012c0ae6037fe0254d18b44719a1abf845995",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/rhino/sunStudy.ts",
+      "oid": "98029054a14aef1ac7d3d905e045c522801f0e40",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/scenes/Scenes.tsx",
+      "oid": "8c8c367b0d6b62932334b4ca8ff3e01b881ef254",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/scenes/model.ts",
+      "oid": "929bca481696b77b153d481c58368d8766744780",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/scenes/options.test.ts",
+      "oid": "ef2a4e8709e3f479fd42cfd070544ec3067825c3",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/scenes/options.ts",
+      "oid": "9e5f41de79a765960daf8039fea2fb2634f8e2b6",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/scenes/scenes.css",
+      "oid": "e89efd1753c6f97c59842f14f2909bcdf1338f00",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/scenes/scenes.test.ts",
+      "oid": "a08a02429f42c89c1f259cfe4ee91d8a3798d481",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/scenes/travel.ts",
+      "oid": "134d4ce045bc73bbafb57431577e3ec358e24bd6",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/scenes/useScenes.ts",
+      "oid": "5ac30ff671d0683d694696d61af552d6024fe18b",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/sheets/Studio.tsx",
+      "oid": "2f6d48148af48daa8ee1b6bad82a6e4bdeb4a638",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/sheets/studio.css",
+      "oid": "452336f67a96373c582a5b3b2820cf791fd478a5",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/styles.css",
+      "oid": "86fdb8a59bbda354f63c03ed13b49cb6f1898ef2",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/styles/blueprint.css",
+      "oid": "6ce42065698309efa96eb108d2535672314e8749",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/styles/layout.css",
+      "oid": "452bff532b2d3599b80adec8dffcd1abb40aade6",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/styles/modals.css",
+      "oid": "f5dd87c627f70dcd326fe4481fdb03c76dfb1036",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/styles/tokens.css",
+      "oid": "db2ae5e899cfceec2acc561a5d21ed29ecf08f2e",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/styles/toolbars.css",
+      "oid": "a8fe24c988d8862971fee217f7f40c29b9baccc3",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/styles/viewport.css",
+      "oid": "068745f21d9682548eb98b554caebe423554bcaf",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/AssetPanel.tsx",
+      "oid": "ce477a22c31703c89ecaf8d9ea38d143e8e03c28",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/FinishEditor.tsx",
+      "oid": "72a83787e67d8b554834f69702a36c5ca25fd5b6",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/LibraryEntry.tsx",
+      "oid": "6dfa3b9e8c8ff78b79fb4e8943495c3c39ef69d7",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/ScatterPanel.tsx",
+      "oid": "5e796fc5a99b869acae003127e3da85e44cfd23c",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/appearance.test.ts",
+      "oid": "2ff2121a3c9fec5201f6497a6d56dec45680c26d",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/appearance.ts",
+      "oid": "9defa7dc7b1de6f18268e3e4859d5d1f502823fb",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/archive.ts",
+      "oid": "6581412ffe334b328f98b5b2ca38c5e8c774b183",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/asset.test.ts",
+      "oid": "4f8c825656cd5b665788c7f07e1c26c251522650",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/batches.ts",
+      "oid": "818c71f318a5df3c134c0885395faea13efaeb2e",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/box.ts",
+      "oid": "8ad0d071e39f185f8abb747f631a28ba94e59400",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/builtinTrees.test.ts",
+      "oid": "f795986917fb522f39ee0d5669696f3b6f511a42",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/builtinTrees.ts",
+      "oid": "e09861b01280b5bb4f902d5fc027b10f220456f1",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/capture.ts",
+      "oid": "6371b410e20baf3f379169c2e3cef340f830e3ac",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/convert.ts",
+      "oid": "36d574e2c3951e3f76bccf620ed9032917f99057",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/digest.ts",
+      "oid": "88ca3b7a6fe1c9008c591db507220dde39273697",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/entourage.test.ts",
+      "oid": "57caa5e19aa301a0d9c2b50909738afef30b1b6b",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/finishes.ts",
+      "oid": "fc3bcbc946fe9c5305eee8ef470f8d1bc2f10cb3",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/group.test.ts",
+      "oid": "89813a43d1b57cdfd1503cf1f24738a1c91b63d0",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/group.ts",
+      "oid": "be1fe7e82988535f7a2e8b080506b273c155b036",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/host.tsx",
+      "oid": "45dea24567b153d474cb06bfcc5010c7f1fd6414",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/labels.test.tsx",
+      "oid": "39aef14230f24902a0f8c03470cdcb5cc945868e",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/labels.ts",
+      "oid": "c080d6ddbdcbac4598af6e07a9889e8c1a25a2d2",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/marquee.ts",
+      "oid": "a407dd252ac22de84b61c478861a7509f884fa8f",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/model.ts",
+      "oid": "80a14004dec03be179b2d98e0c9279191eeda016",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/mounting.test.ts",
+      "oid": "94c42aee90c376b0dd87b72ad7f6489bb6e20b73",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/mounting.ts",
+      "oid": "f31856522cd3def55f4603b8564bbad01853faa6",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/panel.css",
+      "oid": "d51e0cdece3278e22e7e428df7c275ee42900257",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/resources.ts",
+      "oid": "ce6f3fbdc3210fcfce74c7b9ebf033778e8124ba",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/scatter.test.ts",
+      "oid": "77c9374e7356a8d53a6e1c5d8f8a86ebc0219061",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/scatter.ts",
+      "oid": "1a613a55c0128268cb41330fbb7715a0f7ace554",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/scatterSite.ts",
+      "oid": "4246750f2ecd66fedacaf35bf77d4354b23cd397",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/skp.ts",
+      "oid": "2b39796d64b1fc2cba670430e9b41b325b5ae970",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/skp.worker.ts",
+      "oid": "624651938a2c31e39ebe2ef51baba612f73d14ac",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/step.worker.ts",
+      "oid": "e6c6df47f7ab94f1b5ae9a7c32f4c20f3149cfb5",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/tomoAssetCore.test.ts",
+      "oid": "3f103accd8f8ab5f10a76c3689b815eee2142972",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/tomoAssetRemainingAudit.test.ts",
+      "oid": "ed19474432a60f0a9c25d016286b7226f8890629",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/tomoAssetScene.test.ts",
+      "oid": "2bd8e20b31e7f636d405c9a3dda3f8a0e9c6e1a9",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/tomoAssetWorkspaceAudit.test.ts",
+      "oid": "5c1cf4a7150286c54704f48f9e20f02ab68784fb",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/viewport.ts",
+      "oid": "7bfa63a87f9e7571128bbf89c9138e86ce0c48a6",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/tomoAsset/workspace.ts",
+      "oid": "4a124bb8ebaadc02e810ab1bfd5a77615e3d68ac",
+      "mode": "100644",
+      "category": "authoring"
+    },
+    {
+      "path": "apps/desktop/src/types/blueprint.ts",
+      "oid": "0cce0de0448d082fe282a0752209db255092bd16",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/types/blueprintPhysicsReport.ts",
+      "oid": "c39d9744e9dd633950a1f41171ac41d1717ac10d",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/types/blueprintPreviewVisual.ts",
+      "oid": "635ce46eedfdae954faef814a00bba33c815219d",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/src/viewport/analysisModes.ts",
+      "oid": "c88ea3f4f8021b2efba10954e081b42f662a48c4",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blankViewportScale.test.ts",
+      "oid": "aa3310b3fab27653eea7054bc3467844da41799d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blockObjectAxis.test.ts",
+      "oid": "d1f11d856d023065aef5ea6125ac16a5d3e59977",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blockObjectAxis.ts",
+      "oid": "ca4522b160c9c3e36ff2ace62844403c0c1ceb58",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blueprintOpaquePreviewBatch.test.ts",
+      "oid": "889123d2eec758b85bfbc5e487c541f0d767d989",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blueprintOpaquePreviewBatch.ts",
+      "oid": "32c6ab96afd83614f7beee09663d7eedb38f508a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blueprintOpaquePreviewRoute.test.ts",
+      "oid": "e2a72b8d8fd7eadec9e425a450a0ada2698af442",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blueprintPreviewResident.test.ts",
+      "oid": "22608048ba28ce8867df889524bb6f2103c322d1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blueprintPreviewResident.ts",
+      "oid": "5a1055478b03fa5edc2c1d328747e55cdcd40b12",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blueprintVisualOverlay.test.ts",
+      "oid": "6283e1a55ad1536e4f422a05aaa2961337bdfd5d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/blueprintVisualOverlay.ts",
+      "oid": "308565335e3d0c58943db1c98710c57498ff0269",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/boxOsnapBaseCorner.test.ts",
+      "oid": "6f0c095d6c4ae83cf43826a85a93ccf0caf770ef",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadDisplayPilot.ts",
+      "oid": "2848b73a29052c08f1deb53b57d91fae5ca7a4d4",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadPilotGpu.test.ts",
+      "oid": "70bbf83d715e92568dd36078d9105d40abeaa4bd",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadPilotGpu.ts",
+      "oid": "41fac211841c35a02566e70df40566e8be8c9876",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadPilotSlot.test.ts",
+      "oid": "aaf5071e4571669c50532212f72941cbe910f1a5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadPilotSlot.ts",
+      "oid": "fa7bcb17ff18080ca3eb22d64af9729b9cbc6929",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadReferenceRenderOwner.test.ts",
+      "oid": "a7ff48b863c5115d5cb6e5178388a71ac897094e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadReferenceRenderOwner.ts",
+      "oid": "cf9bff1f0b3ce412f342573fb3e47a423e84c04c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadTextBatchPolicy.test.ts",
+      "oid": "32af46850bbaae2a5510f4dd89a7385320143fbf",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cadTextBatchPolicy.ts",
+      "oid": "ddf24598d4a1275eefaab19d9ab465fbdf94a2f0",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cameraController.ts",
+      "oid": "5603c473509461c0725bfdd8fee6c5b35ebd23c8",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cameraFitting.test.ts",
+      "oid": "e4d6166bbe1cb3cccff69baaa43737cab612bf01",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cameraFitting.ts",
+      "oid": "64f77ae35229821c880a2942073b3c00599849c5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cameraProfile.test.ts",
+      "oid": "0d0549cb7bfc2e67e6f0e08fda8573e4c39466bf",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/clippingSectionFrame.ts",
+      "oid": "49b9f824dfe7ff6e688d2ae3f90ad0d3ba3a456d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/committedWorldFitBounds.test.ts",
+      "oid": "483b5c330f830ec9046df2e37d05c010d4d0c510",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/committedWorldFitBounds.ts",
+      "oid": "f952f4a2fa65c014de032756f338a8c062a58dfe",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/constants.ts",
+      "oid": "2b0917c99fa742b9029214edc96d085b559474ff",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/contextTarget.test.ts",
+      "oid": "0f10b8e4d40924f4389d6d18f388e95637496dc3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/contextTarget.ts",
+      "oid": "7e80958bf1420422f66d426403200175ee5d8bfd",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/controlPoints.ts",
+      "oid": "b2a8fcdc9d0bbbe31bcce6e36aa584f2602edd58",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cplane.test.ts",
+      "oid": "9594c3f26d680c6c5bfc3ca5f12c9bd625a02ac8",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/cplane.ts",
+      "oid": "b9c0f9d143f84daf01455740173343455c7dee5a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/curveDisplayPrefix.test.ts",
+      "oid": "a187da3074f3bf8cdbcc3154d70a963f174b3357",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/curveDisplayPrefix.ts",
+      "oid": "fdbb8d35c7f7f8cdd60b549edbd694b6ce6af679",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/curvePickRadius.ts",
+      "oid": "bd0ab1ebb5a2418b515cb6197f5cc93c311d378c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/curvePickSpatialIndex.ts",
+      "oid": "f884b30e904dbac376f86ba563378a1d825442b6",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/denseOrbit.test.ts",
+      "oid": "27ad2bca639fecca45a0e680eae71f6d3f9269f6",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/denseOrbit.ts",
+      "oid": "fde5cf43195badf153650236fc769617fc5e2f09",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/dimensionStyle.test.ts",
+      "oid": "d068f9e9a7d63d8202d1cb10ec992d132da29038",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/dimensionStyle.ts",
+      "oid": "230f85ef6dffbcfeaa3839635842e61f6e014415",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/directAltCopy.test.ts",
+      "oid": "8b4c2bea02c7053cd87bf4278a591296af671383",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/directAltCopy.ts",
+      "oid": "ceb7c55b530dc545f160392aeac9777b9ce7cd08",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/dotPicking.test.ts",
+      "oid": "e8a2dd3724842dcb8b555ff45a458e40fed1ba73",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/drafting.ts",
+      "oid": "11e02959d0f1b8a736ac51998301a95052b1b595",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/draftingExtension.test.ts",
+      "oid": "6193a0fbbf23a3ca0de62199f55e552520883837",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/draftingLayer.test.ts",
+      "oid": "ee4aaca9048e30e0e4ca5a66bc5ae15129603fa4",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/draftingLayer.ts",
+      "oid": "54cb5001a70a07567ba07d5c762b4f7c408905af",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/draftingMultiline.test.ts",
+      "oid": "2557c416cc45f0411c7251ae209f6ab16973f12c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/draftingTextRaster.test.ts",
+      "oid": "b714202d0a42be36b378045ec1939fca2377d49c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/draftingUnits.test.ts",
+      "oid": "3817a813399b98aa4827ea210bf8bfe54b653e6e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/editIsolationStyle.ts",
+      "oid": "ba12b93254a401fa6551e3a205cfbca3ce2ba9ec",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/elevatorSmartTrack.test.ts",
+      "oid": "b2dc183b4bfdd219d79ff0cd7585e0c593d3935d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactCadBodyBatch.test.ts",
+      "oid": "1cab2facf6963bc1176c8b2038eadcafc027b915",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactCadBodyBatch.ts",
+      "oid": "71f770c4add2151291d15d7ef7f0de5acd64fd73",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactCadBodyPickIndex.ts",
+      "oid": "c774a826ffd5ff70b0987b041902bc5f1b13256b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactCadCurveBatch.ts",
+      "oid": "fb6ce3b3134b8cd5a0166deab6b7ab899b262957",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactContourWorkplaneV2.test.ts",
+      "oid": "a1540a6cb6ec3bad42a5533c6d02b3d762980fd2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactControlGripsV2.test.ts",
+      "oid": "dd35976e63dc94fd3de65b306cd73c20cc96efb7",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactControlGripsV2.ts",
+      "oid": "18581e041f7b4684f3eba83431cff8d7a0518685",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactCurvePickV2.test.ts",
+      "oid": "393ebccb976d54bd17e54820a5147cf9cc371eef",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactCurvePickV2.ts",
+      "oid": "88580bedffa788d6500455a883403efe3b4d24f7",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactDisplayModes.ts",
+      "oid": "6330a03d7a6c7c8b2b090dd42949b99b636395fd",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactGripPreviewSceneV2.test.ts",
+      "oid": "fca0cdc14eb417ebfc3c125b0367fa19f9f9e004",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactGripPreviewSceneV2.ts",
+      "oid": "320ae78485c21458d7966ed76a967977f93c686d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactGumballPointerScaleV2.test.ts",
+      "oid": "7f3e1f4128e096d5889eacde401582cb23fe0701",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactInteractionV2.test.ts",
+      "oid": "4f36a07c0ddd57678be91882e95c8aad13220206",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactInteractionV2.ts",
+      "oid": "870c5595157be8331665fb50c193535bb97bdd5e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactMeshPass.test.ts",
+      "oid": "da733a1e439ac8d439861b21c4c7ab0a2fd0f565",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactMeshPass.ts",
+      "oid": "bfd32b7b67acc9a5c663c6bac9ee65ff268de240",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactOutputsPreviewSceneV2.test.ts",
+      "oid": "829f7696f8e849db70ccf5bdf95a12e7d0eb3181",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactOutputsPreviewSceneV2.ts",
+      "oid": "eceb14190db647f2c70afbcba6e08cc8fc495294",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactPencilReferenceV2.test.ts",
+      "oid": "56240d6cccb95f2b715e5cbd59ee86d86f2b955c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactPencilReferenceV2.ts",
+      "oid": "bc974c8f6556b48ac03b7a45e9b6cf2e5224c477",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactPointResidentsV2.test.ts",
+      "oid": "875e2541899216f88e5ecdff53ed883862005620",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactPointResidentsV2.ts",
+      "oid": "54f96c4c3e204f1baeea4fd8c03b7f76afdbc8a7",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactSubGripDragV2.ts",
+      "oid": "ff94c54f5eb8084ef66de2195f5a6602e2e08669",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactSubMarquee.test.ts",
+      "oid": "47defa7d5aff44ea95dd023361ca5262867b3c16",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactSubMarquee.ts",
+      "oid": "a80f063d40aafa0d58c3670af0e265dc245fd6d5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactSurfaceAnalysisV2.ts",
+      "oid": "99dc8e06c81b60b6562bb328d2c2e980f5e66164",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactUnionReplacementSceneV2.test.ts",
+      "oid": "8af7dafebaf2de0f65bd9b2871872755b09d4cb5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/exactUnionReplacementSceneV2.ts",
+      "oid": "6a98a58e89992963ca1f1c52f8042af8f7fe611b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/faceCopyGrip.test.ts",
+      "oid": "c40712cd613bcf8c2a956a0aea679d7e51a90fae",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/faceCopyGrip.ts",
+      "oid": "381257a391ca8c52e09b39f0822218c725cf6870",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/firstCadShaderWarmup.test.ts",
+      "oid": "441c8eec6775fe3841a66c4e3c9515d8f79cfb2c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/firstCadShaderWarmup.ts",
+      "oid": "6bcdb87b8a864fd6a0087db9e0cd1dd8a5d89d00",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/frontContextHit.test.ts",
+      "oid": "ebdf3276f164aaa6b0d92c1e548fd0ed581bccab",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/frontContextHit.ts",
+      "oid": "f471ca7878061789955ddde784bc5eeea81db5cc",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/graphicsQuality.ts",
+      "oid": "84206d674657bb0dcf0b5418751ab2f03b855f45",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/grid.ts",
+      "oid": "18950612a9950b7338e4fa049e86e8693536e215",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gridDepth.test.ts",
+      "oid": "bcbdb9a6e638f26ab36c874117488f600334fd97",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gridStrips.ts",
+      "oid": "b31ec625dc8930d853d32fc12ab1844e8613734c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumball.ts",
+      "oid": "8d27d69901532710dbff25ce198981d662f47338",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballCopyPreview.test.ts",
+      "oid": "93e768139f271fa889c8377dc52f4ec08f1b6b09",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballCopyPreview.ts",
+      "oid": "8681dfd30dfb8cceedf08c23fbfd4e81156b2e22",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballFirstPaint.test.ts",
+      "oid": "8014adcd545c8b1ad33a7c82bd5348f2459da39d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballFirstPaint.ts",
+      "oid": "0c3ff0e860b86a2e88503503b3b9ed6e9351cc7d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballFrame.ts",
+      "oid": "39ff316948d3cd22c7c84fe864458962ef74e506",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballGestureNumeric.ts",
+      "oid": "fb1554d8bda07c3ce92de7b7fbab80930eefcb2d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballGesturePorts.ts",
+      "oid": "63e63e6940515f93d08d8ab805d650b26891c527",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballGesturePreview.ts",
+      "oid": "115a0941e39be4bbc8010bd6d95462309e82f662",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballGestureSession.test.ts",
+      "oid": "b941eb7355511ecb94c02009283d1c209309125f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballGestureSession.ts",
+      "oid": "68e22a0ca23c90bb365dd076862d29bbea1cb2fc",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballSettings.ts",
+      "oid": "9974717a7227939f7b38535d6bf22b165ca69c82",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballShaderWarmup.test.ts",
+      "oid": "04a11163cdb50adefdabba8c03fdc7f791461e96",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/gumballShaderWarmup.ts",
+      "oid": "11d5c05a364c981eef1a193129f510af1e01f5c2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/hdri.test.ts",
+      "oid": "b1587abddd204dbd88a6d308940c7a6492321c27",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/hdri.tsx",
+      "oid": "d8b5947cc79621a4c43109e4347d4d4002ed5ac4",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/idleCurveSelection.test.ts",
+      "oid": "60f660b59da465dde22d0b704d1bbf3cc8b8e384",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/idleCurveSelection.ts",
+      "oid": "c16c0bc86d9b509ddcf7252548d73783aa4312a8",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/importCameraFit.test.ts",
+      "oid": "16335acd387ea2b96642b564123af508189ada58",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/incrementalExactSnapsV2.test.ts",
+      "oid": "8d046e5b4e5deb6c532eed51c66cbe0948f3bff1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/incrementalExactSnapsV2.ts",
+      "oid": "7e4a8dec63be804293809a4de1c143398136cb62",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/interactionProfile.test.ts",
+      "oid": "e1d667f107756b30c369c24b394a0093aef0d14e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/interactionProfile.ts",
+      "oid": "f4f4bf0bfbc0faa88d05cb7052b240a2c1616a36",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/kernelLocalSelectionV2.ts",
+      "oid": "470be0ab28b485878b57c6b2ec9591da300ec272",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/kernelReadDisplay.test.ts",
+      "oid": "8fe93c084abffd34b7d11819b4eb9768ca98b314",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/kernelReadDisplay.ts",
+      "oid": "0b61e3ef6ab0c0d94891ed424977efc1db7af6ff",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/kernelReadLocalSelection.test.ts",
+      "oid": "aefa56fad56a226a0212e62e570dfa1d8038de43",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/layeredTextAtlas.test.ts",
+      "oid": "1c59045433340a69b87fa4c8fc3b1381af4a6aae",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/layeredTextAtlas.ts",
+      "oid": "174a66d72ffd89496386815b85a73da6ac93c3d2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/layeredTextAtlasPlan.test.ts",
+      "oid": "ea111164ba69319c96268bed82cc562fba14edf5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/layeredTextAtlasPlan.ts",
+      "oid": "07ff022b837be5799cb3926d49919ccf7561b723",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/layoutPrint.test.ts",
+      "oid": "875786882303b250cd5ded3a7883a0df26a41202",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/layoutPrint.ts",
+      "oid": "2ce13e27adbe5749e147db5e0b3f6b79aac7c776",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/lazyViewportOps.ts",
+      "oid": "f8a6997c77aaf7f820764fc4061668287d9aca6d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/lights.ts",
+      "oid": "72ebd5bc873264d832b0026d0a4a0c4194099933",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/lineCPlane.test.ts",
+      "oid": "7aef930da1b95f0f32c4801bccf3f7b4f81bfa2c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/m1Workplane.test.ts",
+      "oid": "7a8e56e2ab7a29b684a261065a637ff6b5bea4b6",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/m2SubGripDelayV2.test.ts",
+      "oid": "df1e0bccd928da92b0e6ddf97a4beca8c3d16ed3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/marqueeEdges.test.ts",
+      "oid": "6b30c1300d49167718b299ca3c0ed9163ec858be",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/marqueeMesh.ts",
+      "oid": "64b1dac8b07f4a01c88f05c2b675f03b644586f8",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/marqueeOverlay.test.ts",
+      "oid": "69b6e44020cc7b758b341cf459c6f0ff6ec3fdd4",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/marqueeOverlay.ts",
+      "oid": "d4f6cb43e330988d4291919ac918abf0cf1db61f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/marqueeSelect.ts",
+      "oid": "cd3d0e51823a1966563e30fc566cea1b174ddcb1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/marqueeSkyClock.test.ts",
+      "oid": "87ce1df23ec8e1e5f6c1c9f7fc1286cbf5480371",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/marqueeSkyClock.ts",
+      "oid": "8b532b42b78e49e9a6b47cc2c4012daadff2b225",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/materialSelection.test.ts",
+      "oid": "1b22a3a71239e25c2fe10cf3a41bfa011f7884f3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/materials.ts",
+      "oid": "639ee276b0c14b71ff1294a732bee73051e22155",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/multiViewModel.test.ts",
+      "oid": "5521c9dbb29f0f8d850f8c7c1dcaee3fd7f4c0a3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/multiViewModel.ts",
+      "oid": "84864f01f459abf35290730bfa57094915f2d203",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeBatchGhostV2.test.ts",
+      "oid": "c40143b0974f3e7c2cdfdd4b6e9402c682f78b91",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeBatchGhostV2.ts",
+      "oid": "9367529d1c601aee7c799b93099cda2041f35fc9",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDisplayLodV2.test.ts",
+      "oid": "a5c9b26686dbb5806758b7b5a8ea82d9d7617294",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDisplayLodV2.ts",
+      "oid": "a8ca7c5254e88e497d8d93c8aad6196c6952f33b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDisplayOcclusionV2.test.ts",
+      "oid": "70b61997502566a58f5a16d681eb97a1caec67b2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDisplayOcclusionV2.ts",
+      "oid": "6f3f4e03d7437f8b11e2f6e4640c750d28a103cc",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDocumentDisplayV2.test.ts",
+      "oid": "4c87c1dd15e0523dd8dab23880e9e652eff8b1f4",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDocumentDisplayV2.ts",
+      "oid": "a625021c0d3883cf5853cc87009b408cdc61ff4d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDwgReferenceOverlay.test.ts",
+      "oid": "71cb6202d65b0d33d145c93f7240a8685eeca408",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDwgReferenceOverlay.ts",
+      "oid": "9056ef1dd0f9addbdefb5c2a320ce620841449f6",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDwgReferenceProgress.test.ts",
+      "oid": "97d98b69e46d00df46c7d3aa0e9a1b3ed555886a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeDwgReferenceProgress.ts",
+      "oid": "b2c21050cf75b263d3a5f5d85623a63d5538135a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeOccurrenceBucketsV2.test.ts",
+      "oid": "fe20f818e1ef27864c3cda17fcd9085df9cc5a34",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeOccurrenceBucketsV2.ts",
+      "oid": "b0f915558a43a5bd605b3431cafdf6c5a2bf9f8e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeOccurrenceIndexV2.test.ts",
+      "oid": "91bcd4663c082beee77eabe6346a39ee66e8a603",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeOccurrenceIndexV2.ts",
+      "oid": "011692faf01459e7dca7c79b3d68890582babd6a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativePaintGestures.ts",
+      "oid": "d9d91e744c1b0ec1e208e1b17df1b8736c9cf2c0",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeReviewConflictOverlay.test.ts",
+      "oid": "394fc2fad8b958b224e50dc3c95d267c878cc368",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeReviewConflictOverlay.ts",
+      "oid": "e1fad07b68361f41b797c3bcbf86bb1af16441b3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeSunReuse.test.ts",
+      "oid": "4615d0453d90537381529beb85b306f00fd6a5eb",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeSunReuse.ts",
+      "oid": "22a961dfaa34eebe81a0b3aa1edeaff9f8bc8b64",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeTomoAiReviewEvidence.test.ts",
+      "oid": "c806bcbcacd497e91762e146ad3bf574d6f03ee8",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeTomoAiReviewEvidence.ts",
+      "oid": "20dc95a38c9b36eaf30bf6b0afea3719a7539017",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeTomoAiReviewPicking.ts",
+      "oid": "f61710574db075ce78d50958ede2b4682d83e017",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/nativeTomoAiStageDisplayV2.ts",
+      "oid": "96a1428d367ad07990ae74a50c63412a81e7d0c1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/navigationPick.ts",
+      "oid": "3b921ecaf7c980f7de9ec5212e162cd54b61aacf",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/objectPickTargets.test.ts",
+      "oid": "96ae385d106c723c01c23e0d83a78ed93fdb721d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/objectPickTargets.ts",
+      "oid": "799c29199f36f920de337b29c95c9e8819c8d89c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/orderedTextDrawRuns.test.ts",
+      "oid": "b3a2401dbc3ce8e3dc44611c3cd7f302e2281af5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/orderedTextDrawRuns.ts",
+      "oid": "48fd6b6ef8b6b12be1c8d7dd15e9f9077396fcb7",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/orderedTextSpriteBatch.test.ts",
+      "oid": "c4e94eec6574717428351d73246c3d886d2c15eb",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/orderedTextSpriteBatch.ts",
+      "oid": "3ef1476b694279aa1610892a00eb479c1d25fb71",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/orientedBoxOsnap.test.ts",
+      "oid": "07f7da2134d9ca4ae0a3200ea24935856614d234",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/osnap.ts",
+      "oid": "c8a7d9fde57f8df6efd360128feeaa46f366c10c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/osnapAperture.test.ts",
+      "oid": "8b3015c73525771ad9134e0d74e41b27993a1596",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/osnapDense.test.ts",
+      "oid": "5f9cfa0ced034fab2618399473d7428b2bf569d0",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/osnapNearFallback.test.ts",
+      "oid": "505a285f9a4df9d85aed8a8cd2a262a8beb8b666",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/osnapNearProjection.test.ts",
+      "oid": "e51d93428e8eef7309b245b5349946820be2bfba",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/osnapPrecision.test.ts",
+      "oid": "17d14894f8ddf1591da286af0120c9e908c4d27f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/osnapRhinoModes.test.ts",
+      "oid": "d9576034e2ab9e44ab539880317c69958633ff84",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadBrowserTransport.test.ts",
+      "oid": "00e6f65f7ff4e73ab877a4d305f9e4cabead5cca",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadBrowserTransport.ts",
+      "oid": "3f005425d51be9fe045ce9b04f0a6516cce7ba1f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadIndex.worker.ts",
+      "oid": "34bc9ea6f4e3d9f3f6d82ce184454a20c112afc9",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadMixedQueue.test.ts",
+      "oid": "a4608b7d10a94a202bf119913573d4b35f76ec8b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadMixedTransfer.test.ts",
+      "oid": "939182106668fbd3bcd4b517ff3448f2b1afa5b7",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadMixedTransfer.ts",
+      "oid": "c0b8977e206ba270dd33eccb51b410bb7627c8b1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadSnapLifecycle.test.ts",
+      "oid": "ac4e86a459c2012b828f6c04d9ba1cf0dd057e3a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadSnapLifecycle.ts",
+      "oid": "41942571b2639e5b25bef2fe87eb9867aad526fb",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadViewportProof.test.ts",
+      "oid": "47c06a9582df49f07daa57cde761987911246662",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadViewportProof.ts",
+      "oid": "b040fe517d71be9bc772392b64e1f6486f9db68d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedCadWorkerCore.ts",
+      "oid": "8a7a898560684e86e65c5064c8668c014b44d68d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedEndMidSnap.test.ts",
+      "oid": "09d68618bac2628138d457054b0f0b52a9052a27",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedEndMidSnap.ts",
+      "oid": "7e1ee84c0ca45244c216079ca225b468cc2476e1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedMixedCadBrowserTransport.ts",
+      "oid": "286e9ee759c67418b8818bbd62908ab5cdda6d59",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedMixedCadHost.test.ts",
+      "oid": "03e7f59e26f523427f5838e88d7fbd6f5c1dcd5b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedMixedCadHost.ts",
+      "oid": "5c808027fe0911f045ee2cab127ab9b7c7a2e1f3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/packedMixedCadIndex.worker.ts",
+      "oid": "253629efb02c605594b84b41e73fbf1f5db16fb3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/paneCPlaneGrid.test.ts",
+      "oid": "05847a3215de67116e2d1f3534db974fd7593732",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/pencilCurveBatch.test.ts",
+      "oid": "7d7193e2c9b3387809103c06aada285725d2180b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/pencilCurveBatch.ts",
+      "oid": "6a25cff9e108ade1fba720f558c854d3cc1f8e47",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/perspectiveCadCurveBatch.test.ts",
+      "oid": "5d99c129565461d87cb80b6ed8f4c5e8c6cc54a7",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/perspectiveCadCurveBatch.ts",
+      "oid": "e24b73d79507f4902cb4759c48d393f50773e135",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/physicalSubObjectEdges.test.ts",
+      "oid": "b2b494d871e6a73f7caa58254c752d5f6865131b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/physicalSubObjectEdges.ts",
+      "oid": "2a074e32f9759929d9548e23c5291b9c7e61f618",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/pickFacePlane.test.ts",
+      "oid": "d6b2d742599414767e2d8f3e2a7de0ee0c82a3ed",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/pickFacePlane.ts",
+      "oid": "3a2ab474be94796e4352d772dba757d2de6774d9",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/placedPrism.test.ts",
+      "oid": "0b548f78d75fdde4fdf42f051fa37694bdfcd455",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/pointPicking3D.test.ts",
+      "oid": "172371793cb5a918b64836bd922ec48b9fd79b52",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/pointerOwner.test.ts",
+      "oid": "79ec1936e0a62696348d71c7cd7348e9c44f29fb",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/pointerOwner.ts",
+      "oid": "151c38201c2900570febb4c4a1411b1031e8d8ea",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/precisionGuard.test.ts",
+      "oid": "cc4d70998b4a5c7644bccdf2999991cac8a38a20",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/precisionGuard.ts",
+      "oid": "6f4589bd2f638e50111cccf8a3450916cb85b031",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/precisionGuardIntegration.test.ts",
+      "oid": "f20cc5682462ec2e4af1cc4652ccc513195f8ebd",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/previewOrbitPass.test.ts",
+      "oid": "5fc0473734404612de9575dd796727dfedd6dc65",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/previewOrbitPass.ts",
+      "oid": "2f8a40aea06611450d3dbe323056c7bce35293a2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/protectedObjectRay.ts",
+      "oid": "1be28c8592c70bc69d83ee3beaf15f75b57face5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/quadFrameGate.test.ts",
+      "oid": "50b020b981b5ee35d22cf46b9e8a6e519fea01d0",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/quadFrameGate.ts",
+      "oid": "3ed8e68a43c036927b35069efbfa3baf4c9e0ce7",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/quadPanePicking.test.ts",
+      "oid": "9e56a6c3a3a4bc61bc1e533253eacdb6805173b6",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/quadPaneSurface.test.ts",
+      "oid": "a84b93844f55f974b6ab8f40ffcbad680f4fe9e1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/quadPaneSurface.ts",
+      "oid": "8b7ac01ec5f43b41d6cb8c5e824e0a27c048fa73",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/quadViewportLod.test.ts",
+      "oid": "d5f13e2838f714ea84eb12c498b4b125aaefdea5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rectanglePencilRim.test.ts",
+      "oid": "1347d4136ae0440948dbfb42eab563f37cf6067b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rectanglePencilRim.ts",
+      "oid": "213090f619c2c3194ae62a2496cae1af0860e917",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rectangleRegionPickReceipt.test.ts",
+      "oid": "cd692b78fb4a18588ff85bee3ebbfc58f36e0884",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rectangleRegionPickReceipt.ts",
+      "oid": "a1a7cc0f4fae2eb87ac1458a89ad5ba6ad5ae27a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/referencePlanes.test.ts",
+      "oid": "1daee0ead15f2f4e504e15280a57ca17ea61e206",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/referencePlanes.ts",
+      "oid": "8cbc90a751bc40206bd12778a110c970469cd702",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhino8.ts",
+      "oid": "04fe4b4ea1eee486f49f64b558921aa72977c923",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoAdvancedCameraDrag.test.ts",
+      "oid": "7e6ca240993306b07ccae768c358bb0a62531ffa",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoAdvancedCameraDrag.ts",
+      "oid": "8f2c04b02534d2da9a9f943907b36a6f01a8751e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoCameraGuide.test.ts",
+      "oid": "e7ddbb6c99a9a767ee40497d9db24989e0a3036a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoCameraGuide.ts",
+      "oid": "14c47114d4685daed8f32cce82e2deae7ab0b76c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoCameraKeys.ts",
+      "oid": "4cbde0540c3e65e3ab81bdab474712d764d27fea",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoDockWidths.test.ts",
+      "oid": "688e64cf83214ccbdf7b9f0494db7711ad49a36e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoDockWidths.ts",
+      "oid": "c45e84701b138120aa51736bbfe7ff0584cd386b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoGumball.ts",
+      "oid": "96aa4201a475655d0a22fe25b29753c8d9bc7adf",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoGumballAxes.test.ts",
+      "oid": "2caa30be74f99a3a5597bd2b61e2fab57aa59770",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoGumballCenter.test.ts",
+      "oid": "467a1317beca0922c2b84cab23b221622e0d8a37",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoGumballCut.test.ts",
+      "oid": "d69f0b964a7ef772123850ca0af7f1590ccd3502",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoGumballRotateShift.test.ts",
+      "oid": "8b667c8e8667ed0ae98f625c25de8ec4fc9cdd8b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoPointModifiers.test.ts",
+      "oid": "61d384e76096b6b0af129b132f0d934eca0c94e1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoPointModifiers.ts",
+      "oid": "0e200713e771a978897dc925e8e590d819fd8103",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoUiScale.test.ts",
+      "oid": "7bd2953d81ddc09ed3c13330a2247e8b9251c2b1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/rhinoZoomScope.test.ts",
+      "oid": "1e8225b35454b1c487b93b759b0931b5a62a819a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sceneSync.ts",
+      "oid": "d28ac88d020bf47869d0a3fb42ddb4257910973b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/selectedCadCurveBatch.test.ts",
+      "oid": "c5deedace3ef408ac08018f4b564966d837d2d91",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/selectedCadCurveBatch.ts",
+      "oid": "c16c88d95ef535701b51b1d69cab2d463077e2ea",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/selectedExactZoomBounds.ts",
+      "oid": "7e3dfbacddf1d4a91e4c3b2b7770d250567f5fd2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/selectionGesture.test.ts",
+      "oid": "653c853a082edde333ccbbdb09f8bef428a0da8e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/selectionGesture.ts",
+      "oid": "e95ae6342aba97ed65a23ab5986ca1a5e9ad8cfa",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/settledCamera.test.ts",
+      "oid": "55685c7c1ee34bfda5502fb8f911fb0a97c398c1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/settledCamera.ts",
+      "oid": "4fb38ff6d5300509934c9c559a3a66c1200ed1c9",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/settledLod.test.ts",
+      "oid": "6d9b99aac00ab42c5d1c828a01d86a456df4a27e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/settledLod.ts",
+      "oid": "f9e38e1ae47a93afa0bdca755175c0920e75e05e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sheetScale.test.ts",
+      "oid": "5a1f5e4f57b1e49b0731fd0976ee8bb7dbbc60a3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchAxis.test.ts",
+      "oid": "254165b2c9db0995b3b11078f0d6e94be4174df5",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchAxis.ts",
+      "oid": "38ba360841a722224b3f22b39354b8457331b70d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchCopyToggle.test.ts",
+      "oid": "3efd942b0120cfd23051b71b2dfba1161447ee28",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchCopyToggle.ts",
+      "oid": "84f45e41f71267c82be514b6422cbd1308c19299",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchKeys.test.ts",
+      "oid": "ec397a43603148a357a85ca6d4520122d966a527",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchKeys.ts",
+      "oid": "74214b94cc2ac1ccb4af08aaa8026dc8f46d3364",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPencilAxis.test.ts",
+      "oid": "57b85851a52daa02937945faf41c5c494cc938ca",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPencilAxis.ts",
+      "oid": "015ed8a24ec8615e2c1353e1880cd1af4a0572b6",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPencilReference.test.ts",
+      "oid": "35f81e6be4db0156d36ed5cfd9b03f211c4f7d08",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPencilReference.ts",
+      "oid": "cf997fd6837ce799a8153850910e91d895482b80",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPullFrontHit.test.ts",
+      "oid": "925b8098f84aa3c3fc4eb0b711ac77f0b150d68f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPullFrontHit.ts",
+      "oid": "4c087e8543e3b5e4e2f7a251ef192be5ca962ac0",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPullInput.test.ts",
+      "oid": "d9d64d6115f51eb49cb63cac1a131dd543c59822",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPullInput.ts",
+      "oid": "d62a6cbe55f7f3c047ad7c014b143cd16a86bc5c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPullNumeric.test.ts",
+      "oid": "04fd5ce791fe6c130d6c4d760fc5c6e2e72cc269",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchPullNumeric.ts",
+      "oid": "dd30f8735484eb53e088ed23c9c6b6b2a3ee2b5f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchRectangleProjection.ts",
+      "oid": "cdafdcf9df0384362c159b536c3f2531fd47ef40",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sketchUpTrayAppearance.ts",
+      "oid": "c68f22d5cd977aee4a38dbf16985b51e173b0339",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/smartTrack.ts",
+      "oid": "b822f1af8ebe6b6f4844b300c1886362fcfbac01",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/snapPointIndex.ts",
+      "oid": "233872041a300a2858701211198d0b4648209bcb",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/snapPointIndexPrepack.test.ts",
+      "oid": "d123ceab4f1d332efbe3dd58b1e6730155ea6b54",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/snapSegmentIndex.test.ts",
+      "oid": "3467f33d18a3c25dbbf9c91eab283b2f197e89a0",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/snapSegmentIndex.ts",
+      "oid": "0d8c76fb42ef19a7ad979838995fabeab15cb619",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/softwareRenderer.test.ts",
+      "oid": "869c7195e11d7facd93408d14eab1eae8c65f08c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/softwareRenderer.ts",
+      "oid": "ebc3156b8dcc4e867a4e105ef1761e79633765b9",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/studioEnv.ts",
+      "oid": "477968922d11a6c5b07da58fbfa7cbd842519038",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/subObject.ts",
+      "oid": "ca88a69fb3afa7e9dc65f557313ff0a20754a027",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sunFrustum.test.ts",
+      "oid": "571c7178e9049dddb2792caf7a316e7f30b58664",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sunFrustum.ts",
+      "oid": "16db4dd12b67047eb2789fd94663a61068c24fc8",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sunOrbit.test.ts",
+      "oid": "c12b90e7171d16d4fc1677b3a1cfdf81b4614e18",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/sunOrbit.ts",
+      "oid": "7e78668950b768ee9d92317b2f5abd3adf6bedbf",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/surfaceDistancePoint.test.ts",
+      "oid": "bb101f455ce410bf24c689eacdeaeab1693d9f97",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/surfaceDistancePoint.ts",
+      "oid": "4ce0718a2e96723aa4499e28846f3d5e566151b2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/surfaceExtrude.test.ts",
+      "oid": "8bf14ac9b00bb2a48adb4196a5099125ad311b6f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/surfaceExtrude.ts",
+      "oid": "4097d38b9a9a22e249689641b3824a8540222da1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/surfaceFinish.ts",
+      "oid": "8970bde4493cae53396f2a8134762cefb3adfd8c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/surveyMesh.test.ts",
+      "oid": "0d1268e92e3b833b319e8f9ec6990f4867a67b91",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/surveyMesh.ts",
+      "oid": "9cb18d558c7ce9a4c208e00912a86633abfa4ed8",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/textAnnotation.test.ts",
+      "oid": "89f28e3e8004e7a99a2e4d208e58c616933e51d4",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/textAnnotation.ts",
+      "oid": "d0afe20d6187f7704ae647543602a98141b9e2d1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/unionVisibleSamplesV2.test.ts",
+      "oid": "d635de06670c814f997b3798411a8a39f5e1c342",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/unionVisibleSamplesV2.ts",
+      "oid": "e09682bd7ca7c47eacff83c6c50e9f20295c2cd9",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useExactPreviewPresentationV2.ts",
+      "oid": "8b1d3189c8713172c8663d282252563fe91a14ff",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useKernelViewportPresentation.ts",
+      "oid": "a45459fec2b226186c6f485de6e01b2da91bd4bb",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useNativeDwgReferenceOverlay.ts",
+      "oid": "8af262732ae932454c46160dcd760b352ceb2e9b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useRhinoDockWidths.ts",
+      "oid": "e719850555a2966fc75ee817323bf1b453f1141d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useViewportCameraRig.ts",
+      "oid": "d47bcd3afc1afbfd1d57a4bd64022334b71fb459",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useViewportEnvironment.ts",
+      "oid": "8576b81a80f1d9d6bbbae58a9a33ef672309e773",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useViewportPointerFlow.ts",
+      "oid": "68a0f9059ee63bd41175527a5704b2b72dd08ae8",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useViewportSceneHost.ts",
+      "oid": "1903200ea07e984f7e481925031021454c6e8de3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/useWorkspaceUiScale.ts",
+      "oid": "468be97f6ec1b0c987f53b4e1ab0d03a6c7d5c4b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/uvMapping.ts",
+      "oid": "5735155a96287d01caf18fb70660654343aa9df9",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewport3DProps.ts",
+      "oid": "28a0df5ed6666723d9129ec18097b0a86546f47f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportCameraActions.test.ts",
+      "oid": "49134dc47b00e32dae4caefd7bc49cd59c913524",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportCameraActions.ts",
+      "oid": "063d175daf8a91fa6a6ec564ef213b813075e8f3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportCameraAudit.test.ts",
+      "oid": "331a50c5e53b5c8bcf84be4c14b73dda24db1fb1",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportContext.test.ts",
+      "oid": "4f3ca91c5c52f24f8f413e376309a28bbcc258db",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportContext.ts",
+      "oid": "6ca76052f5870abb621afdda3d6bfeb0d104245f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportCoreUtilsAudit.test.ts",
+      "oid": "f4efbfb364af201ef9971c06f5e1de39a339b77e",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportFocusLoss.ts",
+      "oid": "2479adb1cb1fabec9e027f6919848e0804642fb2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportFrameLoop.test.ts",
+      "oid": "672ec66c9c992eb684b84ac7f99a4e1f8b8557fb",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportFrameLoop.ts",
+      "oid": "b78ac79827bda4b3ed748be5f9c221ef245d4998",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportGumballController.test.ts",
+      "oid": "5edd5a1c0362296745ce7b62c09816771152578c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportGumballController.ts",
+      "oid": "8f1746bf7092b1107c90d43af45d29d098e3e555",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportHudStats.test.ts",
+      "oid": "f1372cfa972b6f1e52fd2a7429eeb87dff739e1f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportHudStats.ts",
+      "oid": "0e0a8d54fd0e338edec6bdc19dbc133ad0ccd618",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportOsnapQuery.ts",
+      "oid": "8f99a6c7255d6a2d382460ec71295bcd6f739306",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPickController.test.ts",
+      "oid": "3353d7ffd6ebef9ecd56f23f532ace00585bb408",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPickController.ts",
+      "oid": "4189ace910d95f148d94159d2f569b69f2a5fb9a",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPicking.ts",
+      "oid": "19350d60e8bfade35edcab90a94816a1539b2702",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPickingAudit.test.ts",
+      "oid": "7d8640d5448cbc94bc8b7aac377cf07b70765076",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPinnedCurvePoint.ts",
+      "oid": "832844d29786491a0231fa20b3837980ebfb69d0",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPointResolver.ts",
+      "oid": "6d2a9514ec11aa0e1988d00c2bc1d572b7f45c56",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPointerFlow.test.ts",
+      "oid": "b10c65f183fd27e23362a733f64ba3554cf6a11d",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPointerHover.ts",
+      "oid": "4c74399a793fb4a9dc3cf9a2476443cd47694952",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPointerMove.ts",
+      "oid": "86f43549230fff7ae34093e72b02acd8c9244d1b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPointerPorts.ts",
+      "oid": "15a8a1aa71ea7471f9c8b97f51e1b4dc6a0192c0",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPointerPress.ts",
+      "oid": "de41c636603a065c28fac53aac4f8914e157343c",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportPointerRelease.ts",
+      "oid": "1dd7e2b9d1c977febe7a649d7b3c200bc12d3806",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportSceneResources.ts",
+      "oid": "8fefe9e3d76263263c6b0a5cfd845684982f3b0f",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportSmartTrack.test.ts",
+      "oid": "2da06e4420cdf0a5e6411b1180403482b91e408b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportSmartTrack.ts",
+      "oid": "7ac5b6c54d4a83c0eeae9aab10e5e72e4d311348",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/viewportSnapMarqueeAudit.test.ts",
+      "oid": "d1db5aeda725420d30eec927d14f7b2243df4ca3",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/visualInferenceResolver.test.ts",
+      "oid": "f36d70362a4912006fe05882ec4082875b2cff6b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/visualLineInference.test.ts",
+      "oid": "a7c98eec7afc82e01cdc14d50e46ed66267dc5c2",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/src/viewport/visualLineInference.ts",
+      "oid": "6660a7719c6ad188f843030ae34e7cfda105483b",
+      "mode": "100644",
+      "category": "viewport"
+    },
+    {
+      "path": "apps/desktop/tsconfig.json",
+      "oid": "3f7d293766ccd9d12459534a804ab9c08976e2e0",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "apps/desktop/vite.config.ts",
+      "oid": "4df523bf630249ee370a8af7adca126700d27008",
+      "mode": "100644",
+      "category": "integration"
+    },
+    {
+      "path": "bench/pack10_large_render.py",
+      "oid": "494ad80c23c092363df08935270e952c0e517439",
+      "mode": "100644",
+      "category": "reference"
+    },
+    {
+      "path": "crates/tomo-cli/Cargo.toml",
+      "oid": "4f9b6420b10b0565a21e2f7cf0abc220d190fefa",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/examples/pack10_large_render_fixture.rs",
+      "oid": "807a4de5242250552c27d688c6b1019d31870e3a",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/animate.rs",
+      "oid": "5f7ae39235588812b151c1829ce892582e4c0a59",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/exact_cli.rs",
+      "oid": "30d1d0f2823061f92bee90c794341eac076615be",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "crates/tomo-cli/src/exact_io.rs",
+      "oid": "114bd299cac913721cdc2ccc63905a7871621415",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "crates/tomo-cli/src/main.rs",
+      "oid": "10a23f28362ca2d8b4b9ecba86ab8a67ce9c57b3",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/mcp.rs",
+      "oid": "d84fa39dfae6024ef364a6615a01e7ce94300327",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "crates/tomo-cli/src/native_asset_cli.rs",
+      "oid": "cb05b86c343ad19fd8ae14b3c1fc53278153a598",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "crates/tomo-cli/src/native_dwg_projection.rs",
+      "oid": "880f74c7b826f8a0e6087e9596f1ab1e6b3209ec",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "crates/tomo-cli/src/render.rs",
+      "oid": "353f2736b99a660b64f03f7caf7e8fc6fddcad2e",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/camera_scene.rs",
+      "oid": "b9fd2f1b7c7adc0591f3d4211a8db0da9ce7d3a1",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/environment.rs",
+      "oid": "e8037d60c5c11026b09e948929a80606b0ea6b5d",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/exact.rs",
+      "oid": "3f1450fdef9f09aab985d5688a4708ac18512cee",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/exact_annulus.rs",
+      "oid": "a2f077e788131cf5a390ba8e7c86c5274a6b0b80",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/exact_arc_profile.rs",
+      "oid": "f5c56a572ac6c315cfbf7406a4e7d468bd3aaaec",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/exact_occurrence_transform.rs",
+      "oid": "29e39e11458d246151be337af014a259140a0114",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/exact_occurrences.rs",
+      "oid": "ab54ce91e54bf80e3329a9215f88c26c2ea4986b",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/exact_shadow.rs",
+      "oid": "fc26f4c46713ef3451fe672bc9b5b242eebf84b0",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/exact_stream.rs",
+      "oid": "ba49b3bcf720b3df914a1c3c43bd4bd9fb5c79d2",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/sky_scene.rs",
+      "oid": "fedecadbf5ddc27bcc0163409f75c31eed9de61c",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/render/studio.rs",
+      "oid": "22dea349945851e1f3a0192bfbd0c678a23a5882",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/boolean_split.rs",
+      "oid": "bc2cf714c5b4e81f7b5fe35723f92e8e083e0200",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/analysis_environment.rs",
+      "oid": "bb99d4ec502059e8e54d5e8165a660e068b1909c",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/analysis_geometry.rs",
+      "oid": "b1a5c80279d766a1d6f35041299588c5156e46cc",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/analysis_structural.rs",
+      "oid": "4aa8a9b46c19562351faa0d4a094c2a3db8a2245",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/analysis_urban.rs",
+      "oid": "6728a76cbad8d1189388e5c071647773be17fcd1",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/architecture_fabrication.rs",
+      "oid": "51ba6bb731e602d732b2517868d4ed0acf77e500",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/architecture_parameters.rs",
+      "oid": "08931bfd82841f44fb220c2a47f293e3660e0e8b",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/curves.rs",
+      "oid": "54487a40e1fab192a3c497dca0a69b55dcdf467a",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/document_selection.rs",
+      "oid": "fd86b0037b64f367dd6f44c3b6ea11ad21ab169c",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/drafting_section.rs",
+      "oid": "cc8888595807a206549e396e242b87b7bc0abe09",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/exchange_bim.rs",
+      "oid": "0a2cc692e7bab568dc10ffbf1b8ae235444b3d42",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/mod.rs",
+      "oid": "669a1208e9108c85aa051b38ed19b60f8d40a0c4",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/parsing.rs",
+      "oid": "a950bcdc6cad28d242ceedc654387c6ac049e9fb",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/primitives.rs",
+      "oid": "3158c71a1adcfbd21c97acf90a356a2ff5b1c04b",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/solid_arguments.rs",
+      "oid": "c2cca3dc96dbcd152ff606b3e959679d036e4670",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/solids_booleans.rs",
+      "oid": "3bcc5e0692ad55cb7466c066358774f06117ad8a",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/subd.rs",
+      "oid": "503d94c62b64bb45ff42002e56789d37e647e2f9",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/surfaces.rs",
+      "oid": "96757bfb50c7cfdfc6b6a5e064784a6419ae36b4",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/tests/mod.rs",
+      "oid": "eef03d33ebe0b1772e4a38cc7739497952b5e852",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/tests/regression_1.rs",
+      "oid": "03d7630433d47871f895bef5c68a84f9d01d07bd",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/tests/regression_2.rs",
+      "oid": "e3f753b12aaa160f4ccba472be247402449a3c00",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/tests/regression_3.rs",
+      "oid": "b936b05ec1f28cbfc976a91dcb0c1dba3880beb4",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/tests/regression_4.rs",
+      "oid": "06d80ed6860163b55f3567a1d2a0c35061d8c2db",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/transform_arguments.rs",
+      "oid": "e329b067269b56b04ae74680df34a72223cbc067",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/commands/transforms.rs",
+      "oid": "94085ab756d1f1c4dd77fa28dbe46fb82ecc171d",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/export.rs",
+      "oid": "f23828896ea038cd40c7ff64f2d5b32f98d21692",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/extrusion.rs",
+      "oid": "511ee2e2f7f51ef69bcd55dde6637a975fd885ba",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/kernel.rs",
+      "oid": "1f2562262aa45c19c5cac2e566994b4fa2998b95",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/kernel_blueprint.rs",
+      "oid": "404d4947735fd08605d34ec4989ab05ee05674a5",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/src/scene/mod.rs",
+      "oid": "8f88ca8f95cceb655100d5f5c14d1760760a1a60",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/tests/g3_directional_shadow_cli.rs",
+      "oid": "978e5eef2c368a78595dc388fdfbd7fc040d2f53",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/tests/project_format_preflight.rs",
+      "oid": "b6c3b4715994d5c7a08b36bf22830f09a4e521ab",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-cli/tests/studio_materials.rs",
+      "oid": "0afed6204072157c4ee2da48e6b3ba5990add41f",
+      "mode": "100644",
+      "category": "cli"
+    },
+    {
+      "path": "crates/tomo-geom/src/solar_and_data_v9.rs",
+      "oid": "c2c3f55f8b76370eeaf0d0d6beae2c88fcd81299",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "crates/tomo-nurbs/src/brep/v2/projection_shadow.rs",
+      "oid": "c127408bd6e3e278dbf8a6cd1f2c0bc25ddf614c",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "crates/tomo-render-gpu/.gitignore",
+      "oid": "ea8c4bf7f35f6f77f75d92ad8ce8349f6e81ddba",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/Cargo.lock",
+      "oid": "45e6e7ff3d99ce247ebf103db6c458fa17ce6599",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/Cargo.toml",
+      "oid": "83bf64d666c1b58ff0d7f6aa7565599758040964",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/README.md",
+      "oid": "3ed9e76a4bb837a0f8efbc7dbdf29f63088d3469",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/native/Cargo.toml",
+      "oid": "f4387bd57b09be2ea419327a6fe1122c107e30a4",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/emission.rs",
+      "oid": "d74d1983b85e51f85721ea466b233111ccfe84b0",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/field.rs",
+      "oid": "ec769670863cdb41f3807d5b2afc1f4ae96cf7eb",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/glass.rs",
+      "oid": "dd7c85abaa46df1d4f6e66b1dd73dc7252aed28e",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/gpu.rs",
+      "oid": "8389819f324b84f0ee5c4f6c8c256e61caeaf697",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/gpu/detail.rs",
+      "oid": "1c18c6b6a8f174fbcb263a8b96240b2cc0784b31",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/gpu/fixtures.rs",
+      "oid": "7c1961dce7ba7f4d34ae8bc245e6c7724a9777d6",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/gpu/instances.rs",
+      "oid": "2c74f7058762c8c7a75e3a585fb243571efb2fec",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/instances.rs",
+      "oid": "e2577f7344f6208404acdce3ad8e0de58c8c15b8",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/lib.rs",
+      "oid": "84934e2043be3e0249966381738a29a22e6a9db9",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/packed_stream.rs",
+      "oid": "701c207b4d240f1d6d0ebc04d4e911a71c556906",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/scene.wgsl",
+      "oid": "f589f1efa6849152ba785f4e03ab57c728d9e7e5",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/bevel.rs",
+      "oid": "df2d1b74b6109c4c85d8b345c41d42bcd99d19df",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/bvh.rs",
+      "oid": "7a0c75c961230ff8a83c8d36da1a8447eb4e72d0",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/detail.rs",
+      "oid": "b74effa511c3de571abaf9faac77e86851437189",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/finish.rs",
+      "oid": "f532ce94feee71bfcd1b13306b14aa981267cbd4",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/fixtures.rs",
+      "oid": "fd85419158208750751124274e2b8ed5bd98cc09",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/linework.rs",
+      "oid": "cbd308863cc98d1b562c18a5fb0d0ae2b801abb4",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/mod.rs",
+      "oid": "3dfabcd82237a113934ad8a6a556e437c229894b",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/parallel.rs",
+      "oid": "f65b71b4395ff43193c0a467d6cce4ab755e264d",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/passes.rs",
+      "oid": "bf8c2b6b976333e4ead70276018454641e63c815",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/science.rs",
+      "oid": "c64a054df91c2f392182d6d63663d659144bf24d",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/science/radiation.rs",
+      "oid": "e87069923331474d05e87e3605e565715d31c359",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/science/tests.rs",
+      "oid": "f95b4eeb38c8fe74d4c220fde3010bd9e3c0cba2",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/src/trace/science_packet.rs",
+      "oid": "e378711e8ded44e2d5296c1510906837ff82883d",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/tests/architecture.rs",
+      "oid": "9c5ba9b8c435a80152f8eb3766ac2f5f652129bf",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/tests/architecture/README.md",
+      "oid": "246383873da8fcc201bc422182017c5ac032b069",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/tests/architecture/compare.html",
+      "oid": "d197194a30de750d940ae5289eecdcd0867bb385",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "crates/tomo-render-gpu/tests/architecture/scenes.rs",
+      "oid": "8946c15b7514b53687a006d4b742496b9f39e05b",
+      "mode": "100644",
+      "category": "gpu-trace"
+    },
+    {
+      "path": "docs/RENDER-ASSET-PROGRAM.md",
+      "oid": "2559896a3147387079824ebb02926e24fa9d12c7",
+      "mode": "100644",
+      "category": "reference"
+    },
+    {
+      "path": "docs/RENDER-ASSET-ROADMAP.md",
+      "oid": "66e5fb93dd2fdcd7d2d26ddfe9c2d98caa2dd239",
+      "mode": "100644",
+      "category": "reference"
+    },
+    {
+      "path": "tools/benchmark/run.mjs",
+      "oid": "fac23763ce2df96e6b560fafad0ba2c5a5b5030d",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "tools/cad-smoke/first-visible-frame.cjs",
+      "oid": "86ec967f854532d24645755048ef5a4790de1fd8",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "tools/cad-smoke/perf/osnap-cad-hot.cjs",
+      "oid": "6f01a3f00e088673ded251d653798d4237a0cc2e",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "tools/cad-smoke/perf/osnap-packed-lifecycle-worker.cjs",
+      "oid": "cda46e7c47efc9d16a96354c4542403498246689",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "tools/cad-smoke/project-clipping-reset.cjs",
+      "oid": "02062b6ffe15719c1a342e4549a4c03dea9aa080",
+      "mode": "100644",
+      "category": "host"
+    },
+    {
+      "path": "apps/desktop/src/app/exactDocumentEditV2.ts",
+      "mode": "100644",
+      "oid": "6f3293137d95a78254b471ba710e386b1f078711",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/kernelReadProjectionV2.ts",
+      "mode": "100644",
+      "oid": "96236a5d45f3b1d8ed9255a90aec546095412660",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/arch.ts",
+      "mode": "100644",
+      "oid": "d1794b38c7fb787c103cea4c6291973c852e76ad",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/api/canonicalBoxSideWitness.json",
+      "mode": "100644",
+      "oid": "ad1e6e91ec46ba79008eb6daabc3be5ff10fa419",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/kernelSessionProjectHostV2.ts",
+      "mode": "100644",
+      "oid": "5c73517f10feb4d1003a814855983ea82947a0c4",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/toolbarConfig.ts",
+      "mode": "100644",
+      "oid": "b2450f2defc27e030ed16ee7d784365acb254209",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/__tests__/submitNamedTool.ts",
+      "mode": "100644",
+      "oid": "05b8752062ff126438884100fae214f1a9f98927",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/workspaceLayers.ts",
+      "mode": "100644",
+      "oid": "305bec342ffbf4dc3a6bbfb330dc5a59f2664851",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactInteractionSelectionV2.ts",
+      "mode": "100644",
+      "oid": "b21d74dfe1d092ea9c2fb9833e4568902e31d505",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/components/rhinoRightPanelRegistry.ts",
+      "mode": "100644",
+      "oid": "0c7d92456171f4487d2831aedf7bbe7411902e30",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/types.ts",
+      "mode": "100644",
+      "oid": "3861bfe86476f020f944e0d79c50dd19a4f234d0",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/projectPersistence.ts",
+      "mode": "100644",
+      "oid": "ce010edcf067d53203b29af7f709d9cb0347d853",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/meshBufferIo.ts",
+      "mode": "100644",
+      "oid": "b8fde0162d3afc3de38b55f74548519ec9f1b8d2",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/constants.ts",
+      "mode": "100644",
+      "oid": "51b110346cf9efabffcaa9490c83e92c9a447bb7",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/retainedDxfArchive.ts",
+      "mode": "100644",
+      "oid": "9fdb36943fdea7f13f06f3066d495a80e3ba73c4",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/retainedDxfLineGraph.ts",
+      "mode": "100644",
+      "oid": "e6a419a72ce9684ae53f094ce4991ada4b9781ff",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/retainedDxfLinePreview.ts",
+      "mode": "100644",
+      "oid": "a796d0e72ab562e1a9b34f503fec56c1739a16cd",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/interactive.ts",
+      "mode": "100644",
+      "oid": "68a4fcbddb7ee14380a69274cda598a82b035d27",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/dimensionAnnotation.ts",
+      "mode": "100644",
+      "oid": "86ca86e7db96cd8ffb103a2f894feaac83fc1613",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/documentStore.ts",
+      "mode": "100644",
+      "oid": "a98cc785d98073cfe8a6afe379e04fe3c9a75f7d",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/auxiliaryObjectEdit.ts",
+      "mode": "100644",
+      "oid": "1457bfae61a1cd49be56697f35c0607ecf9fc463",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/interactionPreference.ts",
+      "mode": "100644",
+      "oid": "1580a894bbd4105b278e0b64c998b707385bf5f4",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/directOrdinaryCopy.ts",
+      "mode": "100644",
+      "oid": "4ee13f9745949f4459632ccaf68df0afff22c329",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/axisBox.ts",
+      "mode": "100644",
+      "oid": "de7adfb4c7ec2176692a6f169951203b173dc557",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/measurement.ts",
+      "mode": "100644",
+      "oid": "50d13ce0bacd5aa9c96fc4b01a9860b61a601ddc",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/tomoCad.ts",
+      "mode": "100644",
+      "oid": "3f54404d4cd5d586e52ca8aa39f682e605531957",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactContourAppV2.tsx",
+      "mode": "100644",
+      "oid": "3aa71382ba57a95c627e13089739894ff2b4e27c",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/orientedBoxGesture.ts",
+      "mode": "100644",
+      "oid": "de2ba0f69ecaba49c1aa733cf12d292459727edd",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactBatchTargetsV2.ts",
+      "mode": "100644",
+      "oid": "dc8cc261cf0b9d4f9cbcc41484b036e1d5654872",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/meshBuilders.ts",
+      "mode": "100644",
+      "oid": "2ae10531567851c26b4a4c091c1e366867d77144",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactAuthoringV2.ts",
+      "mode": "100644",
+      "oid": "21d894e5c60d03e159eb8edfd617cda570637f06",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/boundOffsetBindingV2.ts",
+      "mode": "100644",
+      "oid": "0a431937a73932780df72e168c46df38054feb25",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactGumballInteractionV2.ts",
+      "mode": "100644",
+      "oid": "4d68910473e8eed79fc23b721df3b465a468a6b6",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactPointCatalogV2.ts",
+      "mode": "100644",
+      "oid": "0720578623916840f8f1d64281d240e225b4a53f",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactSubobjectEditV2.ts",
+      "mode": "100644",
+      "oid": "f93ec40a838086d1f03fa4d33ef18b5e01526920",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/kernelSurfaceCurvatureV2.ts",
+      "mode": "100644",
+      "oid": "24fd07ad52a706262a23b3f0d6b41b8364a7962c",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/math.ts",
+      "mode": "100644",
+      "oid": "fd330662e3c05ed83cc0f6efda19866497f459e3",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/rhino/pushPullEdit.ts",
+      "mode": "100644",
+      "oid": "9dcbd1a4d8d0ae87b0d87e1cb79f082e98cb99e5",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactGumballExtrudeV2.ts",
+      "mode": "100644",
+      "oid": "6de5e533ccd65c9a710a2cdcd1d7cdfc728c625c",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactSubGripFrameV2.ts",
+      "mode": "100644",
+      "oid": "985517ff6a91f9713f1a919feb29eff374194b38",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/kernelReadProjection.ts",
+      "mode": "100644",
+      "oid": "0e354c9a03ba009ff641d1096d2615b6c887640a",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactGroupEditV2.ts",
+      "mode": "100644",
+      "oid": "256a22d8b6d7c1815d63e83fa797e506ee275677",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactCornerToolV2.ts",
+      "mode": "100644",
+      "oid": "a8028a2eb505ef96089b8afd5cc91dc66de63103",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactPointCommandV2.ts",
+      "mode": "100644",
+      "oid": "d57eca2d8ec5e3f2134cc8f5cb2a00d67cae0d9a",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactLayerCreationV2.ts",
+      "mode": "100644",
+      "oid": "2f125cf6b42f9827caff119d6a399e0b674861b9",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/referenceStrokeContrast.ts",
+      "mode": "100644",
+      "oid": "514799601f09f70a5b53ca83b524cceea13489de",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/components/NativeTomoAIDesignNotices.tsx",
+      "mode": "100644",
+      "oid": "176984519ab5d4a521165d41a838e1a4044c97b5",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/nativeTomoAiRootReview.ts",
+      "mode": "100644",
+      "oid": "f1e5dd528e29efdfd87fef1eb5f3ded2f6c76990",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/nativeTomoAiStageProjectionV2.ts",
+      "mode": "100644",
+      "oid": "71053485314294a76d86b486edc7ef1f9ec964e1",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/packedMixedDxfCpuImport.ts",
+      "mode": "100644",
+      "oid": "b10c6a732bf4d5c9d1c715ce3c11ff5a29971acc",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/dxfReader.worker.ts",
+      "mode": "100644",
+      "oid": "65fd07559b10eaf8ffcc2ce5a0d0a67ff3c645e8",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/packedMixedDxfReceipt.ts",
+      "mode": "100644",
+      "oid": "f38864c406bdefeb7ffaf50bc9b296cc8d0944b4",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/rectangleSurface.ts",
+      "mode": "100644",
+      "oid": "13b8cde63eb71d575ba9aaee08b5de1587907bca",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/meshVolumeGate.ts",
+      "mode": "100644",
+      "oid": "f27bc52df81fd4025d1a784ce027939016cdaa77",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/facePlane.ts",
+      "mode": "100644",
+      "oid": "a3e3bdf7e640d4ec2cd55157de519b1888ff3bf0",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/blueprint/bakeOwnership.ts",
+      "mode": "100644",
+      "oid": "45786d4d80d29cbba118586ca2f833e490aa6dd2",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/protectedObjectPick.ts",
+      "mode": "100644",
+      "oid": "79e4b394725b924a39f7750ac2931c87455d601d",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/rectangleDivider.ts",
+      "mode": "100644",
+      "oid": "056ad71d8ebad32a9e84f28f8030f3e39d2ada53",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/referenceImage.ts",
+      "mode": "100644",
+      "oid": "1fb66f87c48d209dd579b1e88d5374195d178c9d",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/rhino/wallHole.ts",
+      "mode": "100644",
+      "oid": "735355d5e3ce05a753dc024b956f6bc80f3e87f7",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/commandPhysicalKeys.ts",
+      "mode": "100644",
+      "oid": "7723a535d06920374badf47f9f2c372597423a9b",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/components/CommandBar.tsx",
+      "mode": "100644",
+      "oid": "ed96483b10e3d5b97536801d50f418068a6de6c6",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactPushPullOptionsV2.ts",
+      "mode": "100644",
+      "oid": "52ecc0b805a989a8c231efe6fc16b091ea0f9d6a",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/rhino/sketchPushPull.ts",
+      "mode": "100644",
+      "oid": "3101b2fa2667576213531800ac3269e3b517e653",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/localOps.ts",
+      "mode": "100644",
+      "oid": "0014da3391039bddd77382675e490ce713b2905a",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/splitResultPreviewV2.ts",
+      "mode": "100644",
+      "oid": "7c1965d1db26294e0ba842e0a74f9011474effbf",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/workspaceInteractionDraft.ts",
+      "mode": "100644",
+      "oid": "19cbbc68f69b4a96594a6ad65cb9cbf7071bdd98",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/useExactRootSelectionRegistrationV2.ts",
+      "mode": "100644",
+      "oid": "a55d5151b5249172022db07ff635231730d12d9f",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/subd.ts",
+      "mode": "100644",
+      "oid": "89e9cf12466ca6f8fd672c9e5c470e6d81037899",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/components/SelectionFilterBar.tsx",
+      "mode": "100644",
+      "oid": "96dccbb3bd96d38090370085dd6910937a6e0efc",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/cad/importArrival.ts",
+      "mode": "100644",
+      "oid": "e15da35c3b766dbc16f70d101c52e12685851f9f",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/rhino/ordinaryCurveEdits.ts",
+      "mode": "100644",
+      "oid": "f3b09b00b47f8190dba09a911187099963e918b2",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/core/geometry/subdPickTopology.ts",
+      "mode": "100644",
+      "oid": "97c1ee8ae803c0502baa308947c4ad9910360842",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/rhino/knifeStripSession.ts",
+      "mode": "100644",
+      "oid": "0d3ff2f200dfd9a7bf568a5b4046ddd69ac0ed94",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/exactSingleComponentToolV2.ts",
+      "mode": "100644",
+      "oid": "bc55d828fb2f007340c9a3f9a57bea77d01589d0",
+      "category": "host-import"
+    },
+    {
+      "path": "apps/desktop/src/app/platformKeys.ts",
+      "mode": "100644",
+      "oid": "2e3f9a48839c9b8617c4dcb5f0e307657c46a834",
+      "category": "host-import"
+    }
+  ]
+}

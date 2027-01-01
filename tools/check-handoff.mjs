@@ -3,7 +3,7 @@ import { posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 
-export const required = ['README.md', 'AGENTS.md', 'ARCHITECTURE.md', 'ROADMAP.md',
+export const required = ['MIGRATION.md', 'upstream/tomo3d/LICENSE-COMMERCIAL.md', 'upstream/tomo3d/THIRD_PARTY_NOTICES.md','README.md', 'AGENTS.md', 'ARCHITECTURE.md', 'ROADMAP.md',
   'docs/STATUS.md', 'docs/DOT-PLAYBOOK.md', 'docs/REQUIREMENTS.md', 'docs/ACCEPTANCE.md']
 export function readDocs() {
   return new Map(required.map(p => [p, readFileSync(new URL('../' + p, import.meta.url), 'utf8')]))
@@ -25,14 +25,14 @@ export function check(docs) {
     assert.ok(id && !seen.has(id) && task.startsWith('[#'+id+']('+base+'issues/'+id+') '), task)
     assert.ok(m && stage === '[R'+m+']('+base+'milestone/'+m+')', stage)
     assert.match(owner, /^A[1-6]$/)
-    if (id === '2' || id === '13') assert.equal(deps, '无')
+    if (id === '2') assert.equal(deps, '无')
     else for (const dep of deps.split('、')) {
       assert.ok(/^#\d+$/.test(dep) && seen.has(dep.slice(1)), 'invalid dependency ' + dep)
     }
     seen.add(id)
     stages.add(m)
   }
-  for (let i=2; i<=13; i++) assert.ok(seen.has(String(i)), 'missing issue ' + i)
+  for (let i=2; i<=12; i++) assert.ok(seen.has(String(i)), 'missing issue ' + i)
   assert.equal(stages.size, 6)
   return seen.size
 }

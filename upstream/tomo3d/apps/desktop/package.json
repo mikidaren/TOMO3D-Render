@@ -1,0 +1,36 @@
+{
+  "name": "tomo-desktop",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "version": "0.3.9-Beta",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-render.mjs && vite",
+    "prebuild": "node scripts/release.mjs check",
+    "build": "node scripts/build-kernel.mjs && node scripts/build-render.mjs && tsc && vite build && node scripts/build-kernel.mjs --verify-dist",
+    "progress": "node scripts/release.mjs progress",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --pool=threads",
+    "test:changed": "vitest run --pool=threads --changed origin/main",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.1.1",
+    "lucide-react": "^0.460.0",
+    "openskp": "^1.9.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.9"
+  }
+}
