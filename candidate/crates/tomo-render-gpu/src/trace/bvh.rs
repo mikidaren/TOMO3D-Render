@@ -44,23 +44,26 @@ impl Scene {
         Self::placed(data, &[])
     }
     pub fn placed(data: &[f32], placements: &[f32]) -> Self {
+        Self::placed_with_bins(data, placements, false)
+    }
+    pub(super) fn placed_with_bins(data: &[f32], placements: &[f32], binned: bool) -> Self {
         let mut groups = vec![];
         let mut start = data.len() / 12;
         let mut end = start;
         for run in crate::instances::runs(placements) {
             start = start.min(run.vertices.start);
             end = run.vertices.end;
-            let local = Self::build(data, run.vertices.start / 3..end / 3);
+            let local = Self::build(data, run.vertices.start / 3..end / 3, binned);
             groups.push((local, run.matrices.iter().map(|m| m.inverse()).collect()));
         }
-        let mut scene = Self::build(data, (0..start / 3).chain(end / 3..data.len() / 36));
+        let mut scene = Self::build(data, (0..start / 3).chain(end / 3..data.len() / 36), binned);
         for (local, _) in &groups {
             scene.epsilon = scene.epsilon.max(local.epsilon);
         }
         scene.groups = groups;
         scene
     }
-    fn build(data: &[f32], indices: impl Iterator<Item = usize>) -> Self {
+    fn build(data: &[f32], indices: impl Iterator<Item = usize>, binned: bool) -> Self {
         let faces: Vec<_> = indices
             .map(|index| {
                 let row = &data[index * 36..];
@@ -88,7 +91,7 @@ impl Scene {
             epsilon: 0.,
         };
         if count != 0 {
-            scene.split(0, count);
+            scene.split(0, count, binned);
             let root = &scene.nodes[0];
             scene.epsilon = (root.hi - root.lo).max_element() * 1.0e-6;
             // Keep true edges strictly inside the slabs so axis-aligned rays
@@ -100,7 +103,7 @@ impl Scene {
         }
         scene
     }
-    fn split(&mut self, first: usize, count: usize) {
+    fn split(&mut self, first: usize, count: usize, binned: bool) {
         let mut lo = Vec3::splat(f32::INFINITY);
         let mut hi = -lo;
         let rows = &mut self.faces[first..first + count];
@@ -118,11 +121,15 @@ impl Scene {
             skip: index + 1,
         });
         if !leaf {
-            let axis = (hi - lo).max_position();
+            let (axis, mid) = if binned && count >= 64 {
+                binned_split(rows, lo, hi).unwrap_or(((hi - lo).max_position(), count / 2))
+            } else {
+                ((hi - lo).max_position(), count / 2)
+            };
             let center = |f: &Triangle| f.a[axis] + (f.u[axis] + f.v[axis]) / 3.;
-            rows.select_nth_unstable_by(count / 2, |a, b| center(a).total_cmp(&center(b)));
-            self.split(first, count / 2);
-            self.split(first + count / 2, count - count / 2);
+            rows.select_nth_unstable_by(mid, |a, b| center(a).total_cmp(&center(b)));
+            self.split(first, mid, binned);
+            self.split(first + mid, count - mid, binned);
             self.nodes[index].skip = self.nodes.len();
         }
     }
@@ -217,6 +224,93 @@ impl Scene {
         }
         result
     }
+}
+
+// Binned surface-area heuristic inspired by NanoRT. See docs/bvh-sah.md.
+// Keep the bin storage out of recursive frames and retain median fallback.
+#[inline(never)]
+fn binned_split(faces: &[Triangle], lo: Vec3, hi: Vec3) -> Option<(usize, usize)> {
+    #[derive(Clone, Copy)]
+    struct Bin { lo: Vec3, hi: Vec3, count: usize }
+    impl Bin {
+        fn add(&mut self, b: Self) {
+            self.lo = self.lo.min(b.lo);
+            self.hi = self.hi.max(b.hi);
+            self.count += b.count;
+        }
+        fn cost(self) -> f32 {
+            if self.count == 0 { return 0.; }
+            let s = self.hi - self.lo;
+            (s.x * s.y + s.y * s.z + s.z * s.x) * self.count as f32
+        }
+    }
+    const N: usize = 12;
+    let empty = Bin { lo: Vec3::splat(f32::INFINITY), hi: Vec3::splat(f32::NEG_INFINITY), count: 0 };
+    let mut bins = [[empty; N]; 3];
+    let span = hi - lo;
+    let scale = Vec3::splat(N as f32) / span.max(Vec3::splat(f32::MIN_POSITIVE));
+    for f in faces {
+        let center = f.a + (f.u + f.v) / 3.;
+        let index = (center - lo) * scale;
+        let bounds = Bin {
+            lo: f.a.min(f.a + f.u).min(f.a + f.v),
+            hi: f.a.max(f.a + f.u).max(f.a + f.v),
+            count: 1,
+        };
+        for axis in 0..3 {
+            bins[axis][(index[axis] as usize).min(N - 1)].add(bounds);
+        }
+    }
+    let mut best = None;
+    let mut cost = f32::INFINITY;
+    for (axis, row) in bins.iter().enumerate() {
+        let mut right = empty;
+        let mut suffix = [0.; N];
+        for i in (1..N).rev() {
+            right.add(row[i]);
+            suffix[i] = right.cost();
+        }
+        let mut left = empty;
+        for i in 1..N {
+            left.add(row[i - 1]);
+            // Bound recursion on highly skewed distributions.
+            if left.count.min(faces.len() - left.count) < faces.len() / 8 { continue; }
+            let combined = left.cost() + suffix[i];
+            if combined < cost {
+                cost = combined;
+                best = Some((axis, left.count));
+            }
+        }
+    }
+    best
+}
+
+#[test]
+fn binned_tree_matches_flat_scan_for_distinct_depths() {
+    let mut vertices = Vec::new();
+    for i in 0..512 {
+        let x = (i % 16) as f32 * 3.;
+        let y = (i / 16 % 16) as f32 * 2.;
+        let z = 1. + (i % 7) as f32;
+        for [u, v] in [[-1., -1.], [1., -1.], [0., 1.]] {
+            vertices.extend([x + u, y + v, z, 0., 0., -1., 1., 1., 1., 1., 0., 1.]);
+        }
+    }
+    let scene = Scene::placed_with_bins(&vertices, &[], true);
+    let mut flat = Scene::new(&vertices);
+    flat.faces.sort_by_key(|f| f.index);
+    flat.nodes.truncate(1);
+    flat.nodes[0].count = flat.faces.len();
+    flat.nodes[0].skip = 1;
+    for i in 0..4096 {
+        let origin = Vec3::new((i % 64) as f32 * 0.75, (i / 64) as f32 * 0.5, 0.);
+        let direction = if i % 3 == 0 { Vec3::Z } else { Vec3::new(0.1, -0.2, 1.).normalize() };
+        let hit = |s: &Scene| s.cast(origin, direction).map(|h| (h.face.index, h.distance));
+        assert_eq!(hit(&scene), hit(&flat));
+    }
+    let copies = vertices[..36].repeat(256);
+    let same = Scene::placed_with_bins(&copies, &[], true);
+    assert_eq!(same.cast(Vec3::ZERO, Vec3::Z).unwrap().distance, 1.);
 }
 
 #[test]

@@ -1,0 +1,52 @@
+# Optional binned BVH
+
+Use `Still::placed_binned` or its WASM equivalent for opt-in testing. The default `placed` still uses median splits. Construction of each local tree uses 12 bins on each axis for nodes with at least 64 triangles. A prefix and suffix sweep estimates traversal cost from bounding surface areas weighted by primitive counts. Each child gets at least floor(n/8) faces. If all centroids collapse or no finite eligible cost is available, use the existing median split.
+
+The tree changes traversal order. Coplanar or coincident hits can select a different first face. This is **not** a bit-identical substitute. The geometry, transforms, direct triangle intersection, face indices and mask tests are unchanged. No automatic selection or host change.
+
+## Reproduce
+
+From the Render repository, use the staged candidate described in [migration](../MIGRATION.md). Copy benchmarks/bvh_compare.rs into the staged crate's tests directory, alongside architecture.rs. Run `cargo test --release --locked --test bvh_compare -- --nocapture` from that crate with its own target directory. Six existing fixtures use 192×128, 16 samples per pixel and denoising. Each method warms up once, then runs five times in alternating order. Times are microseconds. Check the changed byte count and maximum absolute delta against the median-split frame as well as speed. The test checks repeatability for each method, not equality between methods.
+
+## Local measurements
+
+Windows, Rust release build, 31 workers, base a8caa1d. The [60 measured runs](../benchmarks/bvh-windows.csv) include both methods. The median of the six summed render times per round fell from 2945601 to 2590150 microseconds. Setup excludes rendering. The museum regressed, so this is an experimental choice. These numbers are not a general speed guarantee. The optional path is not a GPU benchmark.
+
+| Scene | Build median / binned (µs) | Render median / binned (µs) | Changed bytes | Peak |
+|---|---:|---:|---:|---:|
+| museum | 55 / 69 | 146392 / 169945 | 0 | 0 |
+| living | 97 / 116 | 333282 / 309703 | 0 | 0 |
+| curtain | 98 / 127 | 554312 / 462056 | 9 | 1 |
+| night | 99 / 126 | 865734 / 644268 | 17 | 1 |
+| garden | 362 / 323 | 120382 / 119857 | 0 | 0 |
+| district | 47 / 48 | 925274 / 896975 | 0 | 0 |
+
+Default output still matched the six pre-change references exactly. WASM in Node reproduced each method's respective native frames. An exploratory alternative with 128-face threshold and a different equal-depth rule changed channels by up to 64 and was discarded. The optional path retains first-hit tie behavior, with no preference for lower face indices.
+
+## Source and license
+
+The approach follows the [NanoRT binned SAH sweep](https://github.com/lighttransport/nanort/blob/cdf474ae9176b87a9334c858bb06c9e028ed0e0d/nanort.h). TOMO uses its own Rust implementation and reuses its existing in-place selection and stackless traversal. No C++ runtime is required.
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2015 - Present: Light Transport Entertainment Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
