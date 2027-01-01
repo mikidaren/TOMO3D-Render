@@ -14,7 +14,7 @@ pub(crate) struct Node {
 }
 enum Kind {
     Leaf(Vec<usize>),
-    Split(Box<Node>, Box<Node>),
+    Split(usize, Box<Node>, Box<Node>),
 }
 impl Node {
     pub fn build(ts: &[Triangle], ids: &mut [usize]) -> Self {
@@ -39,13 +39,19 @@ impl Node {
                 centroid(a).total_cmp(&centroid(b)).then(a.cmp(&b))
             });
             let (a, b) = ids.split_at_mut(mid);
-            Kind::Split(Box::new(Self::build(ts, a)), Box::new(Self::build(ts, b)))
+            Kind::Split(
+                axis,
+                Box::new(Self::build(ts, a)),
+                Box::new(Self::build(ts, b)),
+            )
         };
         Self { lo, hi, kind }
     }
     pub fn trace(&self, ts: &[Triangle], o: V, d: V, best: &mut Option<Hit>) {
         let mut near = EPS;
-        let mut far = best.map_or(f64::INFINITY, |h| h.distance);
+        // Slab division and triangle intersection can round a shared plane
+        // differently. Pad only the pruning bound, never the actual hit test.
+        let mut far = best.map_or(f64::INFINITY, |h| h.distance * (1. + 8. * f64::EPSILON));
         for i in 0..3 {
             let a = self.lo.at(i) - o.at(i);
             let b = self.hi.at(i) - o.at(i);
@@ -63,9 +69,12 @@ impl Node {
             }
         }
         match &self.kind {
-            Kind::Split(a, b) => {
-                a.trace(ts, o, d, best);
-                b.trace(ts, o, d, best)
+            Kind::Split(axis, a, b) => {
+                // Visit the likely nearer centroid range first. Both children
+                // still test their bounds, including overlapping/tied faces.
+                let (first, second) = if d.at(*axis) < 0. { (b, a) } else { (a, b) };
+                first.trace(ts, o, d, best);
+                second.trace(ts, o, d, best)
             }
             Kind::Leaf(ids) => {
                 for &index in ids {
