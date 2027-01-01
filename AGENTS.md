@@ -1,6 +1,6 @@
 # TOMO Render · Agent 工作指令
 
-适用主 DOT、子代理、人工贡献者和接力会话。只操作 mikidaren/TOMO3D-Render，默认分支 main。用户当前委托到 R0。没有新的实施授权时，不启动引擎迁移、建模、部署、发布或持续任务。
+适用主 DOT、子代理、人工贡献者和接力会话。只操作 mikidaren/TOMO3D-Render，默认分支 main。先读 [迁入说明](MIGRATION.md)。#15 优先于旧路线。upstream/tomo3d 只读。先确认原版，再基于它分层重写。独立原型仅作对照，不可替代原版。禁止运行 Three.js 或细化案例。未获授权不得改原仓、部署或发布。
 
 ## 先读再领
 

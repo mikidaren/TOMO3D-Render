@@ -1,0 +1,41 @@
+[workspace]
+exclude = ["crates/tomo-kernel-wasm"]
+resolver = "2"
+members = [
+    "crates/tomo-geom",
+    "crates/tomo-nurbs",
+    "crates/tomo-subd",
+    "crates/tomo-blueprint",
+    "crates/tomo-cli",
+    "crates/tomo-cad",
+    "crates/tomo-dxf-arc",
+    "crates/tomo-skp",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.3.9-Beta"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+uuid = { version = "1.11", features = ["v4", "serde"] }
+tomo-geom = { path = "crates/tomo-geom" }
+tomo-nurbs = { path = "crates/tomo-nurbs" }
+tomo-subd = { path = "crates/tomo-subd" }
+tomo-blueprint = { path = "crates/tomo-blueprint" }
+tomo-cad = { path = "crates/tomo-cad" }
+tomo-dxf-arc = { path = "crates/tomo-dxf-arc" }
+tomo-skp = { path = "crates/tomo-skp" }
+
+# TOMOAI's embedded host retains full pre/post source and carrier SHA-256
+# checks. Optimize only this digest package in development/test builds;
+# release profiles are already optimized.
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.test.package.sha2]
+opt-level = 3

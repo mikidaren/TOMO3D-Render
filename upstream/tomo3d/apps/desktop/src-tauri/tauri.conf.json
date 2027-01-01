@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TOMO3D",
+  "version": "0.3.9-Beta",
+  "identifier": "dev.mikidaren.tomo3d",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "TOMO3D 图谋 · AI CAD & Parametric Modeling",
+        "width": 1520,
+        "height": 940,
+        "minWidth": 1080,
+        "minHeight": 700,
+        "resizable": true,
+        "browserAcceleratorKeys": false
+      }
+    ],
+    "security": {
+      "csp": null,
+      "capabilities": [
+        "default"
+      ]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "publisher": "mikidaren",
+    "shortDescription": "Architectural CAD and parametric modeling",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "wix": {
+        "version": "0.3.9.0"
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # 当前状态
 
-R0 已建立需求、架构提案、[路线图](../ROADMAP.md)、治理检查与 [GitHub 主线](https://github.com/mikidaren/TOMO3D-Render/issues/1)。R1–R6 未验收。初始提交、检查环境和结果见主线评论。未迁移代码，未替换宿主，未部署。
+当前主线为 [#15](https://github.com/mikidaren/TOMO3D-Render/issues/15) 和 [迁入说明](../MIGRATION.md)。锁定 TOMO3D d3e05ed，共 851 个原始文件。保留来源许可和独立宿主依赖。#14 仅作实验对照，合并前须协调路线与文档，不得覆盖迁入状态。
 
-下一项为 [#2](https://github.com/mikidaren/TOMO3D-Render/issues/2)。获得实施授权后，按 [手册](DOT-PLAYBOOK.md) 核对实时分支与 PR。A1 先锁定授权输入和两次导出读回，交付快照正反例。A6 接着建立同镜基线。后端选择待定。
+已核验原版 Rust 测试 47 项通过、2 项上游默认忽略，WASM release 构建和 31 项声明核对通过，隔离宿主 TypeScript 检查通过。替换探针仅验证文件选择，两份宿主隔离。未验证真实 GPU、桌面 Tauri 交互、CLI 全链、生产切换和重写后的画质。未修改原仓，未部署。
 
-已知缺口为第三镜室内穿行、素材授权清单、宿主版本锁定、真机预算与独立审片。威利斯仅作研究样板，不声称实测复原或获得 SOM 背书。后续更新写明 SHA、结果、缺测、回滚点与下一项。
+下一步在原版上锁定 TR01 数据包和 Worker 的请求、取消与回收行为，再动光学内核。工作前先核对 [Agent 规则](../AGENTS.md)、[手册](DOT-PLAYBOOK.md) 和全部开放 PR。
