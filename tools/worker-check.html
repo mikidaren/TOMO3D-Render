@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Running</title>
+<h1>Still Worker regression</h1>
+<pre></pre>
+<script type="module">
+const log = text => document.querySelector('pre').textContent += text + '\n'
+const url = new URL('./tomo_render.js', location.href).href
+const create = () => new Worker('./trace.worker.js', {type:'module'})
+function request(worker, payload) {
+  return new Promise((resolve,reject) => {
+    const timer = setTimeout(() => reject(Error('strip timed out')), 60000)
+    worker.onerror = e => {clearTimeout(timer); reject(Error(e.message))}
+    worker.onmessage = ({data}) => {
+      clearTimeout(timer)
+      if (data.error || data.start !== payload.start || data.rows !== payload.rows ||
+          !(data.rgba instanceof Uint8Array) || data.rgba.length !== 192 * 4 * data.rows)
+        reject(Error(data.error || 'invalid strip'))
+      else resolve(data.rgba)
+    }
+    worker.postMessage(payload)
+  })
+}
+async function run(name) {
+  const load = async key => {
+    const response = await fetch('./'+name+'/'+key,{cache:'no-store'})
+    if (!response.ok) throw Error(key)
+    return response.arrayBuffer()
+  }
+  const floats = async key => new Float32Array(await load(key))
+  const bytes = async key => new Uint8Array(await load(key))
+  const frame = {params:await floats('camera'), fixtures:await floats('fixtures'), stride:1,
+    grading:new Float32Array([1,1,1,1,1,1,0,0]), sky:await bytes('sky')}
+  const input = {...frame,url, vertices:await floats('geometry'), placements:await floats('placements'),
+    tiles:await floats('tiles'),atlas:await bytes('atlas'),assetBase:0,emission:new Float32Array()}
+  const expected = await bytes('native.rgba')
+  if (expected.length !== 192*128*4) throw Error('invalid native reference')
+  const options = {spp:16,denoise:true,transparent:false}
+  const check = (rgba, start) => {
+    const offset = rgba.findIndex((v,i) => v !== expected[start*192*4+i])
+    if (offset >= 0) throw Error(name+' mismatch at byte '+(start*192*4+offset))
+  }
+  let worker = create()
+  try {
+    check(await request(worker,{...options,input,start:0,rows:64}),0)
+    check(await request(worker,{...options,start:64,rows:64}),64)
+    check(await request(worker,{...options,frame:{...frame,sky:new Uint8Array()},start:55,rows:13}),55)
+    const shifted = frame.params.slice()
+    shifted[12] += 0.25
+    const changed = await request(worker,{...options,frame:{...frame,params:shifted,sky:new Uint8Array()},start:61,rows:6})
+    const fresh = create()
+    try {
+      const baseline = await request(fresh,{...options,input:{...input,params:shifted},start:61,rows:6})
+      if (!changed.every((v,i) => v === baseline[i])) throw Error(name+' stale camera')
+      if (!changed.some((v,i) => v !== expected[61*192*4+i])) throw Error(name+' unchanged camera')
+    } finally { fresh.terminate() }
+    let late = false
+    worker.onmessage = () => {late=true}
+    worker.postMessage({...options,start:0,rows:128})
+    worker.terminate()
+    worker = create()
+    check(await request(worker,{...options,input,start:61,rows:6}),61)
+    if (late) throw Error('late reply after termination')
+    log(name+' OK')
+  } finally { worker.terminate() }
+}
+try {
+  for (const name of ['museum','living','curtain','night','garden','district']) await run(name)
+  document.title = 'Complete'
+} catch (error) {
+  document.title = 'Failed'
+  log(error.message)
+  throw error
+}
+</script>
