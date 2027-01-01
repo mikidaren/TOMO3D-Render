@@ -1,10 +1,10 @@
 name: Glass candidate
 on:
   pull_request:
-    paths: ['candidate/**', 'upstream/**', '.github/workflows/glass.yml']
+    paths: ['candidate/**', 'tools/stage-tr01-jobs.mjs', 'upstream/**', '.github/workflows/glass.yml']
   push:
     branches: [main]
-    paths: ['candidate/**', 'upstream/**', '.github/workflows/glass.yml']
+    paths: ['candidate/**', 'tools/stage-tr01-jobs.mjs', 'upstream/**', '.github/workflows/glass.yml']
 permissions:
   contents: read
 jobs:
@@ -21,6 +21,7 @@ jobs:
       - run: |
           cp -R upstream/tomo3d/crates/tomo-render-gpu "$RUNNER_TEMP/glass"
           cp -R candidate/crates/tomo-render-gpu/. "$RUNNER_TEMP/glass/"
+          node tools/stage-tr01-jobs.mjs "$RUNNER_TEMP/glass/tests/tr01_jobs.rs"
           cargo test --locked --manifest-path "$RUNNER_TEMP/glass/Cargo.toml"
       - name: Run complete native release suite and verify reference frames
         run: |
