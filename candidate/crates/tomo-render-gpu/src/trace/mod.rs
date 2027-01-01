@@ -132,8 +132,9 @@ impl Still {
     fn visibility(&self, mut p: Vec3, d: Vec3, mut distance: f32) -> Vec3 {
         let mut weight = Vec3::ONE;
         let mut entered = None;
+        let mut bias = self.scene.epsilon;
         for _ in 0..12 {
-            let Some(hit) = self.cast(p, d) else {
+            let Some(hit) = self.cast_from(p, d, bias) else {
                 return weight;
             };
             if hit.distance >= distance {
@@ -157,18 +158,31 @@ impl Still {
             } else {
                 weight *= transmission(hit.face);
             }
-            let step = hit.distance + self.scene.epsilon;
+            bias = self.interface_bias();
+            let step = hit.distance + bias;
             distance -= step;
             p += d * step;
         }
         Vec3::ZERO
     }
     fn cast(&self, p: Vec3, d: Vec3) -> Option<bvh::Hit<'_>> {
-        self.scene.cast_masked(p, d, Masks {
+        self.cast_from(p, d, self.scene.epsilon)
+    }
+    // A distant object can push the scene bias above a pane's thickness.
+    // Limit only rays leaving physical glass to 0.1 mm, including BVH t_min.
+    fn interface_bias(&self) -> f32 {
+        if self.glass_sigma.is_some() && self.metres.is_finite() && self.metres != 0. {
+            self.scene.epsilon.min(0.0001 / self.metres.abs())
+        } else {
+            self.scene.epsilon
+        }
+    }
+    fn cast_from(&self, p: Vec3, d: Vec3, bias: f32) -> Option<bvh::Hit<'_>> {
+        self.scene.cast_with_bias(p, d, Masks {
             tiles: &self.tiles,
             finishes: &self.atlas[..self.asset_base * FINISH_BYTES],
             maps: &self.atlas[self.asset_base * FINISH_BYTES..],
-        })
+        }, bias)
     }
     fn model_tint(&self, pos: Vec3) -> Vec3 {
         let p = pos * self.metres;
@@ -222,8 +236,9 @@ impl Still {
         let mut light = Vec3::ZERO;
         let mut glass_start: Option<Vec3> = None;
         let mut diffuse_bounces = 0;
+        let mut bias = self.scene.epsilon;
         for depth in 0..12 {
-            let Some(hit) = self.cast(p, d) else {
+            let Some(hit) = self.cast_from(p, d, bias) else {
                 let sky = if depth == 0 && !self.visible {
                     Vec3::new(0.68, 0.74, 0.82)
                 } else {
@@ -347,7 +362,8 @@ impl Still {
             if f.alpha >= 0.999 && d.dot(hit.normal) < 0. {
                 d = d.reflect(hit.normal);
             }
-            p = pos + hit.normal * self.scene.epsilon * hit.normal.dot(d).signum();
+            bias = if f.alpha < 0.999 { self.interface_bias() } else { self.scene.epsilon };
+            p = pos + hit.normal * bias * hit.normal.dot(d).signum();
         }
         (light, 1.)
     }
@@ -361,9 +377,10 @@ impl Still {
                 return self.albedo(hit);
             }
             let Some(ray) = refract(d, hit.normal, hit.entering) else { break };
-            p += hit.distance * d - hit.normal * self.scene.epsilon;
+            let bias = self.interface_bias();
+            p += hit.distance * d - hit.normal * bias;
             d = ray;
-            let Some(surface) = self.cast(p, d) else { break };
+            let Some(surface) = self.cast_from(p, d, bias) else { break };
             next = surface;
             hit = &next;
         }
@@ -838,6 +855,30 @@ mod closed_glass {
             }
         }
         (Still::new(&v, vec![80, 80, 80, 255], 1, &params), params)
+    }
+
+    #[test]
+    fn thin_glass_survives_distant_geometry() {
+        for units in [1., 0.001] {
+            let (_, params) = pane(1., units);
+            let mut v = vec![];
+            for (z, normal, offset) in [(1., -1., 0.), (1.006, 1., 0.), (1., -1., 32000.)] {
+                for (x, y) in [(-8., -8.), (8., -8.), (0., 8.)] {
+                    v.extend([(x + offset) / units, y / units, z / units,
+                              0., 0., normal, 0.4, 0.7, 1., 0.3, 0., 0.4]);
+                }
+            }
+            let mut image = Still::new(&v, vec![80, 80, 80, 255], 1, &params);
+            let legacy = image.sun_visibility(Vec3::ZERO, Vec3::Z);
+            assert!(image.set_glass_absorption(&[0., 100., 200.]));
+            let t = image.sun_visibility(Vec3::ZERO, Vec3::Z);
+            assert!((t.x - 0.96f32.powi(2)).abs() < 1e-5, "{t:?}");
+            assert!((t.y / t.x - (-0.6f32).exp()).abs() < 2e-5);
+            let color = image.trace(Vec3::ZERO, Vec3::Z, &mut Sampler(3));
+            assert!((color.z / color.x - (-1.2f32).exp()).abs() < 2e-5);
+            assert!(image.set_glass_absorption(&[]));
+            assert_eq!(image.sun_visibility(Vec3::ZERO, Vec3::Z), legacy);
+        }
     }
 
     #[test]

@@ -130,8 +130,12 @@ impl Scene {
     pub fn cast(&self, origin: Vec3, dir: Vec3) -> Option<Hit<'_>> {
         self.cast_masked(origin, dir, super::Masks::default())
     }
-    pub fn cast_masked(&self, origin: Vec3, dir: Vec3, masks: super::Masks<'_>) -> Option<Hit<'_>> {
-        let mut result = self.local_hit(origin, dir, masks, f32::INFINITY, self.epsilon);
+    #[cfg(test)]
+    fn cast_masked(&self, origin: Vec3, dir: Vec3, masks: super::Masks<'_>) -> Option<Hit<'_>> {
+        self.cast_with_bias(origin, dir, masks, self.epsilon)
+    }
+    pub(super) fn cast_with_bias(&self, origin: Vec3, dir: Vec3, masks: super::Masks<'_>, bias: f32) -> Option<Hit<'_>> {
+        let mut result = self.local_hit(origin, dir, masks, f32::INFINITY, bias);
         for (local, transforms) in &self.groups {
             for inverse in transforms {
                 let best = result.as_ref().map_or(f32::INFINITY, |h| h.distance);
@@ -141,7 +145,7 @@ impl Scene {
                     inverse.transform_vector3(dir),
                     masks,
                     best,
-                    self.epsilon,
+                    bias,
                 ) {
                     hit.normal = inverse
                         .transpose()
