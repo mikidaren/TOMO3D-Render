@@ -11,6 +11,8 @@ jobs:
   tracer:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target/candidate
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,5 +22,14 @@ jobs:
           cp -R upstream/tomo3d/crates/tomo-render-gpu "$RUNNER_TEMP/glass"
           cp -R candidate/crates/tomo-render-gpu/. "$RUNNER_TEMP/glass/"
           cargo test --locked --manifest-path "$RUNNER_TEMP/glass/Cargo.toml"
+      - name: Run complete native release suite and verify reference frames
+        run: |
+          export TOMO_FRAMES="$RUNNER_TEMP/frames"
+          export TOMO_SPP=16
+          cargo test --locked --release --manifest-path "$RUNNER_TEMP/glass/Cargo.toml" -- --include-ignored --test-threads=1 --nocapture
+          cat "$TOMO_FRAMES/frames.csv"
+          for scene in museum living curtain night garden district; do
+            test "$(wc -c < "$TOMO_FRAMES/$scene/native.rgba")" -eq $((192 * 128 * 4))
+          done
       - run: rustup target add wasm32-unknown-unknown
       - run: cargo build --locked --release --target wasm32-unknown-unknown --manifest-path "$RUNNER_TEMP/glass/Cargo.toml"
