@@ -17,3 +17,20 @@
 | [#12](https://github.com/mikidaren/TOMO3D-Render/issues/12) 威利斯三镜盲评与真机验收 | [R6](https://github.com/mikidaren/TOMO3D-Render/milestone/6) | A6 | #11 | `benchmarks/` | 按固定摄影参数独立比较天际线、街道仰视、门厅穿行。提交审片表、路径录屏、真机性能和失败分母。 |
 
 每项反例见对应 Issue。主 DOT 以 [验收协议](docs/ACCEPTANCE.md) 与独立证据更新[状态](docs/STATUS.md)。涉及跨仓的结果要列出各自的提交。缺一端保留未通过。
+
+## 当前重点
+
+沿 #15 在候选 Rust 内核中推进。下表给出学习与实验顺序，原里程碑的前置条件和验收规则继续生效。先复用已迁入模块和锁定依赖，缺口优先查 MIT 实现。只在隔离构建中对照，不改原宿主。模型仅作回归输入。
+
+| 优先级 | 模块与参考实现 | 最小交付与反例 |
+|---|---|---|
+| P0 · 01 | 统一 BSDF · [Bevy PBR](https://github.com/bevyengine/bevy/blob/v0.16.1/crates/bevy_pbr/src/render/pbr_lighting.wgsl) | 先统一太阳与灯具的 GGX、Smith 遮蔽和 Fresnel。用相同入射方向与辐照度比较高光，覆盖粗糙度阶梯、掠射和白炉能量。 |
+| P0 · 02 | HDRI 重要性采样 · [Yocto/Trace](https://github.com/xelatihy/yocto-gl/blob/7e35c631b5ee29f1a7ee1010c5dcf0879aa3dcf3/libs/yocto/yocto_trace.cpp) | 按亮度和立体角建立采样分布。验证概率归一、极区、全黑贴图与小亮窗，比较固定采样数的噪声。 |
+| P0 · 03 | 多重重要性采样（MIS）与间接光 · Yocto/Trace | 合并 BSDF 和光源采样。以多种子、高采样参考检查均值与方差，防止重复计光和零概率除法。 |
+| P0 · 04 | 摄影曝光与色彩 · [Godot](https://github.com/godotengine/godot) / [Tony McMapface](https://github.com/h3r2tic/tony-mc-mapface) | 先统一 ISO、光圈、快门与 EV100，再对照显示变换。固定灰卡、暗部和窗外高光，保留线性 HDR，检查重复编码。 |
+| P0 · 05 | 多层幕墙 · Bevy / [Yocto/Scene](https://github.com/xelatihy/yocto-gl/blob/7e35c631b5ee29f1a7ee1010c5dcf0879aa3dcf3/libs/yocto/yocto_scene.cpp) | 复用 #26、#28。先验证相机复用与介质参数保持，再测双层空气间隙、全反射及米与毫米等价。 |
+| P1 · 06 | 实时反射与降噪 · [FidelityFX SSSR](https://github.com/GPUOpen-Effects/FidelityFX-SSSR) / [Denoiser](https://github.com/GPUOpen-Effects/FidelityFX-Denoiser) | 对照静止、移动、遮挡解除与离屏反射，记录残影、回退和 GPU 帧时。 |
+| P1 · 07 | 大场景 · [NanoRT](https://github.com/lighttransport/nanort) / [meshoptimizer](https://github.com/zeux/meshoptimizer) | 沿用 #29 双路径基准，分开记录建树、遍历、显存和输出差异。只优化展示副本，保留对象与面身份。 |
+| P2 · 08 | 烘焙与轻量发布 · [xatlas](https://github.com/jpcy/xatlas) | 在派生网格验证光照 UV、接缝、重叠与增量失效，核对首屏字节和原模型不变。 |
+
+每个实现 PR 聚焦一个可验证行为。固定输入、机位、分辨率和采样预算，报告原版、候选、失败与退化。区分算法参考、依赖调用、代码或资产移植，按具体版本和文件核实许可，保留适用的版权与许可文本。跨语言移植同样核查。未获确认的外部代码和资产不得入仓。
