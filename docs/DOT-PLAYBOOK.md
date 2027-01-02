@@ -40,6 +40,8 @@ gh api --paginate "repos/mikidaren/TOMO3D-Render/pulls?state=open&per_page=100" 
 当前提交 / 回滚点 / 阻塞解除条件 / 下一条操作
 ```
 
+涉及外部渲染方法时，在任务卡记录 [#30](https://github.com/mikidaren/TOMO3D-Render/pull/30) 和[当前重点](../ROADMAP.md#当前重点)中的对应项。创建或更新 PR 后读取正文，确认已单列 `Refs #30`，同时保留本仓任务引用。跨仓引用写 `Refs mikidaren/TOMO3D-Render#30`。
+
 ## 交付与节奏
 
 - 主 DOT 每次先查全仓再分配名额。最多 5 个开放 PR，包含草稿。相同任务复用 PR，禁止无关拼单。PR 写 Refs #1 和本仓任务号，不关闭主线。开后复查，竞态超额时保留提交并撤回本人多开项。
