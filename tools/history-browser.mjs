@@ -2,7 +2,8 @@
 import {createServer} from 'node:http'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
-import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync} from 'node:fs'
+import {rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
@@ -81,5 +82,7 @@ try {
     chrome.kill()
     await closed
   }
-  rmSync(profile,{recursive:true,force:true,maxRetries:3})
+  // Chrome helpers can finish writing Default after the parent closes.
+  // Retry transient directory races for at most 10 retries, then fail CI.
+  await rm(profile,{recursive:true,force:true,maxRetries:10,retryDelay:150})
 }
