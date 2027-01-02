@@ -42,13 +42,14 @@ jobs:
       - name: Compare default output to the original and reviewed candidate
         run: |
           set -euo pipefail
+          node reviewed/tools/render-baseline.mjs verify
           rustc --edition=2021 --test benchmarks/frame_parity.rs -o "$RUNNER_TEMP/check-parity"
           "$RUNNER_TEMP/check-parity"
           rustc --edition=2021 benchmarks/frame_parity.rs -o "$RUNNER_TEMP/parity"
           export TOMO_SPP=16
           for id in original reviewed; do
             src="$RUNNER_TEMP/$id"
-            cp -R upstream/tomo3d/crates/tomo-render-gpu "$src"
+            cp -R reviewed/upstream/tomo3d/crates/tomo-render-gpu "$src"
             if [ "$id" = reviewed ]; then
               cp -R reviewed/candidate/crates/tomo-render-gpu/. "$src/"
             fi
