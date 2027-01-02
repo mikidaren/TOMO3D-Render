@@ -1,10 +1,10 @@
 name: Glass candidate
 on:
   pull_request:
-    paths: ['candidate/**', 'tools/stage-tr01-jobs.mjs', 'upstream/**', '.github/workflows/glass.yml']
+    paths: ['candidate/**', 'tools/stage-tr01-jobs.mjs', 'benchmarks/frame_parity.rs', 'upstream/**', '.github/workflows/glass.yml']
   push:
     branches: [main]
-    paths: ['candidate/**', 'tools/stage-tr01-jobs.mjs', 'upstream/**', '.github/workflows/glass.yml']
+    paths: ['candidate/**', 'tools/stage-tr01-jobs.mjs', 'benchmarks/frame_parity.rs', 'upstream/**', '.github/workflows/glass.yml']
 permissions:
   contents: read
 jobs:
@@ -34,3 +34,36 @@ jobs:
           done
       - run: rustup target add wasm32-unknown-unknown
       - run: cargo build --locked --release --target wasm32-unknown-unknown --manifest-path "$RUNNER_TEMP/glass/Cargo.toml"
+      - uses: actions/checkout@v4
+        with:
+          ref: 1a87760204d36459bcb74a05a84af03909fc2826
+          path: reviewed
+          persist-credentials: false
+      - name: Compare default output to the original and reviewed candidate
+        run: |
+          set -euo pipefail
+          rustc --edition=2021 --test benchmarks/frame_parity.rs -o "$RUNNER_TEMP/check-parity"
+          "$RUNNER_TEMP/check-parity"
+          rustc --edition=2021 benchmarks/frame_parity.rs -o "$RUNNER_TEMP/parity"
+          export TOMO_SPP=16
+          for id in original reviewed; do
+            src="$RUNNER_TEMP/$id"
+            cp -R upstream/tomo3d/crates/tomo-render-gpu "$src"
+            if [ "$id" = reviewed ]; then
+              cp -R reviewed/candidate/crates/tomo-render-gpu/. "$src/"
+            fi
+            export TOMO_FRAMES="$RUNNER_TEMP/$id-frames"
+            export CARGO_TARGET_DIR="$RUNNER_TEMP/$id-target"
+            cargo test --locked --release --manifest-path "$src/Cargo.toml" --test architecture reference_frames -- --exact --ignored --nocapture
+            cat "$TOMO_FRAMES/frames.csv"
+          done
+          "$RUNNER_TEMP/parity" "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: default-frame-comparison
+          path: |
+            ${{ runner.temp }}/original-frames/
+            ${{ runner.temp }}/reviewed-frames/
+            ${{ runner.temp }}/frames/
+          retention-days: 5
