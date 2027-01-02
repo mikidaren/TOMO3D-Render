@@ -8,6 +8,14 @@ The tree changes traversal order. Coplanar or coincident hits can select a diffe
 
 From the Render repository, use the staged candidate described in [migration](../MIGRATION.md). Copy benchmarks/bvh_compare.rs into the staged crate's tests directory, alongside architecture.rs. Run `cargo test --release --locked --test bvh_compare -- --nocapture` from that crate with its own target directory. Six existing fixtures use 192×128, 16 samples per pixel and denoising. Each method warms up once, then runs five times in alternating order. Times are microseconds. Check the changed byte count and maximum absolute delta against the median-split frame as well as speed. The test checks repeatability for each method, not equality between methods.
 
+## Isolating traversal from shading
+
+[CPU workflow](../.github/workflows/bvh.yml) stages the existing candidate outside the checkout. Run its shell step with GITHUB_WORKSPACE set to the checkout and RUNNER_TEMP to a fresh temporary directory. Only the temporary copy includes the private [probe](../benchmarks/bvh_primary.rs) and redirects the scene fixture import to the same crate. No shipped APIs change.
+
+NanoRT's BVHBuildStatistics and Traverse separate build statistics from closest-hit queries. We reuse the Rust stackless traversal and collect statistics after construction, outside both timers. No C++ code copied. Source and MIT text below. For each fixed camera the isolated pass fires 192×128 pixel-centre guide rays without material masks. It times Scene construction and closest hits including output writes separately in nanoseconds. Each path warms once, then runs five alternating pairs. A visibility mismatch fails. Face identity changes and peak distance error are reported even for ties. The companion full-frame test retains 16 spp and denoising and reports microseconds.
+
+Capacity bytes cover CPU vector allocations for nodes, triangles, instance groups and inverse transforms, counting shared trees once. They exclude allocator overhead, temporary build storage, GPU memory and all other render resources. Neither measurement changes the default builder.
+
 ## Local measurements
 
 Windows, Rust release build, 31 workers, base a8caa1d. The [60 measured runs](../benchmarks/bvh-windows.csv) include both methods. The median of the six summed render times per round fell from 2945601 to 2590150 microseconds. Setup excludes rendering. The museum regressed, so this is an experimental choice. These numbers are not a general speed guarantee. The optional path is not a GPU benchmark.
