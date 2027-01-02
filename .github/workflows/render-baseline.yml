@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'upstream/**'
+      - 'candidate/**'
       - 'contracts/wasm-api.json'
       - 'tools/*render*.mjs'
       - 'tools/*tr01*'
@@ -54,10 +55,11 @@ jobs:
           node tools/stage-render.mjs pinned-host "$work/original"
           node tools/stage-render.mjs pinned-host "$work/next" candidate
           node tools/stage-render.mjs pinned-host "$work/rollback"
-          diff -qr --no-dereference "$work/original" "$work/rollback"
-          while IFS= read -r -d '' file; do
-            cmp "$file" "$work/next/${file#candidate/}"
-          done < <(find candidate -type f -print0)
+          git diff --no-index --quiet -- "$work/original" "$work/rollback"
+          # Independently reconstruct the expected tree, including non-render host files.
+          cp -a "$work/original" "$work/expected"
+          cp -a candidate/. "$work/expected/"
+          git diff --no-index --quiet -- "$work/expected" "$work/next"
           git -C pinned-host diff --exit-code HEAD
           test -z "$(git -C pinned-host status --porcelain)"
           echo "Rollback matches original, all candidate files match, source tree clean"
