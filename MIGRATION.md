@@ -41,6 +41,8 @@ wasm-bindgen --target web --out-dir target/web --out-name tomo_render target/ori
 node tools/check-render-api.mjs target/web/tomo_render.d.ts
 ```
 
+候选覆盖范围由 tools/render-overlay.mjs 约束。除原始清单允许的替换，只有 crates/tomo-render-gpu/src/trace 下的 direct.rs、sky.rs、exposure.rs 可新增。新增文件采用独占复制，遇到宿主同名路径即失败。失败后不使用未完成的输出目录。回滚使用独立的 host-original 目录，永不在原仓上装配。运行 node --test tools/check-handoff.test.mjs 可校验实际候选、错误路径与冲突拒绝，完整验证仍需上方固定源仓。
+
 使用 wasm-bindgen 0.2.130。把 target/web 放入隔离宿主 apps/desktop/public/tomo-render 后，在 apps/desktop 执行 npm ci --ignore-scripts 和 node node_modules/typescript/bin/tsc --noEmit。声明检查覆盖 Renderer、Still、open 的原始签名，不保证行为相同。重建快照仅在新工作区且 upstream 不存在时执行 node tools/render-baseline.mjs import ../TOMO3D。
 
 ## 重写顺序

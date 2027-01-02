@@ -1,11 +1,12 @@
 // Assemble into a NEW directory. Never check out over a developer's host.
 import { execFileSync } from 'node:child_process'
-import { readFileSync, mkdirSync, mkdtempSync, copyFileSync, rmSync, lstatSync, readdirSync } from 'node:fs'
+import { readFileSync, mkdirSync, mkdtempSync, copyFileSync, rmSync } from 'node:fs'
 import { resolve, join, sep } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { candidatePaths, installCandidate } from './render-overlay.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const [host,output,overlay,...extra]=process.argv.slice(2)
@@ -13,27 +14,7 @@ assert.ok(host && output && !extra.length,'stage-render.mjs SOURCE NEW_DIRECTORY
 const src=resolve(host), dest=resolve(output)
 const lock=JSON.parse(readFileSync(join(root,'upstream/render.lock.json'),'utf8'))
 execFileSync(process.execPath,[join(root,'tools/render-baseline.mjs'),'verify',src],{stdio:'inherit'})
-const allowed=new Set(lock.files.filter(f=>
-  ['gpu-trace','studio','authoring'].includes(f.category) ||
-  /^crates\/tomo-cli\/src\/render[./]/.test(f.path) ||
-  f.path==='apps/desktop/src-tauri/src/render_trace.rs'
-).map(f=>f.path))
-const changes=[]
-function scan(dir,prefix=''){
-  assert.ok(lstatSync(dir).isDirectory(),'no symlink roots')
-  for(const entry of readdirSync(dir,{withFileTypes:true})){
-    const path=prefix+entry.name
-    if(entry.isDirectory())scan(join(dir,entry.name),path+'/')
-    else {
-      assert.ok(entry.isFile() && allowed.has(path) && /\.(rs|wgsl|ts|tsx|css)$/.test(path),'unexpected replacement '+path)
-      changes.push(path)
-    }
-  }
-}
-if(overlay){
-  scan(resolve(overlay))
-  assert.ok(changes.length,'empty candidate')
-}
+const changes=overlay ? candidatePaths(lock,overlay) : []
 for (const dir of [root,src,...(overlay?[resolve(overlay)]:[])]) {
   assert.ok(dest!==dir&&!dest.startsWith(dir+sep),'use a separate destination')
 }
@@ -49,7 +30,7 @@ try {
     assert.equal(createHash('sha1').update('blob '+hostBytes.length+'\0').update(hostBytes).digest('hex'),oid,path)
     copyFileSync(join(root,'upstream/tomo3d',path),outputPath)
   }
-  for(const path of changes)copyFileSync(join(overlay,path),join(dest,path))
+  if(overlay)installCandidate(overlay,dest,changes)
   console.log('Prepared',lock.revision,'with',changes.length,'candidate files. No host edits.')
 } finally {
   rmSync(scratch,{recursive:true,force:true})

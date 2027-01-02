@@ -2,7 +2,7 @@
 
 ## 当前任务重点
 
-以 [#30](https://github.com/mikidaren/TOMO3D-Render/pull/30) 为学习索引，按[路线图](../ROADMAP.md#当前重点)推进。[统一直射 #31](https://github.com/mikidaren/TOMO3D-Render/pull/31)、[天空采样 #32](https://github.com/mikidaren/TOMO3D-Render/pull/32)、[混合权重回归 #33](https://github.com/mikidaren/TOMO3D-Render/pull/33)、[遮挡反馈 #34](https://github.com/mikidaren/TOMO3D-Render/pull/34) 已合至 e19572b。三项开关默认关闭。全遮挡时纯余弦仍优于反馈。混合采样仅覆盖漫反射与天空，面光和全 BSDF 仍待验。当前 P0 · 04 先验证摄影曝光，再对照显示变换。复用 #28 玻璃和 #29 分桶 BVH。后续学习类 PR 正文单列 `Refs #30` 并关联具体任务。
+以 [#30](https://github.com/mikidaren/TOMO3D-Render/pull/30) 为学习索引，按[路线图](../ROADMAP.md#当前重点)推进。[统一直射 #31](https://github.com/mikidaren/TOMO3D-Render/pull/31)、[天空采样 #32](https://github.com/mikidaren/TOMO3D-Render/pull/32)、[混合权重回归 #33](https://github.com/mikidaren/TOMO3D-Render/pull/33)、[遮挡反馈 #34](https://github.com/mikidaren/TOMO3D-Render/pull/34) 已合至 e19572b。三项开关默认关闭。全遮挡时纯余弦仍优于反馈。混合采样仅覆盖漫反射与天空，面光和全 BSDF 仍待验。[摄影曝光 #35](https://github.com/mikidaren/TOMO3D-Render/pull/35)、[线性雾与 sRGB #36](https://github.com/mikidaren/TOMO3D-Render/pull/36) 和[双玻璃光程 #37](https://github.com/mikidaren/TOMO3D-Render/pull/37) 已合至 ab842c8。前两项默认关闭。#37 在相同 BVH 上修正 60° 玻璃光程 7.307866 → 7.348469 mm。先按迁入说明验证新增模块装配和原版回退，再按 #30 继续，未接入宿主。复用 #28 玻璃和 #29 分桶 BVH。后续学习类 PR 正文单列 `Refs #30` 并关联具体任务。
 
 ## 基线与验收记录
 
