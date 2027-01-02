@@ -4,6 +4,7 @@
 mod bvh;
 mod bevel;
 mod detail;
+mod direct;
 pub(crate) mod finish;
 use finish::Masks;
 mod fixtures;
@@ -112,6 +113,7 @@ pub struct Still {
     style: u8,
     metres: f32,
     glass_sigma: Option<Vec3>,
+    unified_direct: bool,
     aperture: f32,
     focus: f32,
 }
@@ -324,17 +326,22 @@ impl Still {
                 if nl > 0. {
                     let incident =
                         self.sun_color * self.sun_visibility(pos + self.scene.epsilon * hit.normal, sun);
-                    let h = (sun - d).normalize_or_zero();
-                    let nh = n.dot(h).clamp(0., 1.);
-                    let a2 = roughness.max(0.08).powi(4);
-                    let k = (roughness + 1.).powi(2) / 8.;
-                    let spec = a2
-                        / (4.
-                            * (nh * nh * (a2 - 1.) + 1.).powi(2)
-                            * (cos * (1. - k) + k)
-                            * (nl * (1. - k) + k));
-                    let tint = Vec3::splat(fresnel(cos)).lerp(base, metal);
-                    light += throughput * incident * nl * (diffuse * 0.96 + tint * spec.min(16.));
+                    if self.unified_direct {
+                        light += throughput * incident
+                            * direct::response(n, -d, sun, base, roughness, metal);
+                    } else {
+                        let h = (sun - d).normalize_or_zero();
+                        let nh = n.dot(h).clamp(0., 1.);
+                        let a2 = roughness.max(0.08).powi(4);
+                        let k = (roughness + 1.).powi(2) / 8.;
+                        let spec = a2
+                            / (4.
+                                * (nh * nh * (a2 - 1.) + 1.).powi(2)
+                                * (cos * (1. - k) + k)
+                                * (nl * (1. - k) + k));
+                        let tint = Vec3::splat(fresnel(cos)).lerp(base, metal);
+                        light += throughput * incident * nl * (diffuse * 0.96 + tint * spec.min(16.));
+                    }
                 }
                 let mut light_rng = Sampler(rng.0 ^ 0x85eb_ca6b);
                 for fixture in &self.fixtures {
@@ -354,11 +361,16 @@ impl Still {
                     } else {
                         sample.irradiance
                     };
-                    let h = (sample.direction - d).normalize_or_zero();
-                    let lobe = (2. / roughness.max(0.08).powi(2) - 2.).clamp(1., 256.);
-                    let tint = Vec3::splat(fresnel(cos)).lerp(base, metal);
-                    let specular = (lobe + 2.) * n.dot(h).max(0.).powf(lobe) * 0.125;
-                    light += throughput * incident * nl * (diffuse + tint * specular);
+                    if self.unified_direct {
+                        light += throughput * incident
+                            * direct::response(n, -d, sample.direction, base, roughness, metal);
+                    } else {
+                        let h = (sample.direction - d).normalize_or_zero();
+                        let lobe = (2. / roughness.max(0.08).powi(2) - 2.).clamp(1., 256.);
+                        let tint = Vec3::splat(fresnel(cos)).lerp(base, metal);
+                        let specular = (lobe + 2.) * n.dot(h).max(0.).powf(lobe) * 0.125;
+                        light += throughput * incident * nl * (diffuse + tint * specular);
+                    }
                 }
                 let probability = metal + (1. - metal) * fresnel(cos);
                 if rng.next() < probability {
@@ -515,6 +527,7 @@ impl Still {
             visible: params[20] > 0.,
             style: params.get(28).copied().unwrap_or_default() as u8,
             glass_sigma: None,
+            unified_direct: false,
             metres: params.get(29).copied().unwrap_or(1.),
             width: params[21] as usize,
             height: params[22] as usize,
@@ -530,6 +543,11 @@ impl Still {
         let mut frame = Self::placed(&[], sky, stride, params, &[]);
         frame.scene = Scene::placed_with_bins(vertices, placements, true);
         frame
+    }
+
+    /// Opt in to one opaque direct-light BRDF for sunlight and local fixtures.
+    pub fn set_unified_direct(&mut self, enabled: bool) {
+        self.unified_direct = enabled;
     }
 
     /// RGB absorption in inverse metres for closed, non-nested panes.
@@ -568,6 +586,7 @@ impl Still {
         };
         let mut frame = Self::new(&[], sky, stride, params);
         std::mem::swap(&mut self.scene, &mut frame.scene);
+        frame.unified_direct = self.unified_direct;
         frame.glass_sigma = self.glass_sigma;
         frame.asset_base = self.asset_base;
         frame.atlas = std::mem::take(&mut self.atlas);
