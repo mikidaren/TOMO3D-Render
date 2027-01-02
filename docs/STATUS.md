@@ -2,7 +2,7 @@
 
 ## 当前任务重点
 
-以 [#30](https://github.com/mikidaren/TOMO3D-Render/pull/30) 为学习索引，按[路线图](../ROADMAP.md#当前重点)推进。下一项从太阳光与灯具的 BSDF 一致性开始，再做 HDRI 重要性采样与 MIS。#28 的玻璃透射率标定和 #29 的可选分桶 BVH 已合并至 7c6ca57，复用已有工作。所有后续学习类 PR 正文单列 `Refs #30` 并关联具体任务。
+以 [#30](https://github.com/mikidaren/TOMO3D-Render/pull/30) 为学习索引，按[路线图](../ROADMAP.md#当前重点)推进。[统一直射 #31](https://github.com/mikidaren/TOMO3D-Render/pull/31)、[天空采样 #32](https://github.com/mikidaren/TOMO3D-Render/pull/32)、[混合权重回归 #33](https://github.com/mikidaren/TOMO3D-Render/pull/33)、[遮挡反馈 #34](https://github.com/mikidaren/TOMO3D-Render/pull/34) 已合至 e19572b。三项开关默认关闭。全遮挡时纯余弦仍优于反馈。混合采样仅覆盖漫反射与天空，面光和全 BSDF 仍待验。当前 P0 · 04 先验证摄影曝光，再对照显示变换。复用 #28 玻璃和 #29 分桶 BVH。后续学习类 PR 正文单列 `Refs #30` 并关联具体任务。
 
 ## 基线与验收记录
 
