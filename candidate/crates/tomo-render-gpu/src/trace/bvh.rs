@@ -1,4 +1,4 @@
-// Modified 2027-01-02 from TOMO3D d3e05ed, AGPL-3.0-only. Handle parallel slabs.
+// Modified 2027-01-02 from TOMO3D d3e05ed, AGPL-3.0-only. Parallel slabs and optional translated instance rays.
 //! Stackless binary hierarchy over an immutable snapshot of render triangles.
 //! The jump after each subtree is also the next node on a bounds miss.
 use glam::Vec3;
@@ -26,6 +26,7 @@ pub struct Scene {
     faces: Vec<Triangle>,
     nodes: Vec<Node>,
     groups: Vec<(Scene, Vec<glam::Mat4>)>,
+    translation_only: bool,
     pub epsilon: f32,
 }
 pub struct Hit<'a> {
@@ -53,8 +54,13 @@ impl Scene {
         for run in crate::instances::runs(placements) {
             start = start.min(run.vertices.start);
             end = run.vertices.end;
-            let local = Self::build(data, run.vertices.start / 3..end / 3, binned);
-            groups.push((local, run.matrices.iter().map(|m| m.inverse()).collect()));
+            let mut local = Self::build(data, run.vertices.start / 3..end / 3, binned);
+            let inverses: Vec<_> = run.matrices.iter().map(|m| m.inverse()).collect();
+            // No tolerance: even a tiny rotation must keep the general ray transform.
+            local.translation_only = binned && inverses.iter().all(|m| {
+                m.is_finite() && *m == glam::Mat4::from_translation(m.w_axis.truncate())
+            });
+            groups.push((local, inverses));
         }
         let mut scene = Self::build(data, (0..start / 3).chain(end / 3..data.len() / 36), binned);
         for (local, _) in &groups {
@@ -88,6 +94,7 @@ impl Scene {
             faces,
             nodes: vec![],
             groups: vec![],
+            translation_only: false,
             epsilon: 0.,
         };
         if count != 0 {
@@ -146,10 +153,15 @@ impl Scene {
         for (local, transforms) in &self.groups {
             for inverse in transforms {
                 let best = result.as_ref().map_or(f32::INFINITY, |h| h.distance);
+                let (p, d) = if local.translation_only {
+                    (origin + inverse.w_axis.truncate(), dir)
+                } else {
+                    (inverse.transform_point3(origin), inverse.transform_vector3(dir))
+                };
                 // Keep the ray parameter in world units under anisotropic scaling.
                 if let Some(mut hit) = local.local_hit(
-                    inverse.transform_point3(origin),
-                    inverse.transform_vector3(dir),
+                    p,
+                    d,
                     masks,
                     best,
                     bias,
@@ -412,4 +424,44 @@ fn shared_face_preserves_world_distance_and_indices_between_opaque_and_glass() {
             .abs_diff_eq(Vec3::new(2., 0., -1.).normalize(), 1e-6));
     }
     assert_eq!(scene.cast(Vec3::ZERO, Vec3::Z).unwrap().face.index, 2);
+}
+
+#[test]
+fn translation_rays_match_general_transform_and_mixed_runs_fall_back() {
+    use glam::Mat4;
+    let mut vertices = Vec::new();
+    for [x, y] in [[-1., -1.], [1., -1.], [0., 1.]] {
+        vertices.extend([x, y, 0., 1., 0., -1., 1., 1., 1., 1., 0., 1.]);
+    }
+    for transform in [
+        Mat4::IDENTITY,
+        Mat4::from_rotation_y(1e-6),
+        Mat4::from_scale(Vec3::new(-1., 2., 0.5)),
+    ] {
+        let mut placements = vec![0., 3., 2., 0.];
+        placements.extend(Mat4::from_translation(Vec3::new(-4., 0., 2.)).to_cols_array());
+        placements.extend((Mat4::from_translation(Vec3::new(4., 0., 2.)) * transform).to_cols_array());
+        let original = Scene::placed(&vertices, &placements);
+        let trial = Scene::placed_with_bins(&vertices, &placements, true);
+        assert!(!original.groups[0].0.translation_only);
+        assert_eq!(trial.groups[0].0.translation_only, transform == Mat4::IDENTITY);
+        for x in [-4., 4.] {
+            for z in [0., 4.] {
+                for zero in [0., -0.] {
+                    for dx in [-1., 0., 1., 2.] {
+                        let origin = Vec3::new(x + dx, -1., z);
+                        let dir = Vec3::new(zero, 0., 1. - z * 0.5);
+                        let hit = |s: &Scene| s.cast(origin, dir).map(|h| {
+                            (h.face.index, h.distance, h.weights, h.normal, h.entering)
+                        });
+                        let expected = hit(&original);
+                        if transform == Mat4::IDENTITY {
+                            assert_eq!(expected.is_some(), dx <= 1.);
+                        }
+                        assert_eq!(hit(&trial), expected);
+                    }
+                }
+            }
+        }
+    }
 }

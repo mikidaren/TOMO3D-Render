@@ -31,6 +31,36 @@ Windows, Rust release build, 31 workers, base a8caa1d. The [60 measured runs](..
 
 Default output still matched the six pre-change references exactly. WASM in Node reproduced each method's respective native frames. An exploratory alternative with 128-face threshold and a different equal-depth rule changed channels by up to 64 and was discarded. The optional path retains first-hit tie behavior, with no preference for lower face indices.
 
+## Translation-only instance runs
+
+The [Yocto/Bvh instance loop](https://github.com/xelatihy/yocto-gl/blob/7e35c631b5ee29f1a7ee1010c5dcf0879aa3dcf3/libs/yocto/yocto_bvh.cpp) maps a ray through the inverse instance frame before querying a shared shape. TOMO already caches inverse matrices. On the optional binned path, a run whose inverse matrices are all finite pure translations needs only an origin offset. Direction, ray parameter, ordering, normal handling and material masks retain their existing semantics. A single non-translation keeps the entire run on the general path. No C++ copied. Cost is a one-time matrix check and a flag per tree. The default builder remains the control.
+
+Use the CPU workflow above. The district fixture has 110 translations and 24 local faces, below the 64-face split threshold. The two paths therefore use the same partition in this fixture. Other scenes may also differ in partition and cannot isolate translation cost. CPU times include neither upload nor GPU work.
+
+Yocto/Bvh header notice
+
+```text
+Copyright (c) 2016 -- 2022 Fabio Pellacini
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Source and license
 
 The approach follows the [NanoRT binned SAH sweep](https://github.com/lighttransport/nanort/blob/cdf474ae9176b87a9334c858bb06c9e028ed0e0d/nanort.h). TOMO uses its own Rust implementation and reuses its existing in-place selection and stackless traversal. No C++ runtime is required.
