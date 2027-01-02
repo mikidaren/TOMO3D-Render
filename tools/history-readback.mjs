@@ -79,18 +79,38 @@ async function setup(id) {
     }
     return {old,frames}
   }
+  function jitter(){
+    // A fixed edge crosses one pixel under subpixel shifts. Resetting on every
+    // matrix change would discard half the samples, even without stale colour.
+    mode='jitter'
+    sky(blue)
+    gpu.upload(triangle(1,0),3,tile,emission,empty,empty,new Float32Array())
+    draw(1,-.18)
+    const left=read(canvas)
+    draw(1,.18)
+    const right=read(canvas)
+    for(let i=1;i<=16;i++)draw(i,i%2?-.18:.18)
+    const average=read(canvas)
+    results.frames[id+'-jitter']=capture.toDataURL('image/png')
+    const fromLeft=error(average,left,0), fromRight=error(average,right,0)
+    results[id+'Jitter']={fromLeft,fromRight}
+    if(Math.min(fromLeft.max,fromRight.max)<16)failures.push(id+' jitter did not accumulate')
+    return average
+  }
   function measure(){
     const t=performance.now()
     for(let i=1;i<=16;i++)draw(i)
     read(canvas)
     return performance.now()-t
   }
-  return {id,run,measure,close:()=>gpu.free()}
+  return {id,run,jitter,measure,close:()=>gpu.free()}
 }
 
 async function main(){
   check(devicePixelRatio===1,'DPR changed')
   const a=await setup('original'), b=await setup('candidate')
+  results.jitter=error(a.jitter(),b.jitter(),0)
+  if(results.jitter.max>2)failures.push('candidate jitter differs from original')
   for(const mode of ['static','resize','motion','stop','patch','sky','reflection']){
     const margin=['static','resize','sky'].includes(mode)?0:2
     const expected=a.run(mode,true)
