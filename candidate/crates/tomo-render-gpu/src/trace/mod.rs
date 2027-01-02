@@ -101,6 +101,7 @@ pub struct Still {
     sky: Vec<u8>,
     stride: usize,
     sky_height: usize,
+    adapt_sky: bool,
     sky_sampling: Option<sky::Distribution>,
     width: usize,
     height: usize,
@@ -244,7 +245,13 @@ impl Still {
     fn trace(&self, p: Vec3, d: Vec3, rng: &mut Sampler) -> Vec3 {
         self.sample(p, d, rng).0
     }
-    fn sample(&self, mut p: Vec3, mut d: Vec3, rng: &mut Sampler) -> (Vec3, f32) {
+    #[cfg(test)]
+    fn sample(&self, p: Vec3, d: Vec3, rng: &mut Sampler) -> (Vec3, f32) {
+        self.sample_path(p, d, rng, &mut sky::Pilot::new(false))
+    }
+
+    fn sample_path(&self, mut p: Vec3, mut d: Vec3, rng: &mut Sampler, pilot: &mut sky::Pilot) -> (Vec3, f32) {
+        let mut observe = false;
         // Only uninterrupted transmission can reveal a replacement backdrop.
         let mut backdrop = if self.transparent { 1. } else { 0. };
         let mut throughput = Vec3::ONE;
@@ -254,6 +261,7 @@ impl Still {
         let mut bias = self.scene.epsilon;
         for depth in 0..=MAX_EVENTS {
             let Some(hit) = self.cast_from(p, d, bias) else {
+                if observe { pilot.visible(); }
                 let sky = if depth == 0 && !self.visible {
                     Vec3::new(0.68, 0.74, 0.82)
                 } else {
@@ -266,6 +274,11 @@ impl Still {
                 light += throughput * sky;
                 break;
             };
+            if observe {
+                // A transparent interface does not prove the sky is blocked.
+                if hit.face.alpha < 0.999 { pilot.visible(); } else { pilot.blocked(); }
+                observe = false;
+            }
             // A miss after the last event still contributes environment light.
             if depth == MAX_EVENTS {
                 break;
@@ -380,8 +393,15 @@ impl Still {
                     d = reflect.lerp(rng.diffuse(n), rough).normalize();
                     throughput *= Vec3::ONE.lerp(base, metal);
                 } else {
-                    if let Some(pdf) = self.sky_sampling.as_ref().filter(|pdf| pdf.active()) {
-                        let Some((wi, weight)) = pdf.bounce(n, rng) else { break };
+                    if let Some(pdf) = self.sky_sampling.as_ref()
+                        .filter(|pdf| pdf.active() && (depth != 0 || pilot.mix()))
+                    {
+                        let from_sky = rng.next() < 0.5;
+                        observe = depth == 0 && from_sky;
+                        let Some((wi, weight)) = pdf.propose(n, rng, from_sky) else {
+                            if observe { pilot.blocked(); }
+                            break;
+                        };
                         d = wi;
                         throughput *= base * weight;
                     } else {
@@ -433,6 +453,7 @@ impl Still {
         let mut rng = Sampler(seed);
         let mut sum = Vec3::ZERO;
         let mut coverage = 0.;
+        let mut pilot = sky::Pilot::new(self.adapt_sky);
         for i in 0..spp {
             // The strip already checked before sample zero. Bound the remaining
             // work on high-spp native jobs without publishing partial pixels.
@@ -451,7 +472,7 @@ impl Still {
             let offset = rng.disk(self.forward) * self.aperture;
             let ray = (d * self.focus / d.dot(self.forward) - offset).normalize();
             let mut path = Sampler(seed ^ (i as u32 + 1).wrapping_mul(0x9e3779b9));
-            let (light, alpha) = self.sample(origin + offset, ray, &mut path);
+            let (light, alpha) = self.sample_path(origin + offset, ray, &mut path, &mut pilot);
             sum += light;
             coverage += alpha;
         }
@@ -523,6 +544,7 @@ impl Still {
             asset_base: 0,
             tiles: vec![],
             emitters: vec![],
+            adapt_sky: false,
             sky_sampling: None,
             sky_height: sky.len() / (stride * 4),
             sky,
@@ -552,6 +574,11 @@ impl Still {
         let mut frame = Self::placed(&[], sky, stride, params, &[]);
         frame.scene = Scene::placed_with_bins(vertices, placements, true);
         frame
+    }
+
+    /// Optional first-bounce fallback. Only effective with sky importance enabled.
+    pub fn set_adaptive_sky(&mut self, enabled: bool) {
+        self.adapt_sky = enabled;
     }
 
     /// Mix sky importance and cosine proposals for diffuse continuation only.
@@ -610,6 +637,7 @@ impl Still {
         } else if self.sky_sampling.take().is_some() {
             frame.set_sky_importance(true);
         }
+        frame.adapt_sky = self.adapt_sky;
         frame.unified_direct = self.unified_direct;
         frame.glass_sigma = self.glass_sigma;
         frame.asset_base = self.asset_base;

@@ -2,6 +2,29 @@
 use super::{Sampler, Vec3};
 use std::f64::consts::{PI, TAU};
 
+// One pixel only. None keeps fixed mixing, including after a visible proposal.
+pub(super) struct Pilot(Option<u8>);
+
+impl Pilot {
+    pub(super) fn new(enabled: bool) -> Self {
+        Self(enabled.then_some(0))
+    }
+
+    pub(super) fn mix(&self) -> bool {
+        self.0 != Some(3)
+    }
+
+    pub(super) fn visible(&mut self) {
+        self.0 = None;
+    }
+
+    pub(super) fn blocked(&mut self) {
+        if let Some(count) = &mut self.0 {
+            *count += 1;
+        }
+    }
+}
+
 pub(super) struct Distribution {
     width: usize,
     height: usize,
@@ -73,8 +96,14 @@ impl Distribution {
         (Vec3::new((r * phi.cos()) as f32, (r * phi.sin()) as f32, z as f32), i)
     }
 
-    pub(super) fn bounce(&self, n: Vec3, rng: &mut Sampler) -> Option<(Vec3, f32)> {
-        let (d, i) = if rng.next() < 0.5 {
+    #[cfg(test)]
+    fn bounce(&self, n: Vec3, rng: &mut Sampler) -> Option<(Vec3, f32)> {
+        let from_sky = rng.next() < 0.5;
+        self.propose(n, rng, from_sky)
+    }
+
+    pub(super) fn propose(&self, n: Vec3, rng: &mut Sampler, from_sky: bool) -> Option<(Vec3, f32)> {
+        let (d, i) = if from_sky {
             self.draw(rng)
         } else {
             let d = rng.diffuse(n);
@@ -163,6 +192,14 @@ mod tests {
         }
         image.set_frame(&params, patch(96), 16);
         assert_eq!(render(&image), changed);
+        image.set_adaptive_sky(true);
+        let adaptive = render(&image);
+        assert_eq!(adaptive, [image.strip(0, 4, 16, false), image.strip(4, 4, 16, false)].concat());
+        image.set_frame(&params, vec![], 16);
+        assert!(image.adapt_sky);
+        assert_eq!(adaptive, render(&image));
+        image.set_adaptive_sky(false);
+        assert_eq!(changed, render(&image));
         image.set_sky_importance(false);
         assert_eq!(render(&image), original);
     }
@@ -223,11 +260,20 @@ mod tests {
         // Normal incidence selects white reflection 4% and grey diffuse 96%.
         let gain = 0.04 + 0.96 * 0.8;
         let window = window_reference();
-        for blocked in [false, true] {
+        for scenario in ["open", "blocked", "edge"] {
+            let mut vertices = vertices.clone();
+            let blocked = scenario != "open";
             if blocked {
                 // Covers the negative-X half-plane to radius >= 512/sqrt(2).
                 // The whole bilinear window lies behind this black metal emitter.
                 for (x, y) in [(0., -512.), (0., 512.), (-512., 0.)] {
+                    // Rotate the half-plane boundary through the window centre for 50% coverage.
+                    let (x, y) = if scenario == "edge" {
+                        let (s, c) = (std::f32::consts::PI * 9. / 16.).sin_cos();
+                        (c * x - s * y, s * x + c * y)
+                    } else {
+                        (x, y)
+                    };
                     vertices.extend([x, y, -1., 0., 0., 1., 0., 0., 0., 1., 1., 1.]);
                 }
             }
@@ -236,26 +282,36 @@ mod tests {
             if blocked {
                 image.emission(vec![0., 0., 0., 1., 1., 1.]);
             }
-            let reference = gain * if blocked { 0.5 } else { window };
+            let reference = gain * match scenario {
+                "blocked" => 0.5,
+                "edge" => 0.5 + 0.5 * window,
+                _ => window,
+            };
             // Missing cosine tail <= 4 / (4 + 512^2 / 2) at distance two.
             let truncation = if blocked { 0.000031 } else { 0. };
             let mut baseline = 0.;
-            for enabled in [false, true] {
+            for (enabled, adapt) in [(false, false), (true, false), (true, true)] {
                 image.set_sky_importance(enabled);
+                image.set_adaptive_sky(adapt);
+                let mut switched = 0;
                 let start = std::time::Instant::now();
                 let mut means = [0_f64; 32];
                 for (seed, mean) in means.iter_mut().enumerate() {
                     let mut rng = Sampler(seed as u32 * 7919);
+                    let mut pilot = Pilot::new(image.adapt_sky);
                     for _ in 0..4096 {
-                        let (rgb, _) = image.sample(Vec3::ZERO, Vec3::Z, &mut rng);
+                        let (rgb, _) = image.sample_path(Vec3::ZERO, Vec3::Z, &mut rng, &mut pilot);
                         assert!(rgb.is_finite() && rgb.min_element() >= 0.);
                         *mean += rgb.x as f64 / 4096.;
                     }
+                    if !pilot.mix() { switched += 1; }
                 }
                 let mean = means.iter().sum::<f64>() / 32.;
                 let variance = means.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / 31.;
-                eprintln!("path blocked={blocked} enabled={enabled} mean={mean} target={reference} variance={variance} elapsed={:?}", start.elapsed());
+                eprintln!("path scenario={scenario} enabled={enabled} adapt={adapt} switched={switched} mean={mean} target={reference} variance={variance} elapsed={:?}", start.elapsed());
                 assert!((mean - reference).abs() < 5. * (variance / 32.).sqrt() + truncation + 1e-6);
+                if adapt && scenario == "open" { assert_eq!(switched, 0); }
+                if adapt && scenario == "blocked" { assert_eq!(switched, 32); }
                 if !enabled {
                     baseline = variance;
                 } else if !blocked {
