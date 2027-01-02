@@ -12,6 +12,7 @@ mod linework;
 mod passes;
 mod science;
 mod sky;
+mod exposure;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod parallel;
 #[cfg(not(target_arch = "wasm32"))]
@@ -111,6 +112,7 @@ pub struct Still {
     sun_color: Vec3,
     fixtures: Vec<fixtures::Light>,
     exposure: f32,
+    photographic: Option<exposure::Photographic>,
     visible: bool,
     transparent: bool,
     style: u8,
@@ -486,7 +488,7 @@ impl Still {
         let origin = self.inverse.project_point3(clip);
         let d = (self.inverse.project_point3(clip + 0.5 * Vec3::Z) - origin).normalize();
         let alpha = coverage / spp as f32;
-        let radiance = if coverage > 0. { sum * (self.exposure / coverage) } else { Vec3::ZERO };
+        let radiance = if coverage > 0. { sum * (self.exposure_gain() / coverage) } else { Vec3::ZERO };
         Some(if let Some(hit) = self.cast(origin, d) {
             let p = origin + hit.distance * d + self.scene.epsilon * hit.normal;
             let sun = if hit.face.alpha < 0.999 || hit.normal.dot(self.sun) <= 0. {
@@ -554,6 +556,7 @@ impl Still {
             sun_color: sunlight(sun),
             fixtures: vec![],
             exposure: params[19],
+            photographic: None,
             transparent: false,
             visible: params[20] > 0.,
             style: params.get(28).copied().unwrap_or_default() as u8,
@@ -574,6 +577,26 @@ impl Still {
         let mut frame = Self::placed(&[], sky, stride, params, &[]);
         frame.scene = Scene::placed_with_bins(vertices, placements, true);
         frame
+    }
+
+    /// Override frame gain at EV100 13 = unity. Shutter duration is in seconds.
+    /// This is exposure only, independent of the lens blur radius in params[23].
+    pub fn set_photographic_exposure(&mut self, f_number: f32, seconds: f32, iso: f32) -> bool {
+        let Some(value) = exposure::Photographic::new(f_number, seconds, iso) else {
+            return false;
+        };
+        self.photographic = Some(value);
+        true
+    }
+
+    /// Read the active photographic setting, or None in legacy frame mode.
+    pub fn photographic_ev100(&self) -> Option<f32> {
+        self.photographic.map(|x| x.ev100)
+    }
+
+    /// Use the latest frame gain, including changes made while overridden.
+    pub fn clear_photographic_exposure(&mut self) {
+        self.photographic = None;
     }
 
     /// Optional first-bounce fallback. Only effective with sky importance enabled.
@@ -637,6 +660,7 @@ impl Still {
         } else if self.sky_sampling.take().is_some() {
             frame.set_sky_importance(true);
         }
+        frame.photographic = self.photographic;
         frame.adapt_sky = self.adapt_sky;
         frame.unified_direct = self.unified_direct;
         frame.glass_sigma = self.glass_sigma;
@@ -723,7 +747,7 @@ impl Still {
                 let a = &self.atmosphere;
                 let haze = a[7] * (1. - (-c.depth * a[6]).exp());
                 let color = encode(sum / total, a, self.highlights);
-                let sky = encode(Vec3::new(0.68, 0.74, 0.82) * self.exposure, a, self.highlights);
+                let sky = encode(Vec3::new(0.68, 0.74, 0.82) * self.exposure_gain(), a, self.highlights);
                 out.extend(
                     (color.lerp(sky, haze) * 255.)
                         .to_array()
