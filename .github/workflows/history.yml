@@ -1,0 +1,47 @@
+name: Renderer history readback
+on:
+  pull_request:
+    paths:
+      - 'candidate/crates/tomo-render-gpu/src/gpu.rs'
+      - 'candidate/crates/tomo-render-gpu/src/gpu/**'
+      - 'candidate/crates/tomo-render-gpu/src/scene.wgsl'
+      - 'candidate/crates/tomo-render-gpu/src/lib.rs'
+      - 'tools/history-*.mjs'
+      - '.github/workflows/history.yml'
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/render-baseline.mjs verify
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo install wasm-bindgen-cli --version '=0.2.130' --locked --debug
+      - name: Build original and candidate in separate target directories
+        run: |
+          set -euo pipefail
+          for id in original candidate; do
+            src="$RUNNER_TEMP/$id"
+            cp -R upstream/tomo3d/crates/tomo-render-gpu "$src"
+            if [ "$id" = candidate ]; then
+              cp -R candidate/crates/tomo-render-gpu/. "$src/"
+            fi
+            cargo build --locked --release --target wasm32-unknown-unknown --manifest-path "$src/Cargo.toml" --target-dir "$src/target"
+            wasm-bindgen --target web --out-dir "$src" "$src/target/wasm32-unknown-unknown/release/tomo_render_gpu.wasm"
+            node tools/check-render-api.mjs "$src/tomo_render_gpu.d.ts"
+          done
+      - name: Check actual WebGL2 frames in Chrome with SwiftShader
+        run: node tools/history-browser.mjs "$RUNNER_TEMP" artifacts/history
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renderer-history
+          path: artifacts/history
+          retention-days: 5
