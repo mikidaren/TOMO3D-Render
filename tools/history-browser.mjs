@@ -61,6 +61,7 @@ try {
   writeFileSync(join(out,'readback.json'),JSON.stringify(report,null,2))
   console.log(report.browser,report.original,report.candidate)
   for(const c of report.cases)console.log('readback',JSON.stringify(c))
+  console.log('jitter',JSON.stringify([report.originalJitter,report.candidateJitter,report.jitter]))
   console.log('failures',report.failures)
   assert.deepEqual(report.failures,[])
   assert.equal(report.cases.length,14)
@@ -69,6 +70,9 @@ try {
     assert.equal(ms.length,6)
     console.log('timing',id,'median',(ms[2]+ms[3])/2,'p95',ms[5],ms)
   }
+}catch(error){
+  writeFileSync(join(out,'failure.txt'),String(error.stack||error))
+  throw error
 }finally{
   clearTimeout(timeout)
   server.close()
