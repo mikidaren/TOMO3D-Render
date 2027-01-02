@@ -1,0 +1,48 @@
+name: BVH CPU comparison
+on:
+  pull_request:
+    paths:
+      - 'benchmarks/bvh_*.rs'
+      - 'candidate/crates/tomo-render-gpu/src/trace/bvh.rs'
+      - '.github/workflows/bvh.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/render-baseline.mjs verify
+      - name: Measure primary rays and complete frames
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/bvh"
+          cp -R upstream/tomo3d/crates/tomo-render-gpu "$src"
+          cp -R candidate/crates/tomo-render-gpu/. "$src/"
+          cp benchmarks/bvh_compare.rs "$src/tests/"
+          cd "$src"
+          mkdir -p src/trace/bvh/probe
+          cp "$GITHUB_WORKSPACE/benchmarks/bvh_primary.rs" src/trace/bvh/probe/mod.rs
+          sed 's/use tomo_render_gpu::trace::Still;/use crate::trace::Still;/' tests/architecture/scenes.rs > src/trace/bvh/probe/scenes.rs
+          printf '\n#[cfg(test)]\nmod probe;\n' >> src/trace/bvh.rs
+          export CARGO_TARGET_DIR="$src/target"
+          cargo test --release --locked --lib trace::bvh::probe::primary_cost -- --exact --nocapture | tee "$GITHUB_WORKSPACE/primary.log"
+          cargo test --release --locked --test bvh_compare -- --nocapture | tee "$GITHUB_WORKSPACE/frames.log"
+          cd "$GITHUB_WORKSPACE"
+          for file in primary.log frames.log; do
+            test "$(grep -Ec '^(museum|living|curtain|night|garden|district),[0-5],(true|false),' "$file")" = 60
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bvh-cpu
+          path: |
+            primary.log
+            frames.log
+          retention-days: 5
