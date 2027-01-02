@@ -30,3 +30,34 @@ jobs:
       - run: rustup target add wasm32-unknown-unknown
       - run: cargo build --locked --release --target wasm32-unknown-unknown --manifest-path "$MANIFEST"
       - run: node tools/render-baseline.mjs verify
+
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/checkout@v4
+        with:
+          repository: mikidaren/TOMO3D
+          ref: d3e05ed3216004794af47b2a43d04596b2a7e210
+          path: pinned-host
+          persist-credentials: false
+      - name: Verify source inventory, isolated assembly and clean rollback
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/staging.XXXXXXXX")"
+          node tools/stage-render.mjs pinned-host "$work/original"
+          node tools/stage-render.mjs pinned-host "$work/next" candidate
+          node tools/stage-render.mjs pinned-host "$work/rollback"
+          diff -qr --no-dereference "$work/original" "$work/rollback"
+          while IFS= read -r -d '' file; do
+            cmp "$file" "$work/next/${file#candidate/}"
+          done < <(find candidate -type f -print0)
+          git -C pinned-host diff --exit-code HEAD
+          test -z "$(git -C pinned-host status --porcelain)"
+          echo "Rollback matches original, all candidate files match, source tree clean"
