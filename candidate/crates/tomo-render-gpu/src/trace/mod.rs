@@ -245,6 +245,7 @@ impl Still {
     fn trace(&self, p: Vec3, d: Vec3, rng: &mut Sampler) -> Vec3 {
         self.sample(p, d, rng).0
     }
+    #[cfg(test)]
     fn sample(&self, p: Vec3, d: Vec3, rng: &mut Sampler) -> (Vec3, f32) {
         self.sample_path(p, d, rng, &mut sky::Pilot::new(false))
     }

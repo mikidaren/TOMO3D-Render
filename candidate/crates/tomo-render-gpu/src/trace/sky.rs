@@ -310,6 +310,7 @@ mod tests {
                 let variance = means.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / 31.;
                 eprintln!("path scenario={scenario} enabled={enabled} adapt={adapt} switched={switched} mean={mean} target={reference} variance={variance} elapsed={:?}", start.elapsed());
                 assert!((mean - reference).abs() < 5. * (variance / 32.).sqrt() + truncation + 1e-6);
+                if adapt && scenario == "open" { assert_eq!(switched, 0); }
                 if adapt && scenario == "blocked" { assert_eq!(switched, 32); }
                 if !enabled {
                     baseline = variance;
