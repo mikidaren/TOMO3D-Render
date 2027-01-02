@@ -436,7 +436,13 @@ impl Still {
                 d = d.reflect(hit.normal);
             }
             bias = if f.alpha < 0.999 { self.interface_bias() } else { self.scene.epsilon };
-            p = pos + hit.normal * bias * hit.normal.dot(d).signum();
+            // Inside glass, a normal offset shortens oblique Beer paths. Keep
+            // the next origin on the transmitted or internally reflected ray.
+            p = if glass_start.is_some() {
+                pos + d * bias
+            } else {
+                pos + hit.normal * bias * hit.normal.dot(d).signum()
+            };
         }
         (light, 1.)
     }
@@ -452,7 +458,12 @@ impl Still {
             if event == MAX_EVENTS { break; }
             let Some(ray) = refract(d, hit.normal, hit.entering) else { break };
             let bias = self.interface_bias();
-            p += hit.distance * d - hit.normal * bias;
+            let offset = if self.glass_sigma.is_some() && hit.entering {
+                ray * bias
+            } else {
+                -hit.normal * bias
+            };
+            p += hit.distance * d + offset;
             d = ray;
             let Some(surface) = self.cast_from(p, d, bias) else { break };
             next = surface;
@@ -1099,6 +1110,99 @@ mod closed_glass {
             assert!(image.set_glass_absorption(&[]));
             assert_eq!(image.sun_visibility(Vec3::ZERO, Vec3::Z), legacy);
         }
+    }
+
+    fn paired_panes(gap: f32, units: f32, distant: bool, shifted: bool, guide: bool) -> (Still, Vec<f32>) {
+        let (_, mut params) = pane(1., units);
+        // 8x8 orthographic rays span the same physical area in both unit systems.
+        params[0] = 0.25 / units;
+        params[5] = 0.25 / units;
+        if shifted {
+            params[12] = 0.01 / units;
+            params[8] = 0.75_f32.sqrt();
+            params[10] = 0.5;
+        }
+        let mut vertices = vec![];
+        let mut face = |z: f32, normal: f32, offset: f32| {
+            for (x, y) in [(-8., -8.), (8., -8.), (0., 8.)] {
+                vertices.extend([(x + offset) / units, y / units, z / units, 0., 0., normal,
+                                 0.4, 0.7, 1., 0.3, 0., 0.4]);
+            }
+        };
+        for z in [0.1, 0.106 + gap] {
+            face(z, -1., 0.);
+            face(z + 0.006, 1., 0.);
+        }
+        if distant { face(1., -1., 32000.); }
+        if guide {
+            for (x, y) in [(0.33369, -0.1), (0.33369, 0.1), (0.5, 0.)] {
+                vertices.extend([x / units, y / units, 0.2 / units, 0., 0., -1.,
+                                 1., 0., 0., 1., 0., 0.]);
+            }
+        }
+        let mut image = Still::new(&vertices, vec![80, 80, 80, 255], 1, &params);
+        assert!(image.set_glass_transmittance(&[1., 0.81, 0.49], 0.006));
+        (image, params)
+    }
+
+    #[test]
+    fn double_glazing_excludes_air_and_origin_bias() {
+        for units in [1., 0.001] {
+            for gap in [0.012, 0.048] {
+                for distant in [false, true] {
+                    let (mut image, _) = paired_panes(gap, units, distant, false, false);
+                    for (d, direct, green, blue) in [
+                        (Vec3::Z, Vec3::new(0.84934656, 0.55725628, 0.20392811), 0.6561, 0.2401),
+                        (Vec3::new(0.75_f32.sqrt(), 0., 0.5),
+                         Vec3::new(0.68820438, 0.41072621, 0.11991014), 0.59680849, 0.17423623),
+                    ] {
+                        let visibility = image.sun_visibility(Vec3::ZERO, d);
+                        assert!(visibility.abs_diff_eq(direct, 2e-5), "{visibility:?}");
+                        // Seed 1 transmits at all four boundaries at both angles.
+                        let rgb = image.trace(Vec3::ZERO, d, &mut Sampler(1));
+                        let ratio = rgb / rgb.x;
+                        eprintln!("double pane units={units} gap={gap} distant={distant} cos={} ratio={ratio:?}", d.z);
+                        assert!(ratio.abs_diff_eq(Vec3::new(1., green, blue), 2e-5));
+                    }
+                    // Shift the camera, reuse the original sky and compare a fresh upload.
+                    let (fresh, params) = paired_panes(gap, units, distant, true, false);
+                    image.set_frame(&params, vec![], 1);
+                    assert_eq!(image.strip(0, 8, 16, false), fresh.strip(0, 8, 16, false));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn oblique_guide_finds_the_backplate_after_four_interfaces() {
+        // With the existing air-side bias the correct hit is x=0.333764 m;
+        // normal offsets inside both panes used to miss at x=0.333623 m.
+        let (image, _) = paired_panes(0.012, 1., true, false, true);
+        let d = Vec3::new(0.75_f32.sqrt(), 0., 0.5);
+        let first = image.cast(Vec3::ZERO, d).unwrap();
+        assert_eq!(image.pane_guide(Vec3::ZERO, d, &first), Vec3::X);
+    }
+
+    #[test]
+    fn oblique_origin_control_reproduces_shortened_glass_path() {
+        let (image, _) = paired_panes(0.012, 1., true, false, false);
+        let d = Vec3::new(0.75_f32.sqrt(), 0., 0.5);
+        let first = image.cast(Vec3::ZERO, d).unwrap();
+        let pos = first.distance * d;
+        let inside = refract(d, first.normal, true).unwrap();
+        let bias = image.interface_bias();
+        let length = |offset: Vec3| {
+            let start = pos + offset;
+            let exit = image.cast_from(start, inside, bias).unwrap();
+            assert!(!exit.entering);
+            pos.distance(start + inside * exit.distance)
+        };
+        let old = length(-first.normal * bias);
+        let actual = length(inside * bias);
+        let expected = 0.006 / (2_f32 / 3.).sqrt();
+        eprintln!("double pane segment old={old} corrected={actual} expected={expected}");
+        assert!(old < expected - 3e-5);
+        assert!((actual - expected).abs() < 1e-7);
     }
 
     #[test]
