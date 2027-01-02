@@ -11,6 +11,7 @@ mod fixtures;
 mod linework;
 mod passes;
 mod science;
+mod sky;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod parallel;
 #[cfg(not(target_arch = "wasm32"))]
@@ -100,6 +101,7 @@ pub struct Still {
     sky: Vec<u8>,
     stride: usize,
     sky_height: usize,
+    sky_sampling: Option<sky::Distribution>,
     width: usize,
     height: usize,
     inverse: Mat4,
@@ -378,8 +380,14 @@ impl Still {
                     d = reflect.lerp(rng.diffuse(n), rough).normalize();
                     throughput *= Vec3::ONE.lerp(base, metal);
                 } else {
-                    d = rng.diffuse(n);
-                    throughput *= base;
+                    if let Some(pdf) = self.sky_sampling.as_ref().filter(|pdf| pdf.active()) {
+                        let Some((wi, weight)) = pdf.bounce(n, rng) else { break };
+                        d = wi;
+                        throughput *= base * weight;
+                    } else {
+                        d = rng.diffuse(n);
+                        throughput *= base;
+                    }
                     diffuse_bounces += 1;
                 }
                 if diffuse_bounces >= 3 {
@@ -515,6 +523,7 @@ impl Still {
             asset_base: 0,
             tiles: vec![],
             emitters: vec![],
+            sky_sampling: None,
             sky_height: sky.len() / (stride * 4),
             sky,
             stride,
@@ -543,6 +552,15 @@ impl Still {
         let mut frame = Self::placed(&[], sky, stride, params, &[]);
         frame.scene = Scene::placed_with_bins(vertices, placements, true);
         frame
+    }
+
+    /// Mix sky importance and cosine proposals for diffuse continuation only.
+    pub fn set_sky_importance(&mut self, enabled: bool) {
+        if enabled && self.sky_sampling.is_none() {
+            self.sky_sampling = Some(sky::Distribution::new(&self.sky, self.stride));
+        } else if !enabled {
+            self.sky_sampling = None;
+        }
     }
 
     /// Opt in to one opaque direct-light BRDF for sunlight and local fixtures.
@@ -579,6 +597,7 @@ impl Still {
 
     /// Switch cameras without rebuilding the acceleration structure or texture layers.
     pub fn set_frame(&mut self, params: &[f32], sky: Vec<u8>, stride: usize) {
+        let reuse_pdf = sky.is_empty() && stride == self.stride;
         let sky = if sky.is_empty() {
             std::mem::take(&mut self.sky)
         } else {
@@ -586,6 +605,11 @@ impl Still {
         };
         let mut frame = Self::new(&[], sky, stride, params);
         std::mem::swap(&mut self.scene, &mut frame.scene);
+        if reuse_pdf {
+            frame.sky_sampling = self.sky_sampling.take();
+        } else if self.sky_sampling.take().is_some() {
+            frame.set_sky_importance(true);
+        }
         frame.unified_direct = self.unified_direct;
         frame.glass_sigma = self.glass_sigma;
         frame.asset_base = self.asset_base;
