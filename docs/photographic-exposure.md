@@ -19,6 +19,44 @@ P0 · 04 第一项，基线 e19572b。限候选 Rust Still，原版归档、宿�
 `cargo test --locked --release exposure::tests -- --nocapture --test-threads=1`。
 固定 identity 相机、8×8、16 spp、黑天空。自发光面三个通道分别探测 0.01、0.18、4.0 的线性输入。对照等效档位和旧帧相同增益，验证暗部、灰值及 HDR 在显示变换前只缩放一次。另测错误输入、换帧、雾、关闭后字节一致。Release 同增益反序两轮，每轮 64 帧。微基准不代表真实建筑或 GPU，亦不替代实体灰卡实拍或宿主验收。
 
+## 线性雾混合和 sRGB 输出
+
+以 #35 为基线。调用 `set_linear_haze_srgb(true)` 后，在去噪后的曝光空间混合雾天空，再应用同一调色及 film 曲线，最终一次分段 sRGB 编码。旧路径分别处理物体和天空，按 1/2.2 幂编码后混合。新模式跨相机保留，传 false 恢复。默认不启用。新模式输出已经编码，宿主不能再次编码。雾密度与颜色仍沿用原模型，只调整合成顺序与输出传递函数，不模拟体积多次散射。
+
+参考 [Godot 4.4.1-stable 的 linear_to_srgb](https://github.com/godotengine/godot/blob/4.4.1-stable/servers/rendering/renderer_rd/shaders/effects/tonemap.glsl) 和 [Tony McMapface 的线性输出说明](https://github.com/h3r2tic/tony-mc-mapface/blob/0f249d366c9e960aa9828818786a6d5900fd85d9/README.md)。沿用 Still 的显示曲线，独立实现标准分段传递并用已迁入 finish::sample 的反向解码核对 256 级。未移植 shader 或 Tony 的 LUT，不宣称等同于其色调映射。使用 Godot 的 MIT 声明及 Tony 的 MIT 选项。
+
+同上命令和探针。对照 1 和 0.25 两档增益，无雾、半雾、全雾，记录 RGB8、alpha、去噪分带与回滚结果。半雾固定深度 1 和密度 ln(2)，增益 1 的独立期望为 [186, 202, 248]。比较计时包含完整条带。新增开关尚未在宿主上验证。
+
+## Tony McMapface [LICENSE-MIT](https://github.com/h3r2tic/tony-mc-mapface/blob/0f249d366c9e960aa9828818786a6d5900fd85d9/LICENSE-MIT)
+
+```text
+Copyright (c) 2023 Tomasz Stachowiak
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
 ## Godot 4.4.1-stable [LICENSE.txt](https://github.com/godotengine/godot/blob/4.4.1-stable/LICENSE.txt)
 
 ```text

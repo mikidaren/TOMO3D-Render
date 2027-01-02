@@ -135,4 +135,67 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn srgb_transfer_inverts_the_existing_finish_decoder() {
+        use super::super::{finish, srgb};
+        for (v, expected) in [
+            (0., 0.), (0.0031308, 0.040449936), (0.0032, 0.041323359),
+            (0.18, 0.46135613), (1., 1.),
+        ] {
+            assert!((srgb(v) - expected).abs() < 1e-6);
+        }
+        let mut layer = vec![0; crate::FINISH_BYTES];
+        let center = 0.5 / crate::FINISH_SIDE as f32;
+        for byte in 0..=255_u8 {
+            layer[0] = byte;
+            let linear = finish::sample(&layer, center, center).x;
+            assert_eq!((srgb(linear) * 255.).round() as u8, byte);
+        }
+    }
+
+    #[test]
+    fn haze_is_mixed_before_film_and_encoded_only_once() {
+        let (mut image, params) = chart(1.);
+        let render = |s: &Still| s.strip(0, 8, 16, false);
+        for (f, expected) in [
+            (8., [[12_u8, 141, 252], [186, 202, 248], [219, 222, 226]]),
+            (16., [[2, 54, 232], [90, 109, 214], [137, 143, 151]]),
+        ] {
+            assert!(image.set_photographic_exposure(f, 1. / 128., 100.));
+            for (index, density) in [0., std::f32::consts::LN_2, 100.].into_iter().enumerate() {
+                let grade = [1., 1., 1., 0., 1., 1., density, 1.];
+                image.grade(&grade);
+                let before = linear(&image);
+                let old = render(&image);
+                image.set_linear_haze_srgb(true);
+                image.set_frame(&params, vec![], 1);
+                image.grade(&grade);
+                assert_eq!(linear(&image), before);
+                let output = render(&image);
+                eprintln!("display f={f} density={density} old={:?} srgb={:?}", &old[..4], &output[..4]);
+                for (pixel, previous) in output.chunks_exact(4).zip(old.chunks_exact(4)) {
+                    assert_eq!(pixel[..3], expected[index]);
+                    assert_eq!(pixel[3], previous[3]);
+                }
+                for filter in [false, true] {
+                    let split = [image.strip(0, 3, 16, filter), image.strip(3, 5, 16, filter)];
+                    assert_eq!(image.strip(0, 8, 16, filter), split.concat());
+                }
+                image.set_linear_haze_srgb(false);
+                assert_eq!(render(&image), old);
+            }
+        }
+        if !cfg!(debug_assertions) {
+            image.grade(&[1., 1., 1., 0., 1., 1., std::f32::consts::LN_2, 1.]);
+            for enabled in [false, true, true, false] {
+                image.set_linear_haze_srgb(enabled);
+                let start = std::time::Instant::now();
+                for _ in 0..64 {
+                    std::hint::black_box(render(&image));
+                }
+                eprintln!("display enabled={enabled} 64 frames {:?}", start.elapsed());
+            }
+        }
+    }
 }

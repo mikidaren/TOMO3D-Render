@@ -63,7 +63,7 @@ fn sunlight(sun: Vec3) -> Vec3 {
     let day = ((sun.z - 0.06) / 0.61).clamp(0., 1.);
     Vec3::new(1.48, 0.73, 0.34).lerp(Vec3::new(1.32, 1.25, 1.16), day)
 }
-fn encode(x: Vec3, settings: &[f32; 8], highlights: f32) -> Vec3 {
+fn display_linear(x: Vec3, settings: &[f32; 8], highlights: f32) -> Vec3 {
     let x = x * Vec3::from_slice(settings);
     let excess = (x - 0.5).max(Vec3::ZERO);
     let x = x.min(Vec3::splat(0.5)) + excess / (1. + highlights * excess);
@@ -72,10 +72,20 @@ fn encode(x: Vec3, settings: &[f32; 8], highlights: f32) -> Vec3 {
     let y = film.clamp(Vec3::ZERO, Vec3::ONE);
     let luma = y.dot(Vec3::new(0.2126, 0.7152, 0.0722));
     let color = Vec3::splat(luma).lerp(y, settings[5]);
-    // Round the transfer function once to f32 before 8-bit quantization on native and WASM.
-    ((color - 0.18) * settings[4] + 0.18)
-        .clamp(Vec3::ZERO, Vec3::ONE)
-        .map(|v| (v as f64).powf(1. / 2.2) as f32)
+    ((color - 0.18) * settings[4] + 0.18).clamp(Vec3::ZERO, Vec3::ONE)
+}
+
+fn srgb(v: f32) -> f32 {
+    if v <= 0.0031308 {
+        12.92 * v
+    } else {
+        (1.055 * (v as f64).powf(1. / 2.4) - 0.055) as f32
+    }
+}
+
+fn encode(x: Vec3, settings: &[f32; 8], highlights: f32) -> Vec3 {
+    // Retain legacy gamma and quantization order unless explicitly opted in.
+    display_linear(x, settings, highlights).map(|v| (v as f64).powf(1. / 2.2) as f32)
 }
 struct Pixel {
     alpha: f32,
@@ -113,6 +123,7 @@ pub struct Still {
     fixtures: Vec<fixtures::Light>,
     exposure: f32,
     photographic: Option<exposure::Photographic>,
+    linear_haze_srgb: bool,
     visible: bool,
     transparent: bool,
     style: u8,
@@ -557,6 +568,7 @@ impl Still {
             fixtures: vec![],
             exposure: params[19],
             photographic: None,
+            linear_haze_srgb: false,
             transparent: false,
             visible: params[20] > 0.,
             style: params.get(28).copied().unwrap_or_default() as u8,
@@ -577,6 +589,11 @@ impl Still {
         let mut frame = Self::placed(&[], sky, stride, params, &[]);
         frame.scene = Scene::placed_with_bins(vertices, placements, true);
         frame
+    }
+
+    /// Mix exposed scene and haze before film, then apply one sRGB transfer.
+    pub fn set_linear_haze_srgb(&mut self, enabled: bool) {
+        self.linear_haze_srgb = enabled;
     }
 
     /// Override frame gain at EV100 13 = unity. Shutter duration is in seconds.
@@ -660,6 +677,7 @@ impl Still {
         } else if self.sky_sampling.take().is_some() {
             frame.set_sky_importance(true);
         }
+        frame.linear_haze_srgb = self.linear_haze_srgb;
         frame.photographic = self.photographic;
         frame.adapt_sky = self.adapt_sky;
         frame.unified_direct = self.unified_direct;
@@ -746,10 +764,15 @@ impl Still {
                 }
                 let a = &self.atmosphere;
                 let haze = a[7] * (1. - (-c.depth * a[6]).exp());
-                let color = encode(sum / total, a, self.highlights);
-                let sky = encode(Vec3::new(0.68, 0.74, 0.82) * self.exposure_gain(), a, self.highlights);
+                let scene = sum / total;
+                let sky = Vec3::new(0.68, 0.74, 0.82) * self.exposure_gain();
+                let color = if self.linear_haze_srgb {
+                    display_linear(scene.lerp(sky, haze), a, self.highlights).map(srgb)
+                } else {
+                    encode(scene, a, self.highlights).lerp(encode(sky, a, self.highlights), haze)
+                };
                 out.extend(
-                    (color.lerp(sky, haze) * 255.)
+                    (color * 255.)
                         .to_array()
                         .map(|v| v.round() as u8),
                 );
