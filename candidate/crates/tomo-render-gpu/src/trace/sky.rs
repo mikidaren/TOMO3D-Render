@@ -167,13 +167,18 @@ mod tests {
         assert_eq!(render(&image), original);
     }
 
+    // Integral of the triangular bilinear basis against sin(2 theta) / width.
+    // Rows 2 and 5 are mirror images about the equator.
+    fn window_reference() -> f64 {
+        let step = PI / 8.;
+        8. / 16. * (5. * step).sin() * step.sin().powi(2) / step
+    }
+
     #[test]
     fn window_mean_and_variance() {
         let (image, _) = frame(patch(32));
         let pdf = Distribution::new(&image.sky, 16);
-        // Integral of the triangular bilinear basis against sin(2 theta) / width.
-        let step = PI / 8.;
-        let reference = 8. / 16. * (5. * step).sin() * step.sin().powi(2) / step;
+        let reference = window_reference();
         let mut original = 0.;
         for enabled in [false, true] {
             let start = std::time::Instant::now();
@@ -201,6 +206,61 @@ mod tests {
                 assert!(variance < original);
             } else {
                 original = variance;
+            }
+        }
+    }
+
+    // Exercise the real integrator: a sky miss and a secondary emitter hit are
+    // mutually exclusive contributions. Neither should receive extra direct sky.
+    #[test]
+    fn mixture_tracks_visible_and_occluded_window_through_still() {
+        let (_, params) = frame(patch(80));
+        let mut vertices = vec![];
+        for (x, y) in [(-8., -8.), (8., -8.), (0., 8.)] {
+            vertices.extend([x, y, 1., 0., 0., -1., 0.8, 0.8, 0.8, 1., 0., 1.]);
+        }
+        // At roughness one both legacy lobes generate cosine directions.
+        // Normal incidence selects white reflection 4% and grey diffuse 96%.
+        let gain = 0.04 + 0.96 * 0.8;
+        let window = window_reference();
+        for blocked in [false, true] {
+            if blocked {
+                // Covers the negative-X half-plane to radius >= 512/sqrt(2).
+                // The whole bilinear window lies behind this black metal emitter.
+                for (x, y) in [(0., -512.), (0., 512.), (-512., 0.)] {
+                    vertices.extend([x, y, -1., 0., 0., 1., 0., 0., 0., 1., 1., 1.]);
+                }
+            }
+            let mut image = Still::new(&vertices, patch(80), 16, &params);
+            image.sun_color = Vec3::ZERO;
+            if blocked {
+                image.emission(vec![0., 0., 0., 1., 1., 1.]);
+            }
+            let reference = gain * if blocked { 0.5 } else { window };
+            // Missing cosine tail <= 4 / (4 + 512^2 / 2) at distance two.
+            let truncation = if blocked { 0.000031 } else { 0. };
+            let mut baseline = 0.;
+            for enabled in [false, true] {
+                image.set_sky_importance(enabled);
+                let start = std::time::Instant::now();
+                let mut means = [0_f64; 32];
+                for (seed, mean) in means.iter_mut().enumerate() {
+                    let mut rng = Sampler(seed as u32 * 7919);
+                    for _ in 0..4096 {
+                        let (rgb, _) = image.sample(Vec3::ZERO, Vec3::Z, &mut rng);
+                        assert!(rgb.is_finite() && rgb.min_element() >= 0.);
+                        *mean += rgb.x as f64 / 4096.;
+                    }
+                }
+                let mean = means.iter().sum::<f64>() / 32.;
+                let variance = means.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / 31.;
+                eprintln!("path blocked={blocked} enabled={enabled} mean={mean} target={reference} variance={variance} elapsed={:?}", start.elapsed());
+                assert!((mean - reference).abs() < 5. * (variance / 32.).sqrt() + truncation + 1e-6);
+                if !enabled {
+                    baseline = variance;
+                } else if !blocked {
+                    assert!(variance < baseline);
+                }
             }
         }
     }
